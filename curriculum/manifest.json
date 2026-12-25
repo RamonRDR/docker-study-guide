@@ -1,0 +1,3355 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "docker-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Standard",
+  "inventory": {
+    "quizzes": [
+      12,
+      12,
+      12
+    ],
+    "challenges": [
+      4,
+      4,
+      4
+    ],
+    "technicalQuestions": [
+      8,
+      8,
+      8
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 75,
+    "referenceEntries": 100,
+    "referenceCategories": 12
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started & Environment",
+        "pt-BR": "Primeiros passos e ambiente",
+        "es": "Primeros pasos y entorno"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.why-containers",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Why Containers",
+            "pt-BR": "Por que containers",
+            "es": "Por qué contenedores"
+          },
+          "objectives": {
+            "en": [
+              "Explain which problems a container solves, which it does not and how it differs from a virtual machine"
+            ],
+            "pt-BR": [
+              "Explicar quais problemas um container resolve, quais não resolve e como ele difere de uma máquina virtual"
+            ],
+            "es": [
+              "Explicar qué problemas resuelve un contenedor, cuáles no y en qué se diferencia de una máquina virtual"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/why-containers/README.md",
+            "pt-BR": "modules/m00/why-containers/README.pt-BR.md",
+            "es": "modules/m00/why-containers/README.es.md"
+          }
+        },
+        {
+          "id": "m00.installing-docker",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Installing Docker Safely",
+            "pt-BR": "Instalar o Docker com segurança",
+            "es": "Instalar Docker con seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Choose Docker Desktop or Docker Engine for a system and check the installation"
+            ],
+            "pt-BR": [
+              "Escolher entre Docker Desktop e Docker Engine para um sistema e conferir a instalação"
+            ],
+            "es": [
+              "Elegir entre Docker Desktop y Docker Engine para un sistema y comprobar la instalación"
+            ]
+          },
+          "prerequisites": [
+            "m00.why-containers"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/installing-docker/README.md",
+            "pt-BR": "modules/m00/installing-docker/README.pt-BR.md",
+            "es": "modules/m00/installing-docker/README.es.md"
+          }
+        },
+        {
+          "id": "m00.client-and-engine",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Client, Engine and Registry",
+            "pt-BR": "Cliente, engine e registry",
+            "es": "Cliente, engine y registry"
+          },
+          "objectives": {
+            "en": [
+              "Describe what the client, the engine and the registry do when a command runs"
+            ],
+            "pt-BR": [
+              "Descrever o que o cliente, a engine e o registry fazem quando um comando é executado"
+            ],
+            "es": [
+              "Describir qué hacen el cliente, la engine y el registry cuando se ejecuta un comando"
+            ]
+          },
+          "prerequisites": [
+            "m00.installing-docker"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/client-and-engine/README.md",
+            "pt-BR": "modules/m00/client-and-engine/README.pt-BR.md",
+            "es": "modules/m00/client-and-engine/README.es.md"
+          }
+        },
+        {
+          "id": "m00.first-container",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Container",
+            "pt-BR": "Seu primeiro container",
+            "es": "Tu primer contenedor"
+          },
+          "objectives": {
+            "en": [
+              "Run a container, read its output and explain why it stopped"
+            ],
+            "pt-BR": [
+              "Executar um container, ler a saída e explicar por que ele parou"
+            ],
+            "es": [
+              "Ejecutar un contenedor, leer su salida y explicar por qué se detuvo"
+            ]
+          },
+          "prerequisites": [
+            "m00.client-and-engine"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/first-container/README.md",
+            "pt-BR": "modules/m00/first-container/README.pt-BR.md",
+            "es": "modules/m00/first-container/README.es.md"
+          }
+        },
+        {
+          "id": "m00.the-stockyard-project",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "The Stockyard Project",
+            "pt-BR": "O projeto Stockyard",
+            "es": "El proyecto Stockyard"
+          },
+          "objectives": {
+            "en": [
+              "Find the API, the Dockerfile and the Compose file of Stockyard and say what each one does"
+            ],
+            "pt-BR": [
+              "Localizar a API, o Dockerfile e o arquivo Compose do Stockyard e dizer o que cada um faz"
+            ],
+            "es": [
+              "Localizar la API, el Dockerfile y el archivo Compose de Stockyard y decir qué hace cada uno"
+            ]
+          },
+          "prerequisites": [
+            "m00.first-container"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/the-stockyard-project/README.md",
+            "pt-BR": "modules/m00/the-stockyard-project/README.pt-BR.md",
+            "es": "modules/m00/the-stockyard-project/README.es.md"
+          }
+        },
+        {
+          "id": "m00.running-stockyard",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Running Stockyard",
+            "pt-BR": "Executar o Stockyard",
+            "es": "Ejecutar Stockyard"
+          },
+          "objectives": {
+            "en": [
+              "Start Stockyard, call its API from the host and stop it"
+            ],
+            "pt-BR": [
+              "Subir o Stockyard, chamar a API pela máquina e parar o projeto"
+            ],
+            "es": [
+              "Iniciar Stockyard, llamar a su API desde el equipo y detenerlo"
+            ]
+          },
+          "prerequisites": [
+            "m00.the-stockyard-project"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/running-stockyard/README.md",
+            "pt-BR": "modules/m00/running-stockyard/README.pt-BR.md",
+            "es": "modules/m00/running-stockyard/README.es.md"
+          }
+        },
+        {
+          "id": "m00.daily-cleanup",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "What Is Left Behind",
+            "pt-BR": "O que fica para trás",
+            "es": "Lo que queda atrás"
+          },
+          "objectives": {
+            "en": [
+              "List the containers, images and volumes left by a practice and remove only those"
+            ],
+            "pt-BR": [
+              "Listar os containers, imagens e volumes deixados por uma prática e remover só esses"
+            ],
+            "es": [
+              "Listar los contenedores, imágenes y volúmenes que deja una práctica y eliminar solo esos"
+            ]
+          },
+          "prerequisites": [
+            "m00.running-stockyard"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/daily-cleanup/README.md",
+            "pt-BR": "modules/m00/daily-cleanup/README.pt-BR.md",
+            "es": "modules/m00/daily-cleanup/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "Images & Containers",
+        "pt-BR": "Imagens e containers",
+        "es": "Imágenes y contenedores"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.image-and-container",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Image and Container",
+            "pt-BR": "Imagem e container",
+            "es": "Imagen y contenedor"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish an image from its containers and show that two containers do not share changes"
+            ],
+            "pt-BR": [
+              "Diferenciar uma imagem dos seus containers e mostrar que dois containers não compartilham mudanças"
+            ],
+            "es": [
+              "Distinguir una imagen de sus contenedores y mostrar que dos contenedores no comparten cambios"
+            ]
+          },
+          "prerequisites": [
+            "m00.daily-cleanup"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/image-and-container/README.md",
+            "pt-BR": "modules/m01/image-and-container/README.pt-BR.md",
+            "es": "modules/m01/image-and-container/README.es.md"
+          }
+        },
+        {
+          "id": "m01.container-lifecycle",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Container Lifecycle",
+            "pt-BR": "Ciclo de vida do container",
+            "es": "Ciclo de vida del contenedor"
+          },
+          "objectives": {
+            "en": [
+              "Create, start, stop and remove a container and name its state at each step"
+            ],
+            "pt-BR": [
+              "Criar, iniciar, parar e remover um container e dizer o estado dele em cada etapa"
+            ],
+            "es": [
+              "Crear, iniciar, detener y eliminar un contenedor y nombrar su estado en cada paso"
+            ]
+          },
+          "prerequisites": [
+            "m01.image-and-container"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/container-lifecycle/README.md",
+            "pt-BR": "modules/m01/container-lifecycle/README.pt-BR.md",
+            "es": "modules/m01/container-lifecycle/README.es.md"
+          }
+        },
+        {
+          "id": "m01.foreground-and-detached",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Foreground and Detached",
+            "pt-BR": "Primeiro e segundo plano",
+            "es": "Primer y segundo plano"
+          },
+          "objectives": {
+            "en": [
+              "Choose between foreground and detached execution and follow the logs of a container"
+            ],
+            "pt-BR": [
+              "Escolher entre execução em primeiro e segundo plano e acompanhar os logs de um container"
+            ],
+            "es": [
+              "Elegir entre ejecución en primer y segundo plano y seguir los logs de un contenedor"
+            ]
+          },
+          "prerequisites": [
+            "m01.container-lifecycle"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/foreground-and-detached/README.md",
+            "pt-BR": "modules/m01/foreground-and-detached/README.pt-BR.md",
+            "es": "modules/m01/foreground-and-detached/README.es.md"
+          }
+        },
+        {
+          "id": "m01.exec-and-inspect",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Looking Inside",
+            "pt-BR": "Olhar por dentro",
+            "es": "Mirar por dentro"
+          },
+          "objectives": {
+            "en": [
+              "Use exec and inspect to answer a question about a running container without changing it"
+            ],
+            "pt-BR": [
+              "Usar exec e inspect para responder a uma pergunta sobre um container em execução sem alterá-lo"
+            ],
+            "es": [
+              "Usar exec e inspect para responder una pregunta sobre un contenedor en ejecución sin cambiarlo"
+            ]
+          },
+          "prerequisites": [
+            "m01.foreground-and-detached"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/exec-and-inspect/README.md",
+            "pt-BR": "modules/m01/exec-and-inspect/README.pt-BR.md",
+            "es": "modules/m01/exec-and-inspect/README.es.md"
+          }
+        },
+        {
+          "id": "m01.layers",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Image Layers",
+            "pt-BR": "Camadas da imagem",
+            "es": "Capas de la imagen"
+          },
+          "objectives": {
+            "en": [
+              "Relate the layers of an image to its size and explain why deleting a file later does not reduce it"
+            ],
+            "pt-BR": [
+              "Relacionar as camadas de uma imagem com o tamanho dela e explicar por que apagar um arquivo depois não o reduz"
+            ],
+            "es": [
+              "Relacionar las capas de una imagen con su tamaño y explicar por qué borrar un archivo después no lo reduce"
+            ]
+          },
+          "prerequisites": [
+            "m01.exec-and-inspect"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/layers/README.md",
+            "pt-BR": "modules/m01/layers/README.pt-BR.md",
+            "es": "modules/m01/layers/README.es.md"
+          }
+        },
+        {
+          "id": "m01.tags-and-digests",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Tags and Digests",
+            "pt-BR": "Tags e digests",
+            "es": "Etiquetas y digests"
+          },
+          "objectives": {
+            "en": [
+              "Explain why a tag can change and pin an image by digest"
+            ],
+            "pt-BR": [
+              "Explicar por que uma tag pode mudar e fixar uma imagem pelo digest"
+            ],
+            "es": [
+              "Explicar por qué una etiqueta puede cambiar y fijar una imagen por su digest"
+            ]
+          },
+          "prerequisites": [
+            "m01.layers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/tags-and-digests/README.md",
+            "pt-BR": "modules/m01/tags-and-digests/README.pt-BR.md",
+            "es": "modules/m01/tags-and-digests/README.es.md"
+          }
+        },
+        {
+          "id": "m01.choosing-base-images",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Choosing a Base Image",
+            "pt-BR": "Escolher uma imagem de base",
+            "es": "Elegir una imagen base"
+          },
+          "objectives": {
+            "en": [
+              "Compare base images by origin, size, support and compatibility"
+            ],
+            "pt-BR": [
+              "Comparar imagens de base por origem, tamanho, suporte e compatibilidade"
+            ],
+            "es": [
+              "Comparar imágenes base por origen, tamaño, soporte y compatibilidad"
+            ]
+          },
+          "prerequisites": [
+            "m01.tags-and-digests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/choosing-base-images/README.md",
+            "pt-BR": "modules/m01/choosing-base-images/README.pt-BR.md",
+            "es": "modules/m01/choosing-base-images/README.es.md"
+          }
+        },
+        {
+          "id": "m01.registries-and-pulls",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Registries and Pull Limits",
+            "pt-BR": "Registries e limites de download",
+            "es": "Registries y límites de descarga"
+          },
+          "objectives": {
+            "en": [
+              "Read an image reference and explain download limits and the risk of unknown images"
+            ],
+            "pt-BR": [
+              "Ler a referência de uma imagem e explicar os limites de download e o risco de imagens desconhecidas"
+            ],
+            "es": [
+              "Leer la referencia de una imagen y explicar los límites de descarga y el riesgo de imágenes desconocidas"
+            ]
+          },
+          "prerequisites": [
+            "m01.choosing-base-images"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/registries-and-pulls/README.md",
+            "pt-BR": "modules/m01/registries-and-pulls/README.pt-BR.md",
+            "es": "modules/m01/registries-and-pulls/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Writing Dockerfiles",
+        "pt-BR": "Escrever Dockerfiles",
+        "es": "Escribir Dockerfiles"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.first-dockerfile",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Dockerfile",
+            "pt-BR": "Seu primeiro Dockerfile",
+            "es": "Tu primer Dockerfile"
+          },
+          "objectives": {
+            "en": [
+              "Write a Dockerfile that runs a Python program and build an image from it"
+            ],
+            "pt-BR": [
+              "Escrever um Dockerfile que executa um programa Python e construir uma imagem com ele"
+            ],
+            "es": [
+              "Escribir un Dockerfile que ejecuta un programa Python y construir una imagen con él"
+            ]
+          },
+          "prerequisites": [
+            "m01.registries-and-pulls"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/first-dockerfile/README.md",
+            "pt-BR": "modules/m02/first-dockerfile/README.pt-BR.md",
+            "es": "modules/m02/first-dockerfile/README.es.md"
+          }
+        },
+        {
+          "id": "m02.build-context",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Build Context and .dockerignore",
+            "pt-BR": "Contexto de build e .dockerignore",
+            "es": "Contexto de build y .dockerignore"
+          },
+          "objectives": {
+            "en": [
+              "Control which files reach a build and prove that a private file stays out"
+            ],
+            "pt-BR": [
+              "Controlar quais arquivos chegam ao build e provar que um arquivo privado fica de fora"
+            ],
+            "es": [
+              "Controlar qué archivos llegan al build y demostrar que un archivo privado queda fuera"
+            ]
+          },
+          "prerequisites": [
+            "m02.first-dockerfile"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/build-context/README.md",
+            "pt-BR": "modules/m02/build-context/README.pt-BR.md",
+            "es": "modules/m02/build-context/README.es.md"
+          }
+        },
+        {
+          "id": "m02.layer-cache",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Using the Build Cache",
+            "pt-BR": "Usar o cache do build",
+            "es": "Usar la caché del build"
+          },
+          "objectives": {
+            "en": [
+              "Order the instructions so that a code change does not reinstall dependencies"
+            ],
+            "pt-BR": [
+              "Ordenar as instruções para que uma mudança de código não reinstale as dependências"
+            ],
+            "es": [
+              "Ordenar las instrucciones para que un cambio de código no reinstale las dependencias"
+            ]
+          },
+          "prerequisites": [
+            "m02.build-context"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/layer-cache/README.md",
+            "pt-BR": "modules/m02/layer-cache/README.pt-BR.md",
+            "es": "modules/m02/layer-cache/README.es.md"
+          }
+        },
+        {
+          "id": "m02.python-dependencies",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Installing Python Dependencies",
+            "pt-BR": "Instalar dependências Python",
+            "es": "Instalar dependencias de Python"
+          },
+          "objectives": {
+            "en": [
+              "Install packages from a lock with hashes and without leaving a cache in the image"
+            ],
+            "pt-BR": [
+              "Instalar pacotes a partir de um lock com hashes e sem deixar cache na imagem"
+            ],
+            "es": [
+              "Instalar paquetes desde un lock con hashes y sin dejar caché en la imagen"
+            ]
+          },
+          "prerequisites": [
+            "m02.layer-cache"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/python-dependencies/README.md",
+            "pt-BR": "modules/m02/python-dependencies/README.pt-BR.md",
+            "es": "modules/m02/python-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m02.cmd-and-entrypoint",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "CMD and ENTRYPOINT",
+            "pt-BR": "CMD e ENTRYPOINT",
+            "es": "CMD y ENTRYPOINT"
+          },
+          "objectives": {
+            "en": [
+              "Predict which command a container runs from CMD, ENTRYPOINT and its arguments"
+            ],
+            "pt-BR": [
+              "Prever qual comando um container executa a partir de CMD, ENTRYPOINT e argumentos"
+            ],
+            "es": [
+              "Predecir qué comando ejecuta un contenedor según CMD, ENTRYPOINT y sus argumentos"
+            ]
+          },
+          "prerequisites": [
+            "m02.python-dependencies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/cmd-and-entrypoint/README.md",
+            "pt-BR": "modules/m02/cmd-and-entrypoint/README.pt-BR.md",
+            "es": "modules/m02/cmd-and-entrypoint/README.es.md"
+          }
+        },
+        {
+          "id": "m02.signals-and-pid-one",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Signals and PID 1",
+            "pt-BR": "Sinais e PID 1",
+            "es": "Señales y PID 1"
+          },
+          "objectives": {
+            "en": [
+              "Make a container stop cleanly and explain why some take ten seconds and are killed"
+            ],
+            "pt-BR": [
+              "Fazer um container parar de forma limpa e explicar por que alguns levam dez segundos e são encerrados à força"
+            ],
+            "es": [
+              "Hacer que un contenedor se detenga limpiamente y explicar por qué algunos tardan diez segundos y se terminan a la fuerza"
+            ]
+          },
+          "prerequisites": [
+            "m02.cmd-and-entrypoint"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/signals-and-pid-one/README.md",
+            "pt-BR": "modules/m02/signals-and-pid-one/README.pt-BR.md",
+            "es": "modules/m02/signals-and-pid-one/README.es.md"
+          }
+        },
+        {
+          "id": "m02.healthcheck",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Health Checks",
+            "pt-BR": "Healthcheck",
+            "es": "Comprobaciones de salud"
+          },
+          "objectives": {
+            "en": [
+              "Write a health check that tells a running process from a service that answers"
+            ],
+            "pt-BR": [
+              "Escrever um healthcheck que diferencia um processo em execução de um serviço que responde"
+            ],
+            "es": [
+              "Escribir una comprobación que distingue un proceso en ejecución de un servicio que responde"
+            ]
+          },
+          "prerequisites": [
+            "m02.signals-and-pid-one"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/healthcheck/README.md",
+            "pt-BR": "modules/m02/healthcheck/README.pt-BR.md",
+            "es": "modules/m02/healthcheck/README.es.md"
+          }
+        },
+        {
+          "id": "m02.reviewing-a-dockerfile",
+          "moduleId": "M02",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Reviewing a Dockerfile",
+            "pt-BR": "Revisar um Dockerfile",
+            "es": "Revisar un Dockerfile"
+          },
+          "objectives": {
+            "en": [
+              "Find defects of order, pinning, user and command in a Dockerfile and justify each fix"
+            ],
+            "pt-BR": [
+              "Encontrar defeitos de ordem, versão, usuário e comando em um Dockerfile e justificar cada correção"
+            ],
+            "es": [
+              "Encontrar defectos de orden, versión, usuario y comando en un Dockerfile y justificar cada corrección"
+            ]
+          },
+          "prerequisites": [
+            "m02.healthcheck"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/reviewing-a-dockerfile/README.md",
+            "pt-BR": "modules/m02/reviewing-a-dockerfile/README.pt-BR.md",
+            "es": "modules/m02/reviewing-a-dockerfile/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Configuration, Data & Volumes",
+        "pt-BR": "Configuração, dados e volumes",
+        "es": "Configuración, datos y volúmenes"
+      },
+      "prerequisites": [
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m03.environment-variables",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Environment Variables",
+            "pt-BR": "Variáveis de ambiente",
+            "es": "Variables de entorno"
+          },
+          "objectives": {
+            "en": [
+              "Configure the same image for two uses with environment variables"
+            ],
+            "pt-BR": [
+              "Configurar a mesma imagem para dois usos com variáveis de ambiente"
+            ],
+            "es": [
+              "Configurar la misma imagen para dos usos con variables de entorno"
+            ]
+          },
+          "prerequisites": [
+            "m02.reviewing-a-dockerfile"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/environment-variables/README.md",
+            "pt-BR": "modules/m03/environment-variables/README.pt-BR.md",
+            "es": "modules/m03/environment-variables/README.es.md"
+          }
+        },
+        {
+          "id": "m03.build-args-and-runtime",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Build Time and Run Time",
+            "pt-BR": "Tempo de build e de execução",
+            "es": "Tiempo de build y de ejecución"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish ARG from ENV and show that neither protects a secret"
+            ],
+            "pt-BR": [
+              "Diferenciar ARG de ENV e mostrar que nenhum dos dois protege um segredo"
+            ],
+            "es": [
+              "Distinguir ARG de ENV y mostrar que ninguno de los dos protege un secreto"
+            ]
+          },
+          "prerequisites": [
+            "m03.environment-variables"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/build-args-and-runtime/README.md",
+            "pt-BR": "modules/m03/build-args-and-runtime/README.pt-BR.md",
+            "es": "modules/m03/build-args-and-runtime/README.es.md"
+          }
+        },
+        {
+          "id": "m03.ephemeral-data",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Data That Disappears",
+            "pt-BR": "Dados que desaparecem",
+            "es": "Datos que desaparecen"
+          },
+          "objectives": {
+            "en": [
+              "Show which data is lost when a container is removed and which survives a stop"
+            ],
+            "pt-BR": [
+              "Mostrar quais dados se perdem quando um container é removido e quais sobrevivem a uma parada"
+            ],
+            "es": [
+              "Mostrar qué datos se pierden al eliminar un contenedor y cuáles sobreviven a una parada"
+            ]
+          },
+          "prerequisites": [
+            "m03.build-args-and-runtime"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/ephemeral-data/README.md",
+            "pt-BR": "modules/m03/ephemeral-data/README.pt-BR.md",
+            "es": "modules/m03/ephemeral-data/README.es.md"
+          }
+        },
+        {
+          "id": "m03.named-volumes",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Named Volumes",
+            "pt-BR": "Volumes nomeados",
+            "es": "Volúmenes con nombre"
+          },
+          "objectives": {
+            "en": [
+              "Keep the stock data in a named volume after replacing the container"
+            ],
+            "pt-BR": [
+              "Manter os dados do estoque em um volume nomeado depois de trocar o container"
+            ],
+            "es": [
+              "Conservar los datos del inventario en un volumen con nombre tras reemplazar el contenedor"
+            ]
+          },
+          "prerequisites": [
+            "m03.ephemeral-data"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/named-volumes/README.md",
+            "pt-BR": "modules/m03/named-volumes/README.pt-BR.md",
+            "es": "modules/m03/named-volumes/README.es.md"
+          }
+        },
+        {
+          "id": "m03.bind-mounts",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Bind Mounts for Development",
+            "pt-BR": "Bind mounts para desenvolvimento",
+            "es": "Bind mounts para desarrollo"
+          },
+          "objectives": {
+            "en": [
+              "Use a read-only bind mount in development and explain what it exposes"
+            ],
+            "pt-BR": [
+              "Usar um bind mount só de leitura no desenvolvimento e explicar o que ele expõe"
+            ],
+            "es": [
+              "Usar un bind mount de solo lectura en desarrollo y explicar qué expone"
+            ]
+          },
+          "prerequisites": [
+            "m03.named-volumes"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/bind-mounts/README.md",
+            "pt-BR": "modules/m03/bind-mounts/README.pt-BR.md",
+            "es": "modules/m03/bind-mounts/README.es.md"
+          }
+        },
+        {
+          "id": "m03.file-permissions",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Users and File Permissions",
+            "pt-BR": "Usuários e permissões de arquivos",
+            "es": "Usuarios y permisos de archivos"
+          },
+          "objectives": {
+            "en": [
+              "Fix a permission error in a volume without running as root"
+            ],
+            "pt-BR": [
+              "Corrigir um erro de permissão em um volume sem executar como root"
+            ],
+            "es": [
+              "Corregir un error de permisos en un volumen sin ejecutar como root"
+            ]
+          },
+          "prerequisites": [
+            "m03.bind-mounts"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/file-permissions/README.md",
+            "pt-BR": "modules/m03/file-permissions/README.pt-BR.md",
+            "es": "modules/m03/file-permissions/README.es.md"
+          }
+        },
+        {
+          "id": "m03.tmpfs-and-read-only",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Read-Only Containers and tmpfs",
+            "pt-BR": "Containers só de leitura e tmpfs",
+            "es": "Contenedores de solo lectura y tmpfs"
+          },
+          "objectives": {
+            "en": [
+              "Run a service with a read-only filesystem and give it only the writable paths it needs"
+            ],
+            "pt-BR": [
+              "Executar um serviço com sistema de arquivos só de leitura e dar a ele só os caminhos graváveis necessários"
+            ],
+            "es": [
+              "Ejecutar un servicio con sistema de archivos de solo lectura y darle solo las rutas de escritura que necesita"
+            ]
+          },
+          "prerequisites": [
+            "m03.file-permissions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/tmpfs-and-read-only/README.md",
+            "pt-BR": "modules/m03/tmpfs-and-read-only/README.pt-BR.md",
+            "es": "modules/m03/tmpfs-and-read-only/README.es.md"
+          }
+        },
+        {
+          "id": "m03.backup-and-restore",
+          "moduleId": "M03",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Volume Backup and Restore",
+            "pt-BR": "Backup e restauração de volumes",
+            "es": "Copia y restauración de volúmenes"
+          },
+          "objectives": {
+            "en": [
+              "Back up a volume, restore it into a new one and check the data"
+            ],
+            "pt-BR": [
+              "Fazer o backup de um volume, restaurá-lo em outro e conferir os dados"
+            ],
+            "es": [
+              "Hacer una copia de un volumen, restaurarla en otro y comprobar los datos"
+            ]
+          },
+          "prerequisites": [
+            "m03.tmpfs-and-read-only"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/backup-and-restore/README.md",
+            "pt-BR": "modules/m03/backup-and-restore/README.pt-BR.md",
+            "es": "modules/m03/backup-and-restore/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Container Networks",
+        "pt-BR": "Redes de containers",
+        "es": "Redes de contenedores"
+      },
+      "prerequisites": [
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m04.publishing-ports",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Publishing Ports",
+            "pt-BR": "Publicar portas",
+            "es": "Publicar puertos"
+          },
+          "objectives": {
+            "en": [
+              "Publish a port only on the local machine and distinguish it from EXPOSE"
+            ],
+            "pt-BR": [
+              "Publicar uma porta só na máquina local e diferenciar isso de EXPOSE"
+            ],
+            "es": [
+              "Publicar un puerto solo en el equipo local y distinguirlo de EXPOSE"
+            ]
+          },
+          "prerequisites": [
+            "m03.backup-and-restore"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/publishing-ports/README.md",
+            "pt-BR": "modules/m04/publishing-ports/README.pt-BR.md",
+            "es": "modules/m04/publishing-ports/README.es.md"
+          }
+        },
+        {
+          "id": "m04.localhost-in-containers",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "What localhost Means",
+            "pt-BR": "O que localhost significa",
+            "es": "Qué significa localhost"
+          },
+          "objectives": {
+            "en": [
+              "Explain why localhost inside a container is not the host and fix a service that listens only there"
+            ],
+            "pt-BR": [
+              "Explicar por que localhost dentro de um container não é a máquina e corrigir um serviço que só escuta ali"
+            ],
+            "es": [
+              "Explicar por qué localhost dentro de un contenedor no es el equipo y corregir un servicio que solo escucha allí"
+            ]
+          },
+          "prerequisites": [
+            "m04.publishing-ports"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/localhost-in-containers/README.md",
+            "pt-BR": "modules/m04/localhost-in-containers/README.pt-BR.md",
+            "es": "modules/m04/localhost-in-containers/README.es.md"
+          }
+        },
+        {
+          "id": "m04.user-defined-networks",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "User-Defined Networks",
+            "pt-BR": "Redes próprias",
+            "es": "Redes propias"
+          },
+          "objectives": {
+            "en": [
+              "Connect two containers through a network created for them"
+            ],
+            "pt-BR": [
+              "Conectar dois containers por uma rede criada para eles"
+            ],
+            "es": [
+              "Conectar dos contenedores mediante una red creada para ellos"
+            ]
+          },
+          "prerequisites": [
+            "m04.localhost-in-containers"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/user-defined-networks/README.md",
+            "pt-BR": "modules/m04/user-defined-networks/README.pt-BR.md",
+            "es": "modules/m04/user-defined-networks/README.es.md"
+          }
+        },
+        {
+          "id": "m04.service-names-and-dns",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Service Names and DNS",
+            "pt-BR": "Nomes de serviço e DNS",
+            "es": "Nombres de servicio y DNS"
+          },
+          "objectives": {
+            "en": [
+              "Reach a service by name and diagnose a name that does not resolve"
+            ],
+            "pt-BR": [
+              "Acessar um serviço pelo nome e diagnosticar um nome que não resolve"
+            ],
+            "es": [
+              "Acceder a un servicio por su nombre y diagnosticar un nombre que no resuelve"
+            ]
+          },
+          "prerequisites": [
+            "m04.user-defined-networks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/service-names-and-dns/README.md",
+            "pt-BR": "modules/m04/service-names-and-dns/README.pt-BR.md",
+            "es": "modules/m04/service-names-and-dns/README.es.md"
+          }
+        },
+        {
+          "id": "m04.isolating-services",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Isolating Services",
+            "pt-BR": "Isolar serviços",
+            "es": "Aislar servicios"
+          },
+          "objectives": {
+            "en": [
+              "Place a database on an internal network that only the API can reach"
+            ],
+            "pt-BR": [
+              "Colocar um banco em uma rede interna que só a API alcança"
+            ],
+            "es": [
+              "Colocar una base de datos en una red interna a la que solo llega la API"
+            ]
+          },
+          "prerequisites": [
+            "m04.service-names-and-dns"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/isolating-services/README.md",
+            "pt-BR": "modules/m04/isolating-services/README.pt-BR.md",
+            "es": "modules/m04/isolating-services/README.es.md"
+          }
+        },
+        {
+          "id": "m04.reaching-the-host",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Reaching the Host",
+            "pt-BR": "Acessar a máquina",
+            "es": "Acceder al equipo"
+          },
+          "objectives": {
+            "en": [
+              "Compare the ways a container can reach a service on the host and their limits on each system"
+            ],
+            "pt-BR": [
+              "Comparar as formas de um container acessar um serviço da máquina e os limites em cada sistema"
+            ],
+            "es": [
+              "Comparar las formas en que un contenedor accede a un servicio del equipo y sus límites en cada sistema"
+            ]
+          },
+          "prerequisites": [
+            "m04.isolating-services"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/reaching-the-host/README.md",
+            "pt-BR": "modules/m04/reaching-the-host/README.pt-BR.md",
+            "es": "modules/m04/reaching-the-host/README.es.md"
+          }
+        },
+        {
+          "id": "m04.network-diagnosis",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Diagnosing a Connection",
+            "pt-BR": "Diagnosticar uma conexão",
+            "es": "Diagnosticar una conexión"
+          },
+          "objectives": {
+            "en": [
+              "Follow a failed connection through name, network, port, address and process"
+            ],
+            "pt-BR": [
+              "Seguir uma conexão que falhou por nome, rede, porta, endereço e processo"
+            ],
+            "es": [
+              "Seguir una conexión fallida por nombre, red, puerto, dirección y proceso"
+            ]
+          },
+          "prerequisites": [
+            "m04.reaching-the-host"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/network-diagnosis/README.md",
+            "pt-BR": "modules/m04/network-diagnosis/README.pt-BR.md",
+            "es": "modules/m04/network-diagnosis/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Docker Compose",
+        "pt-BR": "Docker Compose",
+        "es": "Docker Compose"
+      },
+      "prerequisites": [
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m05.first-compose-file",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Compose File",
+            "pt-BR": "Seu primeiro arquivo Compose",
+            "es": "Tu primer archivo Compose"
+          },
+          "objectives": {
+            "en": [
+              "Turn a long docker run command into a Compose file and start it"
+            ],
+            "pt-BR": [
+              "Transformar um comando docker run longo em um arquivo Compose e subi-lo"
+            ],
+            "es": [
+              "Convertir un comando docker run largo en un archivo Compose e iniciarlo"
+            ]
+          },
+          "prerequisites": [
+            "m04.network-diagnosis"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/first-compose-file/README.md",
+            "pt-BR": "modules/m05/first-compose-file/README.pt-BR.md",
+            "es": "modules/m05/first-compose-file/README.es.md"
+          }
+        },
+        {
+          "id": "m05.compose-commands",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Daily Compose Commands",
+            "pt-BR": "Comandos diários do Compose",
+            "es": "Comandos diarios de Compose"
+          },
+          "objectives": {
+            "en": [
+              "Use up, ps, logs, exec, stop and down and say what each one keeps or removes"
+            ],
+            "pt-BR": [
+              "Usar up, ps, logs, exec, stop e down e dizer o que cada um mantém ou remove"
+            ],
+            "es": [
+              "Usar up, ps, logs, exec, stop y down y decir qué conserva o elimina cada uno"
+            ]
+          },
+          "prerequisites": [
+            "m05.first-compose-file"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/compose-commands/README.md",
+            "pt-BR": "modules/m05/compose-commands/README.pt-BR.md",
+            "es": "modules/m05/compose-commands/README.es.md"
+          }
+        },
+        {
+          "id": "m05.services-and-networks",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Several Services",
+            "pt-BR": "Vários serviços",
+            "es": "Varios servicios"
+          },
+          "objectives": {
+            "en": [
+              "Describe two services, their network and their volume in one file"
+            ],
+            "pt-BR": [
+              "Descrever dois serviços, a rede e o volume deles em um arquivo"
+            ],
+            "es": [
+              "Describir dos servicios, su red y su volumen en un archivo"
+            ]
+          },
+          "prerequisites": [
+            "m05.compose-commands"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/services-and-networks/README.md",
+            "pt-BR": "modules/m05/services-and-networks/README.pt-BR.md",
+            "es": "modules/m05/services-and-networks/README.es.md"
+          }
+        },
+        {
+          "id": "m05.startup-order",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Startup Order and Readiness",
+            "pt-BR": "Ordem de início e prontidão",
+            "es": "Orden de inicio y disponibilidad"
+          },
+          "objectives": {
+            "en": [
+              "Make a service wait until its dependency is healthy, not only started"
+            ],
+            "pt-BR": [
+              "Fazer um serviço esperar a dependência ficar saudável, e não só iniciada"
+            ],
+            "es": [
+              "Hacer que un servicio espere a que su dependencia esté sana, no solo iniciada"
+            ]
+          },
+          "prerequisites": [
+            "m05.services-and-networks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/startup-order/README.md",
+            "pt-BR": "modules/m05/startup-order/README.pt-BR.md",
+            "es": "modules/m05/startup-order/README.es.md"
+          }
+        },
+        {
+          "id": "m05.variables-and-env-files",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Variables and .env Files",
+            "pt-BR": "Variáveis e arquivos .env",
+            "es": "Variables y archivos .env"
+          },
+          "objectives": {
+            "en": [
+              "Predict the final value of a variable and keep private values out of Git"
+            ],
+            "pt-BR": [
+              "Prever o valor final de uma variável e manter valores privados fora do Git"
+            ],
+            "es": [
+              "Predecir el valor final de una variable y mantener los valores privados fuera de Git"
+            ]
+          },
+          "prerequisites": [
+            "m05.startup-order"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/variables-and-env-files/README.md",
+            "pt-BR": "modules/m05/variables-and-env-files/README.pt-BR.md",
+            "es": "modules/m05/variables-and-env-files/README.es.md"
+          }
+        },
+        {
+          "id": "m05.overrides-and-profiles",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Overrides and Profiles",
+            "pt-BR": "Overrides e perfis",
+            "es": "Overrides y perfiles"
+          },
+          "objectives": {
+            "en": [
+              "Separate development and test settings without copying the whole file"
+            ],
+            "pt-BR": [
+              "Separar as configurações de desenvolvimento e teste sem copiar o arquivo inteiro"
+            ],
+            "es": [
+              "Separar la configuración de desarrollo y de pruebas sin copiar todo el archivo"
+            ]
+          },
+          "prerequisites": [
+            "m05.variables-and-env-files"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/overrides-and-profiles/README.md",
+            "pt-BR": "modules/m05/overrides-and-profiles/README.pt-BR.md",
+            "es": "modules/m05/overrides-and-profiles/README.es.md"
+          }
+        },
+        {
+          "id": "m05.rebuild-and-watch",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Rebuilding During Development",
+            "pt-BR": "Reconstruir durante o desenvolvimento",
+            "es": "Reconstruir durante el desarrollo"
+          },
+          "objectives": {
+            "en": [
+              "Choose between restarting, recreating and rebuilding after each kind of change"
+            ],
+            "pt-BR": [
+              "Escolher entre reiniciar, recriar e reconstruir depois de cada tipo de mudança"
+            ],
+            "es": [
+              "Elegir entre reiniciar, recrear y reconstruir tras cada tipo de cambio"
+            ]
+          },
+          "prerequisites": [
+            "m05.overrides-and-profiles"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/rebuild-and-watch/README.md",
+            "pt-BR": "modules/m05/rebuild-and-watch/README.pt-BR.md",
+            "es": "modules/m05/rebuild-and-watch/README.es.md"
+          }
+        },
+        {
+          "id": "m05.validating-compose",
+          "moduleId": "M05",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Validating a Compose File",
+            "pt-BR": "Validar um arquivo Compose",
+            "es": "Validar un archivo Compose"
+          },
+          "objectives": {
+            "en": [
+              "Read the resolved configuration and find unsafe or unexpected settings"
+            ],
+            "pt-BR": [
+              "Ler a configuração resolvida e encontrar opções inseguras ou inesperadas"
+            ],
+            "es": [
+              "Leer la configuración resuelta y encontrar opciones inseguras o inesperadas"
+            ]
+          },
+          "prerequisites": [
+            "m05.rebuild-and-watch"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/validating-compose/README.md",
+            "pt-BR": "modules/m05/validating-compose/README.pt-BR.md",
+            "es": "modules/m05/validating-compose/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "An API with Its Database",
+        "pt-BR": "Uma API com o banco dela",
+        "es": "Una API con su base de datos"
+      },
+      "prerequisites": [
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m06.from-sqlite-to-postgresql",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "From SQLite to PostgreSQL",
+            "pt-BR": "Do SQLite para o PostgreSQL",
+            "es": "De SQLite a PostgreSQL"
+          },
+          "objectives": {
+            "en": [
+              "Explain when a separate database service is worth its cost"
+            ],
+            "pt-BR": [
+              "Explicar quando um serviço de banco separado compensa o custo"
+            ],
+            "es": [
+              "Explicar cuándo compensa el coste de un servicio de base de datos separado"
+            ]
+          },
+          "prerequisites": [
+            "m05.validating-compose"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/from-sqlite-to-postgresql/README.md",
+            "pt-BR": "modules/m06/from-sqlite-to-postgresql/README.pt-BR.md",
+            "es": "modules/m06/from-sqlite-to-postgresql/README.es.md"
+          }
+        },
+        {
+          "id": "m06.postgresql-container",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "PostgreSQL in a Container",
+            "pt-BR": "PostgreSQL em container",
+            "es": "PostgreSQL en un contenedor"
+          },
+          "objectives": {
+            "en": [
+              "Run PostgreSQL with a volume, a health check and no port open to the host"
+            ],
+            "pt-BR": [
+              "Executar o PostgreSQL com volume, healthcheck e nenhuma porta aberta para a máquina"
+            ],
+            "es": [
+              "Ejecutar PostgreSQL con un volumen, una comprobación de salud y ningún puerto abierto al equipo"
+            ]
+          },
+          "prerequisites": [
+            "m06.from-sqlite-to-postgresql"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/postgresql-container/README.md",
+            "pt-BR": "modules/m06/postgresql-container/README.pt-BR.md",
+            "es": "modules/m06/postgresql-container/README.es.md"
+          }
+        },
+        {
+          "id": "m06.fastapi-image",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "An Image for FastAPI",
+            "pt-BR": "Uma imagem para o FastAPI",
+            "es": "Una imagen para FastAPI"
+          },
+          "objectives": {
+            "en": [
+              "Build a non-root FastAPI image from the hashed lock"
+            ],
+            "pt-BR": [
+              "Construir uma imagem FastAPI sem root a partir do lock com hashes"
+            ],
+            "es": [
+              "Construir una imagen de FastAPI sin root a partir del lock con hashes"
+            ]
+          },
+          "prerequisites": [
+            "m06.postgresql-container"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/fastapi-image/README.md",
+            "pt-BR": "modules/m06/fastapi-image/README.pt-BR.md",
+            "es": "modules/m06/fastapi-image/README.es.md"
+          }
+        },
+        {
+          "id": "m06.connecting-api-and-database",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Connecting API and Database",
+            "pt-BR": "Conectar a API ao banco",
+            "es": "Conectar la API con la base de datos"
+          },
+          "objectives": {
+            "en": [
+              "Connect the API by service name and handle a database that is not ready"
+            ],
+            "pt-BR": [
+              "Conectar a API pelo nome do serviço e lidar com um banco que ainda não está pronto"
+            ],
+            "es": [
+              "Conectar la API por nombre de servicio y manejar una base de datos que aún no está lista"
+            ]
+          },
+          "prerequisites": [
+            "m06.fastapi-image"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/connecting-api-and-database/README.md",
+            "pt-BR": "modules/m06/connecting-api-and-database/README.pt-BR.md",
+            "es": "modules/m06/connecting-api-and-database/README.es.md"
+          }
+        },
+        {
+          "id": "m06.migrations-and-seed-data",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Migrations and Seed Data",
+            "pt-BR": "Migrações e dados iniciais",
+            "es": "Migraciones y datos iniciales"
+          },
+          "objectives": {
+            "en": [
+              "Apply the schema and fictional data once, in a repeatable step"
+            ],
+            "pt-BR": [
+              "Aplicar o esquema e os dados fictícios uma vez, em uma etapa repetível"
+            ],
+            "es": [
+              "Aplicar el esquema y los datos ficticios una vez, en un paso repetible"
+            ]
+          },
+          "prerequisites": [
+            "m06.connecting-api-and-database"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/migrations-and-seed-data/README.md",
+            "pt-BR": "modules/m06/migrations-and-seed-data/README.pt-BR.md",
+            "es": "modules/m06/migrations-and-seed-data/README.es.md"
+          }
+        },
+        {
+          "id": "m06.database-credentials",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Database Credentials",
+            "pt-BR": "Credenciais do banco",
+            "es": "Credenciales de la base de datos"
+          },
+          "objectives": {
+            "en": [
+              "Deliver a local password as a file and keep it out of the image, the logs and Git"
+            ],
+            "pt-BR": [
+              "Entregar uma senha local como arquivo e mantê-la fora da imagem, dos logs e do Git"
+            ],
+            "es": [
+              "Entregar una contraseña local como archivo y mantenerla fuera de la imagen, los logs y Git"
+            ]
+          },
+          "prerequisites": [
+            "m06.migrations-and-seed-data"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/database-credentials/README.md",
+            "pt-BR": "modules/m06/database-credentials/README.pt-BR.md",
+            "es": "modules/m06/database-credentials/README.es.md"
+          }
+        },
+        {
+          "id": "m06.testing-with-containers",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing Against a Real Database",
+            "pt-BR": "Testar com um banco real",
+            "es": "Probar con una base de datos real"
+          },
+          "objectives": {
+            "en": [
+              "Run integration tests against a disposable PostgreSQL and leave nothing behind"
+            ],
+            "pt-BR": [
+              "Executar testes de integração em um PostgreSQL descartável e não deixar nada para trás"
+            ],
+            "es": [
+              "Ejecutar pruebas de integración con un PostgreSQL desechable y no dejar nada atrás"
+            ]
+          },
+          "prerequisites": [
+            "m06.database-credentials"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/testing-with-containers/README.md",
+            "pt-BR": "modules/m06/testing-with-containers/README.pt-BR.md",
+            "es": "modules/m06/testing-with-containers/README.es.md"
+          }
+        },
+        {
+          "id": "m06.reproducible-environment",
+          "moduleId": "M06",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "A Reproducible Environment",
+            "pt-BR": "Um ambiente reproduzível",
+            "es": "Un entorno reproducible"
+          },
+          "objectives": {
+            "en": [
+              "Start the whole project from a clean clone with one command and check it"
+            ],
+            "pt-BR": [
+              "Subir o projeto inteiro a partir de um clone limpo com um comando e conferi-lo"
+            ],
+            "es": [
+              "Iniciar todo el proyecto desde un clon limpio con un comando y comprobarlo"
+            ]
+          },
+          "prerequisites": [
+            "m06.testing-with-containers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/reproducible-environment/README.md",
+            "pt-BR": "modules/m06/reproducible-environment/README.pt-BR.md",
+            "es": "modules/m06/reproducible-environment/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Security & Smaller Images",
+        "pt-BR": "Segurança e imagens menores",
+        "es": "Seguridad e imágenes más pequeñas"
+      },
+      "prerequisites": [
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m07.what-containers-isolate",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What Containers Isolate",
+            "pt-BR": "O que os containers isolam",
+            "es": "Qué aíslan los contenedores"
+          },
+          "objectives": {
+            "en": [
+              "Explain the limits of container isolation and why access to the engine is powerful"
+            ],
+            "pt-BR": [
+              "Explicar os limites do isolamento dos containers e por que o acesso à engine dá tanto poder"
+            ],
+            "es": [
+              "Explicar los límites del aislamiento de los contenedores y por qué el acceso a la engine da tanto poder"
+            ]
+          },
+          "prerequisites": [
+            "m06.reproducible-environment"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/what-containers-isolate/README.md",
+            "pt-BR": "modules/m07/what-containers-isolate/README.pt-BR.md",
+            "es": "modules/m07/what-containers-isolate/README.es.md"
+          }
+        },
+        {
+          "id": "m07.running-without-root",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Running Without Root",
+            "pt-BR": "Executar sem root",
+            "es": "Ejecutar sin root"
+          },
+          "objectives": {
+            "en": [
+              "Change an image to a regular user and prove which user runs the process"
+            ],
+            "pt-BR": [
+              "Mudar uma imagem para um usuário comum e provar qual usuário executa o processo"
+            ],
+            "es": [
+              "Cambiar una imagen a un usuario normal y demostrar qué usuario ejecuta el proceso"
+            ]
+          },
+          "prerequisites": [
+            "m07.what-containers-isolate"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/running-without-root/README.md",
+            "pt-BR": "modules/m07/running-without-root/README.pt-BR.md",
+            "es": "modules/m07/running-without-root/README.es.md"
+          }
+        },
+        {
+          "id": "m07.multi-stage-builds",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Multi-Stage Builds",
+            "pt-BR": "Builds em várias etapas",
+            "es": "Builds en varias etapas"
+          },
+          "objectives": {
+            "en": [
+              "Separate build tools from the final image and measure the difference"
+            ],
+            "pt-BR": [
+              "Separar as ferramentas de build da imagem final e medir a diferença"
+            ],
+            "es": [
+              "Separar las herramientas de build de la imagen final y medir la diferencia"
+            ]
+          },
+          "prerequisites": [
+            "m07.running-without-root"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/multi-stage-builds/README.md",
+            "pt-BR": "modules/m07/multi-stage-builds/README.pt-BR.md",
+            "es": "modules/m07/multi-stage-builds/README.es.md"
+          }
+        },
+        {
+          "id": "m07.dropping-privileges",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Dropping Privileges",
+            "pt-BR": "Reduzir privilégios",
+            "es": "Reducir privilegios"
+          },
+          "objectives": {
+            "en": [
+              "Remove capabilities and privilege escalation and justify each exception"
+            ],
+            "pt-BR": [
+              "Remover capacidades e escalada de privilégios e justificar cada exceção"
+            ],
+            "es": [
+              "Eliminar capacidades y escalada de privilegios y justificar cada excepción"
+            ]
+          },
+          "prerequisites": [
+            "m07.multi-stage-builds"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/dropping-privileges/README.md",
+            "pt-BR": "modules/m07/dropping-privileges/README.pt-BR.md",
+            "es": "modules/m07/dropping-privileges/README.es.md"
+          }
+        },
+        {
+          "id": "m07.build-secrets",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Secrets During the Build",
+            "pt-BR": "Segredos durante o build",
+            "es": "Secretos durante el build"
+          },
+          "objectives": {
+            "en": [
+              "Use a build secret and prove that it is not in any layer or in the history"
+            ],
+            "pt-BR": [
+              "Usar um segredo de build e provar que ele não está em nenhuma camada nem no histórico"
+            ],
+            "es": [
+              "Usar un secreto de build y demostrar que no está en ninguna capa ni en el historial"
+            ]
+          },
+          "prerequisites": [
+            "m07.dropping-privileges"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/build-secrets/README.md",
+            "pt-BR": "modules/m07/build-secrets/README.pt-BR.md",
+            "es": "modules/m07/build-secrets/README.es.md"
+          }
+        },
+        {
+          "id": "m07.updating-images",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Updating Pinned Images",
+            "pt-BR": "Atualizar imagens fixadas",
+            "es": "Actualizar imágenes fijadas"
+          },
+          "objectives": {
+            "en": [
+              "Update a digest in a reviewed change and read a vulnerability report with judgment"
+            ],
+            "pt-BR": [
+              "Atualizar um digest em uma mudança revisada e ler com critério um relatório de vulnerabilidades"
+            ],
+            "es": [
+              "Actualizar un digest en un cambio revisado y leer con criterio un informe de vulnerabilidades"
+            ]
+          },
+          "prerequisites": [
+            "m07.build-secrets"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/updating-images/README.md",
+            "pt-BR": "modules/m07/updating-images/README.pt-BR.md",
+            "es": "modules/m07/updating-images/README.es.md"
+          }
+        },
+        {
+          "id": "m07.security-review",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Container Security Review",
+            "pt-BR": "Revisão de segurança de containers",
+            "es": "Revisión de seguridad de contenedores"
+          },
+          "objectives": {
+            "en": [
+              "Review an image and a Compose file by risk and order the fixes"
+            ],
+            "pt-BR": [
+              "Revisar uma imagem e um arquivo Compose por risco e ordenar as correções"
+            ],
+            "es": [
+              "Revisar una imagen y un archivo Compose por riesgo y ordenar las correcciones"
+            ]
+          },
+          "prerequisites": [
+            "m07.updating-images"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/security-review/README.md",
+            "pt-BR": "modules/m07/security-review/README.pt-BR.md",
+            "es": "modules/m07/security-review/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "Diagnosis & Operation",
+        "pt-BR": "Diagnóstico e operação",
+        "es": "Diagnóstico y operación"
+      },
+      "prerequisites": [
+        "M07"
+      ],
+      "entries": [
+        {
+          "id": "m08.exit-codes-and-states",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Exit Codes and States",
+            "pt-BR": "Códigos de saída e estados",
+            "es": "Códigos de salida y estados"
+          },
+          "objectives": {
+            "en": [
+              "Read the state and exit code of a stopped container and propose the next check"
+            ],
+            "pt-BR": [
+              "Ler o estado e o código de saída de um container parado e propor a próxima verificação"
+            ],
+            "es": [
+              "Leer el estado y el código de salida de un contenedor detenido y proponer la siguiente comprobación"
+            ]
+          },
+          "prerequisites": [
+            "m07.security-review"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/exit-codes-and-states/README.md",
+            "pt-BR": "modules/m08/exit-codes-and-states/README.pt-BR.md",
+            "es": "modules/m08/exit-codes-and-states/README.es.md"
+          }
+        },
+        {
+          "id": "m08.useful-logs",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Useful Logs",
+            "pt-BR": "Logs úteis",
+            "es": "Logs útiles"
+          },
+          "objectives": {
+            "en": [
+              "Send logs to standard output, filter them and limit their size"
+            ],
+            "pt-BR": [
+              "Enviar logs para a saída padrão, filtrá-los e limitar o tamanho"
+            ],
+            "es": [
+              "Enviar logs a la salida estándar, filtrarlos y limitar su tamaño"
+            ]
+          },
+          "prerequisites": [
+            "m08.exit-codes-and-states"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/useful-logs/README.md",
+            "pt-BR": "modules/m08/useful-logs/README.pt-BR.md",
+            "es": "modules/m08/useful-logs/README.es.md"
+          }
+        },
+        {
+          "id": "m08.resource-limits",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Memory and CPU Limits",
+            "pt-BR": "Limites de memória e CPU",
+            "es": "Límites de memoria y CPU"
+          },
+          "objectives": {
+            "en": [
+              "Limit the memory and CPU of a container and recognize when it was killed for memory"
+            ],
+            "pt-BR": [
+              "Limitar memória e CPU de um container e reconhecer quando ele foi encerrado por falta de memória"
+            ],
+            "es": [
+              "Limitar la memoria y la CPU de un contenedor y reconocer cuándo se terminó por falta de memoria"
+            ]
+          },
+          "prerequisites": [
+            "m08.useful-logs"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/resource-limits/README.md",
+            "pt-BR": "modules/m08/resource-limits/README.pt-BR.md",
+            "es": "modules/m08/resource-limits/README.es.md"
+          }
+        },
+        {
+          "id": "m08.restart-policies",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Restart Policies",
+            "pt-BR": "Políticas de reinício",
+            "es": "Políticas de reinicio"
+          },
+          "objectives": {
+            "en": [
+              "Choose a restart policy and explain why it can hide a defect"
+            ],
+            "pt-BR": [
+              "Escolher uma política de reinício e explicar por que ela pode esconder um defeito"
+            ],
+            "es": [
+              "Elegir una política de reinicio y explicar por qué puede ocultar un defecto"
+            ]
+          },
+          "prerequisites": [
+            "m08.resource-limits"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/restart-policies/README.md",
+            "pt-BR": "modules/m08/restart-policies/README.pt-BR.md",
+            "es": "modules/m08/restart-policies/README.es.md"
+          }
+        },
+        {
+          "id": "m08.disk-usage",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Disk Usage and Pruning",
+            "pt-BR": "Uso de disco e limpeza",
+            "es": "Uso de disco y limpieza"
+          },
+          "objectives": {
+            "en": [
+              "Find what uses the disk and remove it without deleting data that is still needed"
+            ],
+            "pt-BR": [
+              "Descobrir o que ocupa o disco e remover sem apagar dados ainda necessários"
+            ],
+            "es": [
+              "Descubrir qué ocupa el disco y eliminarlo sin borrar datos que aún se necesitan"
+            ]
+          },
+          "prerequisites": [
+            "m08.restart-policies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/disk-usage/README.md",
+            "pt-BR": "modules/m08/disk-usage/README.pt-BR.md",
+            "es": "modules/m08/disk-usage/README.es.md"
+          }
+        },
+        {
+          "id": "m08.debugging-a-broken-stack",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Debugging a Broken Stack",
+            "pt-BR": "Diagnosticar um conjunto quebrado",
+            "es": "Diagnosticar un conjunto roto"
+          },
+          "objectives": {
+            "en": [
+              "Reproduce a failure across services, isolate one cause and confirm the fix"
+            ],
+            "pt-BR": [
+              "Reproduzir uma falha entre serviços, isolar uma causa e confirmar a correção"
+            ],
+            "es": [
+              "Reproducir un fallo entre servicios, aislar una causa y confirmar la corrección"
+            ]
+          },
+          "prerequisites": [
+            "m08.disk-usage"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/debugging-a-broken-stack/README.md",
+            "pt-BR": "modules/m08/debugging-a-broken-stack/README.pt-BR.md",
+            "es": "modules/m08/debugging-a-broken-stack/README.es.md"
+          }
+        },
+        {
+          "id": "m08.beyond-one-machine",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Beyond One Machine",
+            "pt-BR": "Além de uma máquina",
+            "es": "Más allá de un equipo"
+          },
+          "objectives": {
+            "en": [
+              "Decide when Compose is enough and list what a production environment still needs"
+            ],
+            "pt-BR": [
+              "Decidir quando o Compose basta e listar o que um ambiente de produção ainda exige"
+            ],
+            "es": [
+              "Decidir cuándo basta Compose y enumerar lo que aún exige un entorno de producción"
+            ]
+          },
+          "prerequisites": [
+            "m08.debugging-a-broken-stack"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/beyond-one-machine/README.md",
+            "pt-BR": "modules/m08/beyond-one-machine/README.pt-BR.md",
+            "es": "modules/m08/beyond-one-machine/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M08"
+      ],
+      "entries": [
+        {
+          "id": "m09.containerized-api",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "Containerized API",
+            "pt-BR": "Containerized API",
+            "es": "Containerized API"
+          },
+          "objectives": {
+            "en": [
+              "Package a small API in a pinned, non-root image that stops cleanly"
+            ],
+            "pt-BR": [
+              "Empacotar uma API pequena em uma imagem fixada, sem root e que para de forma limpa"
+            ],
+            "es": [
+              "Empaquetar una API pequeña en una imagen fijada, sin root y que se detiene limpiamente"
+            ]
+          },
+          "prerequisites": [
+            "m02.reviewing-a-dockerfile"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/containerized-api/README.md",
+            "pt-BR": "projects/containerized-api/README.pt-BR.md",
+            "es": "projects/containerized-api/README.es.md"
+          }
+        },
+        {
+          "id": "m09.persistent-stock-data",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "Persistent Stock Data",
+            "pt-BR": "Persistent Stock Data",
+            "es": "Persistent Stock Data"
+          },
+          "objectives": {
+            "en": [
+              "Keep, back up and restore the stock data while containers are replaced"
+            ],
+            "pt-BR": [
+              "Manter, copiar e restaurar os dados do estoque enquanto os containers são trocados"
+            ],
+            "es": [
+              "Conservar, copiar y restaurar los datos del inventario mientras se reemplazan los contenedores"
+            ]
+          },
+          "prerequisites": [
+            "m03.backup-and-restore"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/persistent-stock-data/README.md",
+            "pt-BR": "projects/persistent-stock-data/README.pt-BR.md",
+            "es": "projects/persistent-stock-data/README.es.md"
+          }
+        },
+        {
+          "id": "m09.dockerfile-repair",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Dockerfile Repair",
+            "pt-BR": "Dockerfile Repair",
+            "es": "Dockerfile Repair"
+          },
+          "objectives": {
+            "en": [
+              "Find and fix every planted defect in a Dockerfile"
+            ],
+            "pt-BR": [
+              "Encontrar e corrigir todos os defeitos plantados em um Dockerfile"
+            ],
+            "es": [
+              "Encontrar y corregir todos los defectos plantados en un Dockerfile"
+            ]
+          },
+          "prerequisites": [
+            "m02.reviewing-a-dockerfile"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/dockerfile-repair/README.md",
+            "pt-BR": "projects/dockerfile-repair/README.pt-BR.md",
+            "es": "projects/dockerfile-repair/README.es.md"
+          }
+        },
+        {
+          "id": "m09.api-and-postgresql-stack",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "API & PostgreSQL Stack",
+            "pt-BR": "API & PostgreSQL Stack",
+            "es": "API & PostgreSQL Stack"
+          },
+          "objectives": {
+            "en": [
+              "Reproduce an API with its database from a clean clone with Compose"
+            ],
+            "pt-BR": [
+              "Reproduzir uma API com o banco dela a partir de um clone limpo com o Compose"
+            ],
+            "es": [
+              "Reproducir una API con su base de datos desde un clon limpio con Compose"
+            ]
+          },
+          "prerequisites": [
+            "m06.reproducible-environment"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/api-and-postgresql-stack/README.md",
+            "pt-BR": "projects/api-and-postgresql-stack/README.pt-BR.md",
+            "es": "projects/api-and-postgresql-stack/README.es.md"
+          }
+        },
+        {
+          "id": "m09.smaller-images",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Smaller Images",
+            "pt-BR": "Smaller Images",
+            "es": "Smaller Images"
+          },
+          "objectives": {
+            "en": [
+              "Reduce an image with several stages and show what was removed and why"
+            ],
+            "pt-BR": [
+              "Reduzir uma imagem com várias etapas e mostrar o que saiu e por quê"
+            ],
+            "es": [
+              "Reducir una imagen con varias etapas y mostrar qué se quitó y por qué"
+            ]
+          },
+          "prerequisites": [
+            "m07.multi-stage-builds"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/smaller-images/README.md",
+            "pt-BR": "projects/smaller-images/README.pt-BR.md",
+            "es": "projects/smaller-images/README.es.md"
+          }
+        },
+        {
+          "id": "m09.development-and-test-environments",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Development & Test Environments",
+            "pt-BR": "Development & Test Environments",
+            "es": "Development & Test Environments"
+          },
+          "objectives": {
+            "en": [
+              "Separate development and test environments that do not share data"
+            ],
+            "pt-BR": [
+              "Separar ambientes de desenvolvimento e teste que não compartilham dados"
+            ],
+            "es": [
+              "Separar entornos de desarrollo y de pruebas que no comparten datos"
+            ]
+          },
+          "prerequisites": [
+            "m05.overrides-and-profiles",
+            "m06.testing-with-containers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/development-and-test-environments/README.md",
+            "pt-BR": "projects/development-and-test-environments/README.pt-BR.md",
+            "es": "projects/development-and-test-environments/README.es.md"
+          }
+        },
+        {
+          "id": "m09.compose-stack-rescue",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Compose Stack Rescue",
+            "pt-BR": "Compose Stack Rescue",
+            "es": "Compose Stack Rescue"
+          },
+          "objectives": {
+            "en": [
+              "Recover a stack with several failures and explain the evidence for each cause"
+            ],
+            "pt-BR": [
+              "Recuperar um conjunto com várias falhas e explicar a evidência de cada causa"
+            ],
+            "es": [
+              "Recuperar un conjunto con varios fallos y explicar la evidencia de cada causa"
+            ]
+          },
+          "prerequisites": [
+            "m08.debugging-a-broken-stack"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/compose-stack-rescue/README.md",
+            "pt-BR": "projects/compose-stack-rescue/README.pt-BR.md",
+            "es": "projects/compose-stack-rescue/README.es.md"
+          }
+        },
+        {
+          "id": "m09.security-and-operation-review",
+          "moduleId": "M09",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Security & Operation Review",
+            "pt-BR": "Security & Operation Review",
+            "es": "Security & Operation Review"
+          },
+          "objectives": {
+            "en": [
+              "Review a stack by risk and defend a plan for updates, backup and limits"
+            ],
+            "pt-BR": [
+              "Revisar um conjunto por risco e defender um plano de atualização, backup e limites"
+            ],
+            "es": [
+              "Revisar un conjunto por riesgo y defender un plan de actualización, copias y límites"
+            ]
+          },
+          "prerequisites": [
+            "m07.security-review",
+            "m08.beyond-one-machine"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/security-and-operation-review/README.md",
+            "pt-BR": "projects/security-and-operation-review/README.pt-BR.md",
+            "es": "projects/security-and-operation-review/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "order": 11,
+      "titles": {
+        "en": "Docker Reference",
+        "pt-BR": "Referência de Docker",
+        "es": "Referencia de Docker"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m10.container-commands",
+          "moduleId": "M10",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Container Commands",
+            "pt-BR": "Comandos de containers",
+            "es": "Comandos de contenedores"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Container Commands category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Comandos de containers por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Comandos de contenedores por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 11,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/container-commands/README.md",
+            "pt-BR": "reference/container-commands/README.pt-BR.md",
+            "es": "reference/container-commands/README.es.md"
+          }
+        },
+        {
+          "id": "m10.image-commands",
+          "moduleId": "M10",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Image Commands",
+            "pt-BR": "Comandos de imagens",
+            "es": "Comandos de imágenes"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Image Commands category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Comandos de imagens por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Comandos de imágenes por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 9,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/image-commands/README.md",
+            "pt-BR": "reference/image-commands/README.pt-BR.md",
+            "es": "reference/image-commands/README.es.md"
+          }
+        },
+        {
+          "id": "m10.dockerfile-instructions",
+          "moduleId": "M10",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "Dockerfile Instructions",
+            "pt-BR": "Instruções do Dockerfile",
+            "es": "Instrucciones del Dockerfile"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Dockerfile Instructions category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Instruções do Dockerfile por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Instrucciones del Dockerfile por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 14,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/dockerfile-instructions/README.md",
+            "pt-BR": "reference/dockerfile-instructions/README.pt-BR.md",
+            "es": "reference/dockerfile-instructions/README.es.md"
+          }
+        },
+        {
+          "id": "m10.build-options",
+          "moduleId": "M10",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "Build Options",
+            "pt-BR": "Opções de build",
+            "es": "Opciones de build"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Build Options category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Opções de build por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Opciones de build por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 8,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/build-options/README.md",
+            "pt-BR": "reference/build-options/README.pt-BR.md",
+            "es": "reference/build-options/README.es.md"
+          }
+        },
+        {
+          "id": "m10.volume-and-mount-options",
+          "moduleId": "M10",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Volume and Mount Options",
+            "pt-BR": "Opções de volumes e mounts",
+            "es": "Opciones de volúmenes y mounts"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Volume and Mount Options category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Opções de volumes e mounts por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Opciones de volúmenes y mounts por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 8,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/volume-and-mount-options/README.md",
+            "pt-BR": "reference/volume-and-mount-options/README.pt-BR.md",
+            "es": "reference/volume-and-mount-options/README.es.md"
+          }
+        },
+        {
+          "id": "m10.network-options",
+          "moduleId": "M10",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Network Options",
+            "pt-BR": "Opções de rede",
+            "es": "Opciones de red"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Network Options category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Opções de rede por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Opciones de red por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 7,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/network-options/README.md",
+            "pt-BR": "reference/network-options/README.pt-BR.md",
+            "es": "reference/network-options/README.es.md"
+          }
+        },
+        {
+          "id": "m10.compose-commands",
+          "moduleId": "M10",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Compose Commands",
+            "pt-BR": "Comandos do Compose",
+            "es": "Comandos de Compose"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Compose Commands category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Comandos do Compose por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Comandos de Compose por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 9,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/compose-commands/README.md",
+            "pt-BR": "reference/compose-commands/README.pt-BR.md",
+            "es": "reference/compose-commands/README.es.md"
+          }
+        },
+        {
+          "id": "m10.compose-service-keys",
+          "moduleId": "M10",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Compose Service Keys",
+            "pt-BR": "Chaves de serviço do Compose",
+            "es": "Claves de servicio de Compose"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Compose Service Keys category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Chaves de serviço do Compose por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Claves de servicio de Compose por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 12,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/compose-service-keys/README.md",
+            "pt-BR": "reference/compose-service-keys/README.pt-BR.md",
+            "es": "reference/compose-service-keys/README.es.md"
+          }
+        },
+        {
+          "id": "m10.health-and-restart",
+          "moduleId": "M10",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Health and Restart",
+            "pt-BR": "Saúde e reinício",
+            "es": "Salud y reinicio"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Health and Restart category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Saúde e reinício por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Salud y reinicio por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 5,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/health-and-restart/README.md",
+            "pt-BR": "reference/health-and-restart/README.pt-BR.md",
+            "es": "reference/health-and-restart/README.es.md"
+          }
+        },
+        {
+          "id": "m10.security-options",
+          "moduleId": "M10",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "Security Options",
+            "pt-BR": "Opções de segurança",
+            "es": "Opciones de seguridad"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Security Options category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Opções de segurança por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Opciones de seguridad por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 6,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/security-options/README.md",
+            "pt-BR": "reference/security-options/README.pt-BR.md",
+            "es": "reference/security-options/README.es.md"
+          }
+        },
+        {
+          "id": "m10.inspection-and-logs",
+          "moduleId": "M10",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "Inspection and Logs",
+            "pt-BR": "Inspeção e logs",
+            "es": "Inspección y logs"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Inspection and Logs category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Inspeção e logs por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Inspección y logs por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 6,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/inspection-and-logs/README.md",
+            "pt-BR": "reference/inspection-and-logs/README.pt-BR.md",
+            "es": "reference/inspection-and-logs/README.es.md"
+          }
+        },
+        {
+          "id": "m10.cleanup-commands",
+          "moduleId": "M10",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Cleanup Commands",
+            "pt-BR": "Comandos de limpeza",
+            "es": "Comandos de limpieza"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Cleanup Commands category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Comandos de limpeza por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Comandos de limpieza por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "targetEntries": 5,
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/cleanup-commands/README.md",
+            "pt-BR": "reference/cleanup-commands/README.pt-BR.md",
+            "es": "reference/cleanup-commands/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "order": 12,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m11.quiz-junior",
+          "moduleId": "M11",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Quiz",
+            "pt-BR": "Quiz Junior",
+            "es": "Quiz Junior"
+          },
+          "objectives": {
+            "en": [
+              "Check Junior-level Docker knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de Docker de nível Junior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de Docker de nivel Junior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-mid",
+          "moduleId": "M11",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Quiz",
+            "pt-BR": "Quiz Mid-level",
+            "es": "Quiz Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Check Mid-level Docker knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de Docker de nível Mid-level com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de Docker de nivel Mid-level con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-senior",
+          "moduleId": "M11",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Quiz",
+            "pt-BR": "Quiz Senior",
+            "es": "Quiz Senior"
+          },
+          "objectives": {
+            "en": [
+              "Check Senior-level Docker knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de Docker de nível Senior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de Docker de nivel Senior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.challenges",
+          "moduleId": "M11",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "Challenges",
+            "pt-BR": "Desafios",
+            "es": "Desafíos"
+          },
+          "objectives": {
+            "en": [
+              "Solve 12 practical challenges checked by fixed checks and planted defects"
+            ],
+            "pt-BR": [
+              "Resolver 12 desafios práticos conferidos por verificações fixas e defeitos plantados"
+            ],
+            "es": [
+              "Resolver 12 desafíos prácticos comprobados con verificaciones fijas y defectos plantados"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "challenges/README.md",
+            "pt-BR": "challenges/README.pt-BR.md",
+            "es": "challenges/README.es.md"
+          }
+        },
+        {
+          "id": "m11.technical-questions",
+          "moduleId": "M11",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical Interview Questions",
+            "pt-BR": "Perguntas de entrevista técnica",
+            "es": "Preguntas de entrevista técnica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare answers to 24 technical interview questions with model answers and rubrics"
+            ],
+            "pt-BR": [
+              "Preparar respostas para 24 perguntas de entrevista técnica com respostas-modelo e rubricas"
+            ],
+            "es": [
+              "Preparar respuestas para 24 preguntas de entrevista técnica con respuestas modelo y rúbricas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-junior",
+          "moduleId": "M11",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Mock Interview",
+            "pt-BR": "Simulado de entrevista Junior",
+            "es": "Simulacro de entrevista Junior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 30-minute Junior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Junior de 30 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Junior de 30 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-mid",
+          "moduleId": "M11",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Mock Interview",
+            "pt-BR": "Simulado de entrevista Mid-level",
+            "es": "Simulacro de entrevista Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 45-minute Mid-level mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Mid-level de 45 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Mid-level de 45 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-senior",
+          "moduleId": "M11",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Mock Interview",
+            "pt-BR": "Simulado de entrevista Senior",
+            "es": "Simulacro de entrevista Senior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 60-minute Senior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Senior de 60 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Senior de 60 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}

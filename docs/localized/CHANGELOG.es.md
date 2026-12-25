@@ -1,0 +1,7 @@
+# Changelog
+
+[English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
+
+## Sin publicar
+
+- Sprint 1: documentos de fundación, diez ADR, el currículo planificado (12 módulos, 96 entradas) con su esquema y validador, el mapa de superposición, Stockyard 0.1.0 con su imagen y su archivo Compose, y CI en Ubuntu y Windows.
