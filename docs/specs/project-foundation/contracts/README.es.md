@@ -21,6 +21,10 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 [Stockyard](../../../../stockyard/app/server.py) 0.1.0 escucha en el puerto 8080 y ofrece `GET /health`, `GET /items` y `POST /items`. Un `POST` con el mismo `sku` reemplaza la cantidad. Los elementos inválidos devuelven 422, las rutas desconocidas 404 y los cuerpos de más de 4096 bytes 413. `STOCKYARD_HOST`, `STOCKYARD_PORT` y `STOCKYARD_DB` configuran el proceso. En Compose, `STOCKYARD_PORT` elige solo el puerto en el equipo local. Los próximos sprints amplían este contrato por versión.
 
+## Práctica
+
+Cada ejercicio es una carpeta `practice/mNN/slug-de-la-lección` con `start`, `answer` y `exercise.json`: el tipo de archivo (`dockerfile` o `compose`), los problemas esperados en el inicio y los defectos plantados, cada uno con los problemas exactos que debe causar. [`practice/check.py`](../../../../practice/check.py) comprueba el archivo del estudiante, y [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) demuestra el verificador en CI.
+
 ## Learning Hub
 
 El consumidor, el lock y los casos negativos llegan en el Sprint 7.

@@ -30,7 +30,7 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ["docs/roadmap", "docs/adr/README"] + [
+    for base in ["docs/roadmap", "docs/adr/README", "modules/m00/answers/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:
@@ -42,6 +42,7 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/compose_contract.py", "scripts/container_smoke.py",
                   "scripts/validate_curriculum.py", "curriculum/manifest.json",
                   "schemas/curriculum-manifest.schema.json",
+                  "practice/check.py", "scripts/practice_contract.py",
                   "stockyard/Dockerfile", "stockyard/.dockerignore",
                   "stockyard/compose.yaml", "stockyard/app/server.py")
 # ADR-0003: base images are always pinned by tag and digest.
@@ -234,7 +235,9 @@ def validate(root=ROOT):
         if SECRET.search(content):
             errors.append("possible secret: " + relative)
     for relative, content in contents.items():
-        if relative.rsplit("/", 1)[-1] == "Dockerfile":
+        # An exercise starts broken on purpose; practice_contract checks that it is rejected.
+        exercise_start = relative.startswith("practice/") and "/start/" in relative
+        if relative.rsplit("/", 1)[-1] == "Dockerfile" and not exercise_start:
             errors.extend(relative + ": " + problem for problem in dockerfile_errors(content))
     return errors, len(markdown)
 

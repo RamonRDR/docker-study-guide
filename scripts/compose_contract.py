@@ -12,9 +12,9 @@ from pathlib import Path
 COMPOSE = Path(__file__).resolve().parents[1] / "stockyard" / "compose.yaml"
 
 
-def load():
+def load(path=COMPOSE):
     environment = {k: v for k, v in os.environ.items() if not k.upper().startswith("STOCKYARD_")}
-    result = subprocess.run(["docker", "compose", "-f", str(COMPOSE), "config", "--format", "json"],
+    result = subprocess.run(["docker", "compose", "-f", str(path), "config", "--format", "json"],
                             check=True, capture_output=True, timeout=60, env=environment)
     return json.loads(result.stdout)
 

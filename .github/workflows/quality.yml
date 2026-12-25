@@ -61,6 +61,8 @@ jobs:
         run: python -m scripts.compose_contract
       - name: Build, run, replace, stop and remove
         run: python -m scripts.container_smoke
+      - name: Exercises, planted defects and running answers
+        run: python -m scripts.practice_contract --run
 
   # What Windows can prove without Linux containers: the client reads the Compose file, and the app runs.
   docker-client:
@@ -82,6 +84,8 @@ jobs:
           docker compose version
       - name: Compose contract
         run: python -m scripts.compose_contract
+      - name: Exercises and planted defects
+        run: python -m scripts.practice_contract
       - name: Stockyard tests
         working-directory: stockyard
         run: python -m unittest discover -s tests -v

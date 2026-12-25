@@ -117,7 +117,8 @@ class BootstrapTests(unittest.TestCase):
 
     def test_quality_tooling_uses_standard_library_only(self):
         for relative in ("scripts/validate.py", "scripts/compose_contract.py", "scripts/container_smoke.py",
-                         "scripts/validate_curriculum.py", "tests/test_curriculum.py",
+                         "scripts/validate_curriculum.py", "scripts/practice_contract.py", "practice/check.py",
+                         "tests/test_curriculum.py", "tests/test_practice.py", "tests/test_lessons.py",
                          "tests/test_bootstrap.py", "tests/test_compose_contract.py",
                          "stockyard/app/server.py", "stockyard/tests/test_server.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
@@ -131,7 +132,7 @@ class BootstrapTests(unittest.TestCase):
                 for name in names:
                     top = name.split(".")[0]
                     with self.subTest(relative=relative, module=name):
-                        self.assertTrue(top in sys.stdlib_module_names or top in ("scripts", "app"))
+                        self.assertTrue(top in sys.stdlib_module_names or top in ("scripts", "practice", "tests", "app"))
 
 
 if __name__ == "__main__":
