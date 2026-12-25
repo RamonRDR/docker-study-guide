@@ -6,7 +6,7 @@
 
 A free, independent guide to Docker for backend developers, in English, Portuguese and Spanish. You will learn to run and inspect containers, write small and safe images, keep data in volumes, connect services and reproduce an API with its database using Compose. Practice uses Stockyard, a small fictional inventory API that runs on your own machine.
 
-**Status:** in development. The first version of Stockyard is ready, and no lesson has been published yet.
+**Status:** in development. The first version of Stockyard is ready, and the first module, [Getting Started & Environment](modules/m00/why-containers/README.md), is published.
 
 - [Roadmap](docs/roadmap.md)
 - [Specification](docs/specs/project-foundation/specification.md)

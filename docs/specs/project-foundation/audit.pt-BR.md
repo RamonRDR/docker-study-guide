@@ -13,3 +13,14 @@ Conferido localmente em 24/12/2026 no Linux, com Docker Engine 29.10.2 e Compose
 Repositório conferido por leitura em 25/12/2026: público, MIT, `main` em `fd0cb6c`, só squash, exclusão automática de branches mescladas, secret scanning e push protection ligados. O ruleset `main protection` (30489643) está ativo.
 
 Este registro não verifica: Windows, os checks obrigatórios e o Codex Review. A evidência deles fica no PR.
+
+## Sprint 2
+
+Sprint 1 encerrada em 25/12/2026: PR 1 com squash em `3f6b46f`, com os quatro checks obrigatórios aprovados na `main`.
+
+Conferido localmente em 25/12/2026 no Linux, com Docker Engine 29.10.2 e Compose 5.8.1:
+
+- Os comandos do M00 foram executados, e as saídas mostradas vêm deles. As chamadas à API em PowerShell foram executadas com o PowerShell 7 no Linux.
+- O verificador aceita as duas respostas, recusa os dois inícios e os nove defeitos plantados, e não deixa container, rede, volume ou imagem próprios.
+
+Não verificado: Docker Desktop, WSL, macOS e Windows PowerShell 5.1.

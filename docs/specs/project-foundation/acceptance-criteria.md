@@ -2,7 +2,9 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 1. A checked item has evidence in the repository; the others depend on GitHub.
+A checked item has evidence in the repository; the others depend on GitHub.
+
+## Sprint 1
 
 - [x] AC-01.01 · Foundation documents and ten ADRs in three languages
 - [x] AC-01.02 · Manifest with 12 modules and 96 planned entries, stable IDs, objectives and prerequisites
@@ -11,7 +13,17 @@ Sprint 1. A checked item has evidence in the repository; the others depend on Gi
 - [x] AC-01.05 · Stockyard 0.1.0 passes its tests and eight checks in real containers, and leaves nothing behind
 - [x] AC-01.06 · Every base image has a tag and a digest
 - [x] AC-01.07 · Public repository, MIT license and approved settings, read back
-- [ ] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-01.09 · Four required checks in strict mode, read back
-- [ ] AC-01.10 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-01.11 · Authorized squash and check of main after the merge
+- [x] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-01.09 · Four required checks in strict mode, read back
+- [x] AC-01.10 · Codex Review and separate audit on the exact HEAD
+- [x] AC-01.11 · Authorized squash and check of main after the merge
+
+## Sprint 2
+
+- [x] AC-02.01 · Seven M00 lessons in three languages, with the same code, answers and navigation
+- [x] AC-02.02 · Commands and outputs of the lessons observed in real containers on Linux
+- [x] AC-02.03 · The checker accepts each answer and rejects the start and every planted defect
+- [x] AC-02.04 · With `--run`, the checker builds and starts the answers, and leaves nothing behind
+- [ ] AC-02.05 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-02.06 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-02.07 · Authorized squash and check of main after the merge
