@@ -27,10 +27,12 @@ Descarga la imagen que usa este módulo. La etiqueta `3.12-slim` dice la versió
 ```bash
 docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 docker tag python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 practice-python:3.12
-docker run --rm --pull never practice-python:3.12 python --version
+docker run --rm --pull never --user 10001 --cap-drop ALL practice-python:3.12 python --version
 ```
 
 `docker tag` da a la imagen un nombre local corto. No se copia ni se envía nada. `--pull never` prohíbe a la engine buscar en el registry, y `--rm` elimina el contenedor cuando termina.
+
+Sin otras opciones, esta imagen se ejecutaría como root. `--user 10001` usa un usuario normal, y `--cap-drop ALL` quita los permisos especiales que el programa no necesita. Todo contenedor de práctica de esta guía hace lo mismo, en el comando o en la imagen y el archivo Compose.
 
 ## Resultados esperados
 
@@ -60,7 +62,7 @@ La opción `--host` dice al cliente dónde está la engine. La dirección de aba
 docker --host tcp://127.0.0.1:1 --version
 docker --host tcp://127.0.0.1:1 ps
 docker image ls practice-python
-docker run --rm --pull never practice-python:9 python --version
+docker run --rm --pull never --user 10001 --cap-drop ALL practice-python:9 python --version
 ```
 
 ¿Qué comandos fallan, y qué parte da cada error? Compara con la [respuesta](../answers/README.es.md#cliente-engine-y-registry).

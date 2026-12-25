@@ -27,10 +27,12 @@ Download the image that this module uses. The tag `3.12-slim` tells people the v
 ```bash
 docker pull python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 docker tag python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 practice-python:3.12
-docker run --rm --pull never practice-python:3.12 python --version
+docker run --rm --pull never --user 10001 --cap-drop ALL practice-python:3.12 python --version
 ```
 
 `docker tag` gives the image a short local name. Nothing is copied or sent. `--pull never` forbids the engine to look in the registry, and `--rm` removes the container when it ends.
+
+Without other options, this image would run as root. `--user 10001` uses a regular user, and `--cap-drop ALL` takes away the special permissions that the program does not need. Every practice container of this guide does the same, in the command or in the image and the Compose file.
 
 ## Expected results
 
@@ -60,7 +62,7 @@ The option `--host` tells the client where the engine is. The address below has 
 docker --host tcp://127.0.0.1:1 --version
 docker --host tcp://127.0.0.1:1 ps
 docker image ls practice-python
-docker run --rm --pull never practice-python:9 python --version
+docker run --rm --pull never --user 10001 --cap-drop ALL practice-python:9 python --version
 ```
 
 Which commands fail, and which part gives each error? Compare with the [answer](../answers/README.md#client-engine-and-registry).

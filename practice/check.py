@@ -111,7 +111,7 @@ def run_dockerfile(path):
     try:
         docker("build", "--quiet", "--tag", image, "--file", str(path), str(ROOT / "stockyard"))
         code = "import os, app.server; print(os.getuid())"
-        user = docker("run", "--rm", "--network", "none", image, "python", "-c", code)
+        user = docker("run", "--rm", "--network", "none", "--cap-drop", "ALL", image, "python", "-c", code)
         return [] if user.isdigit() and user != "0" else ["the container runs as root"]
     finally:
         docker("image", "rm", "--force", image, check=False)

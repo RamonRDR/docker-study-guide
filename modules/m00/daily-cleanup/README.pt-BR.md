@@ -78,7 +78,7 @@ Estes comandos deixam para trás um container e um volume:
 
 ```bash
 docker volume create practice-notes
-docker run --name practice-left --mount type=volume,src=practice-notes,dst=/notes practice-python:3.12 python -c "open('/notes/a.txt', 'w').write('hi')"
+docker run --name practice-left --user 10001 --cap-drop ALL --mount type=volume,src=practice-notes,dst=/notes practice-python:3.12 python --version
 ```
 
 Antes de executar o próximo comando, escreva o que você espera:

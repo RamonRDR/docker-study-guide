@@ -23,7 +23,7 @@ A stopped container still exists, with its name, its output and its files, until
 ## Examples
 
 ```bash
-docker run --name first practice-python:3.12 python -c "print('Hello from a container')"
+docker run --name first --user 10001 --cap-drop ALL practice-python:3.12 python -c "print('Hello from a container')"
 docker ps
 docker ps --all
 docker logs first
@@ -57,9 +57,9 @@ Give a name to each practice container and remove it by that name. Do not use co
 Before you run them, write for each container what it prints, its exit code and why it stops:
 
 ```bash
-docker run --name two practice-python:3.12 python -c "print(1 + 1)"
-docker run --name zero practice-python:3.12 python -c "1 / 0"
-docker run --name pause practice-python:3.12 python -c "import time; time.sleep(20)"
+docker run --name two --user 10001 --cap-drop ALL practice-python:3.12 python -c "print(1 + 1)"
+docker run --name zero --user 10001 --cap-drop ALL practice-python:3.12 python -c "1 / 0"
+docker run --name pause --user 10001 --cap-drop ALL practice-python:3.12 python -c "import time; time.sleep(20)"
 ```
 
 While the third one runs, open another terminal and run `docker ps`. At the end, read the three states and remove the three containers:

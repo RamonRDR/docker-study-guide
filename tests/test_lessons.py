@@ -37,6 +37,17 @@ class LessonTests(unittest.TestCase):
                     with self.subTest(path=paths[locale]):
                         self.assertEqual(FENCE.findall(read(paths[locale])), english)
 
+    def test_every_run_command_drops_root_and_capabilities(self):
+        # ADR-0004: practice containers run as a regular user, without extra capabilities.
+        commands = [line for entry in self.lessons
+                    for path in (entry["localizedPaths"]["en"], self.answers(entry, "en"))
+                    for block in FENCE.findall(read(path))
+                    for line in block.splitlines() if re.match(r"docker (container )?(run|create)\b", line)]
+        self.assertTrue(commands)
+        for command in commands:
+            with self.subTest(command=command):
+                self.assertIn(" --user 10001 --cap-drop ALL ", command)
+
     def test_each_lesson_links_its_own_answer(self):
         for entry in self.lessons:
             for locale in LOCALES:

@@ -23,7 +23,7 @@ Um container parado ainda existe, com o nome, a saída e os arquivos, até você
 ## Exemplos
 
 ```bash
-docker run --name first practice-python:3.12 python -c "print('Hello from a container')"
+docker run --name first --user 10001 --cap-drop ALL practice-python:3.12 python -c "print('Hello from a container')"
 docker ps
 docker ps --all
 docker logs first
@@ -57,9 +57,9 @@ Dê um nome a cada container de prática e remova por esse nome. Não use comand
 Antes de executar, escreva para cada container o que ele imprime, o código de saída e por que ele para:
 
 ```bash
-docker run --name two practice-python:3.12 python -c "print(1 + 1)"
-docker run --name zero practice-python:3.12 python -c "1 / 0"
-docker run --name pause practice-python:3.12 python -c "import time; time.sleep(20)"
+docker run --name two --user 10001 --cap-drop ALL practice-python:3.12 python -c "print(1 + 1)"
+docker run --name zero --user 10001 --cap-drop ALL practice-python:3.12 python -c "1 / 0"
+docker run --name pause --user 10001 --cap-drop ALL practice-python:3.12 python -c "import time; time.sleep(20)"
 ```
 
 Enquanto o terceiro roda, abra outro terminal e execute `docker ps`. No fim, leia os três estados e remova os três containers:

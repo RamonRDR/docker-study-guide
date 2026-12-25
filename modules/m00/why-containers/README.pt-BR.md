@@ -28,11 +28,11 @@ Um container não corrige um erro no código, não faz backup dos dados, não de
 
 ## Exemplos
 
-Você vai instalar o Docker na próxima aula. Por enquanto, leia estes comandos. Os dois primeiros perguntam qual é o sistema e o kernel dentro de um container, e o último pergunta o kernel da máquina Linux que roda a engine.
+Você vai instalar o Docker na próxima aula. Por enquanto, leia estes comandos. Os dois primeiros perguntam qual é o sistema e o kernel dentro de um container, e o último pergunta o kernel da máquina Linux que roda a engine. As opções antes do nome da imagem são explicadas na terceira aula.
 
 ```bash
-docker run --rm practice-python:3.12 head -n 1 /etc/os-release
-docker run --rm practice-python:3.12 uname -r
+docker run --rm --user 10001 --cap-drop ALL practice-python:3.12 head -n 1 /etc/os-release
+docker run --rm --user 10001 --cap-drop ALL practice-python:3.12 uname -r
 uname -r
 ```
 

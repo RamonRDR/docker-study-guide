@@ -78,7 +78,7 @@ These commands leave a container and a volume behind:
 
 ```bash
 docker volume create practice-notes
-docker run --name practice-left --mount type=volume,src=practice-notes,dst=/notes practice-python:3.12 python -c "open('/notes/a.txt', 'w').write('hi')"
+docker run --name practice-left --user 10001 --cap-drop ALL --mount type=volume,src=practice-notes,dst=/notes practice-python:3.12 python --version
 ```
 
 Before you run the next command, write what you expect:

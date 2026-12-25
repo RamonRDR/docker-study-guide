@@ -23,7 +23,7 @@ Un contenedor detenido todavía existe, con su nombre, su salida y sus archivos,
 ## Ejemplos
 
 ```bash
-docker run --name first practice-python:3.12 python -c "print('Hello from a container')"
+docker run --name first --user 10001 --cap-drop ALL practice-python:3.12 python -c "print('Hello from a container')"
 docker ps
 docker ps --all
 docker logs first
@@ -57,9 +57,9 @@ Da un nombre a cada contenedor de práctica y elimínalo por ese nombre. No uses
 Antes de ejecutarlos, escribe para cada contenedor qué imprime, su código de salida y por qué se detiene:
 
 ```bash
-docker run --name two practice-python:3.12 python -c "print(1 + 1)"
-docker run --name zero practice-python:3.12 python -c "1 / 0"
-docker run --name pause practice-python:3.12 python -c "import time; time.sleep(20)"
+docker run --name two --user 10001 --cap-drop ALL practice-python:3.12 python -c "print(1 + 1)"
+docker run --name zero --user 10001 --cap-drop ALL practice-python:3.12 python -c "1 / 0"
+docker run --name pause --user 10001 --cap-drop ALL practice-python:3.12 python -c "import time; time.sleep(20)"
 ```
 
 Mientras se ejecuta el tercero, abre otra terminal y ejecuta `docker ps`. Al final, lee los tres estados y elimina los tres contenedores:

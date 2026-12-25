@@ -28,11 +28,11 @@ A container does not fix a bug in the code, does not back up data, does not make
 
 ## Examples
 
-You will install Docker in the next lesson. For now, read these commands. The first two ask for the system and the kernel inside a container, and the last one asks for the kernel of the Linux machine that runs the engine.
+You will install Docker in the next lesson. For now, read these commands. The first two ask for the system and the kernel inside a container, and the last one asks for the kernel of the Linux machine that runs the engine. The options before the image name are explained in the third lesson.
 
 ```bash
-docker run --rm practice-python:3.12 head -n 1 /etc/os-release
-docker run --rm practice-python:3.12 uname -r
+docker run --rm --user 10001 --cap-drop ALL practice-python:3.12 head -n 1 /etc/os-release
+docker run --rm --user 10001 --cap-drop ALL practice-python:3.12 uname -r
 uname -r
 ```
 
