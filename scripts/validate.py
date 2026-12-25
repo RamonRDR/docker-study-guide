@@ -9,7 +9,15 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_DOCS = ("README", "AGENTS", "AUTHORS", "CHANGELOG", "CODE_OF_CONDUCT",
              "CONTRIBUTING", "SECURITY", "SUPPORT")
+SPEC_DOCS = ("constitution", "specification", "implementation-plan",
+             "acceptance-criteria", "audit", "overlap-map")
 LOCALES = (".pt-BR", ".es")
+ADR_SLUGS = (
+    "independent-guide", "localization", "dependency-policy",
+    "safe-execution", "stockyard-project", "assessment-model",
+    "integration-contract", "runtime-boundaries", "repository-governance",
+    "platform-compatibility",
+)
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)")
 # Narrow heuristics, not an exhaustive secret scanner.
 SECRET = re.compile(
@@ -20,19 +28,23 @@ SECRET = re.compile(
 PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 
 def required_groups():
-    # Sprint 1 adds the specification, the ADRs and the curriculum to this list.
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ("docs/roadmap",):
+    for base in ["docs/roadmap", "docs/adr/README"] + [
+        "docs/specs/project-foundation/" + n for n in SPEC_DOCS
+    ] + ["docs/specs/project-foundation/contracts/README"] + [
+        "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
 
 REGULAR_MODES = {"100644", "100755"}
 REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/pull_request_template.md", ".github/workflows/quality.yml",
                   "scripts/compose_contract.py", "scripts/container_smoke.py",
+                  "scripts/validate_curriculum.py", "curriculum/manifest.json",
+                  "schemas/curriculum-manifest.schema.json",
                   "stockyard/Dockerfile", "stockyard/.dockerignore",
                   "stockyard/compose.yaml", "stockyard/app/server.py")
-# ADR-0003 joins in Sprint 1: base images are always pinned by tag and digest.
+# ADR-0003: base images are always pinned by tag and digest.
 BASE_IMAGE = re.compile(r"^FROM [a-z0-9./_-]+:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}(?: AS [a-z][a-z0-9-]*)?$")
 
 

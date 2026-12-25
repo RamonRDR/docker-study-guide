@@ -4,4 +4,4 @@
 
 ## Sin publicar
 
-- Sprint 1, primera parte: Stockyard 0.1.0, con su imagen y su archivo Compose, y CI en Ubuntu y Windows.
+- Sprint 1: documentos de fundación, diez ADR, el currículo planificado (12 módulos, 96 entradas) con su esquema y validador, el mapa de superposición, Stockyard 0.1.0 con su imagen y su archivo Compose, y CI en Ubuntu y Windows.

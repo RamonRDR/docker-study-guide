@@ -117,6 +117,7 @@ class BootstrapTests(unittest.TestCase):
 
     def test_quality_tooling_uses_standard_library_only(self):
         for relative in ("scripts/validate.py", "scripts/compose_contract.py", "scripts/container_smoke.py",
+                         "scripts/validate_curriculum.py", "tests/test_curriculum.py",
                          "tests/test_bootstrap.py", "tests/test_compose_contract.py",
                          "stockyard/app/server.py", "stockyard/tests/test_server.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))

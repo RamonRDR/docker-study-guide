@@ -9,6 +9,8 @@ Una guía gratuita e independiente de Docker para quienes desarrollan backend, e
 **Estado:** en desarrollo. La primera versión de Stockyard está lista y todavía no se ha publicado ninguna lección.
 
 - [Roadmap](../roadmap.es.md)
+- [Especificación](../specs/project-foundation/specification.es.md)
+- [Lo que ya enseñan las otras guías](../specs/project-foundation/overlap-map.es.md)
 - [Cómo contribuir](CONTRIBUTING.es.md)
 - [Licencia MIT](../../LICENSE)
 

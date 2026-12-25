@@ -6,6 +6,7 @@ Each PR follows the same gates: approved scope, verified baseline, focused branc
 
 A PR may bring together the modules of one sprint, with at least one commit per module. Contributors may write in parallel, each in a separate folder; one integrator changes the shared files, reviews the whole and answers for the PR.
 
+- Read the [constitution](docs/specs/project-foundation/constitution.md), the [specification](docs/specs/project-foundation/specification.md) and the [overlap map](docs/specs/project-foundation/overlap-map.md) before writing content.
 - Validators and their tests use only the Python standard library.
 - Base images are pinned by tag and digest. Containers run without root, extra capabilities or ports open beyond this machine.
 - Keep the three languages equal in objectives, sequence, code and results.

@@ -6,6 +6,7 @@ Todo PR passa pelos mesmos gates: escopo aprovado, base conferida, branch focada
 
 Um PR pode reunir os módulos de um mesmo sprint, com pelo menos um commit por módulo. Colaboradores podem escrever em paralelo, cada um em sua pasta; um só integrador altera os arquivos comuns, revisa o conjunto e responde pelo PR.
 
+- Leia a [constituição](../specs/project-foundation/constitution.pt-BR.md), a [especificação](../specs/project-foundation/specification.pt-BR.md) e o [mapa de sobreposição](../specs/project-foundation/overlap-map.pt-BR.md) antes de escrever conteúdo.
 - Os validadores e os testes deles usam só a biblioteca padrão do Python.
 - As imagens de base são fixadas por tag e digest. Os containers rodam sem root, sem capacidades extras e sem portas abertas para fora desta máquina.
 - Mantenha os três idiomas iguais em objetivos, sequência, código e resultados.
