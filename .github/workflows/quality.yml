@@ -1,0 +1,85 @@
+name: Repository Quality
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Ubuntu and Windows only. The four job names below are required checks in the main ruleset:
+# renaming a job blocks every PR until the ruleset changes too.
+jobs:
+  quality:
+    name: Repository Quality (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Foundation, locale links, Dockerfile pins and heuristic secret checks
+        run: python scripts/validate.py
+      - name: Unit tests (standard library only)
+        run: python -m unittest discover -s tests -v
+
+  # Real Linux containers.
+  container-smoke:
+    name: Container Smoke (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Tool versions
+        run: |
+          docker version
+          docker compose version
+      - name: Compose contract
+        run: python -m scripts.compose_contract
+      - name: Build, run, replace, stop and remove
+        run: python -m scripts.container_smoke
+
+  # What Windows can prove without Linux containers: the client reads the Compose file, and the app runs.
+  docker-client:
+    name: Docker Client (windows-latest)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Tool versions
+        run: |
+          docker --version
+          docker compose version
+      - name: Compose contract
+        run: python -m scripts.compose_contract
+      - name: Stockyard tests
+        working-directory: stockyard
+        run: python -m unittest discover -s tests -v
