@@ -38,7 +38,7 @@ class LessonTests(unittest.TestCase):
                         self.assertEqual(FENCE.findall(read(paths[locale])), english)
 
     def test_every_run_command_drops_root_and_capabilities(self):
-        # ADR-0004: practice containers run as a regular user, without extra capabilities.
+        # ADR-0004: a regular user, no extra capabilities and ports only on this machine.
         commands = [line for entry in self.lessons
                     for path in (entry["localizedPaths"]["en"], self.answers(entry, "en"))
                     for block in FENCE.findall(read(path))
@@ -46,7 +46,13 @@ class LessonTests(unittest.TestCase):
         self.assertTrue(commands)
         for command in commands:
             with self.subTest(command=command):
-                self.assertIn(" --user 10001 --cap-drop ALL ", command)
+                self.assertIn(" --cap-drop ALL ", command)
+                self.assertNotRegex(command, r"--privileged|--cap-add|docker\.sock|--network host|\\$")
+                # Images built in the lessons set their own user; the base image does not.
+                if " practice-python:" in command or " python:" in command:
+                    self.assertIn(" --user 10001 ", command)
+                for port in re.findall(r"(?:-p|--publish) (\S+)", command):
+                    self.assertTrue(port.startswith("127.0.0.1:"), port)
 
     def test_each_lesson_links_its_own_answer(self):
         for entry in self.lessons:

@@ -13,6 +13,7 @@ import re
 import socket
 import subprocess
 import sys
+import time
 import urllib.request
 import uuid
 from pathlib import Path
@@ -43,7 +44,17 @@ def instructions(text):
     return result
 
 
-def dockerfile_errors(text, required=()):
+def line_errors(lines, exercise):
+    """Compare complete lines, or instructions, with what the exercise asks for."""
+    errors = ["missing instruction: " + line for line in exercise.get("required", ()) if line not in lines]
+    errors.extend("remove this instruction: " + line for line in exercise.get("forbidden", ()) if line in lines)
+    for first, second in exercise.get("order", ()):
+        if first in lines and second in lines and lines.index(first) > lines.index(second):
+            errors.append("wrong order: %s must come before %s" % (first, second))
+    return errors
+
+
+def dockerfile_errors(text, exercise=None):
     errors, stages, stage = [], {}, None
     for name, arguments in instructions(text):
         if name == "FROM":
@@ -71,17 +82,23 @@ def dockerfile_errors(text, required=()):
         command = None
     if not isinstance(command, list) or not command or not all(isinstance(word, str) for word in command):
         errors.append("the final CMD is not in exec form")
-    errors.extend("missing instruction: " + line for line in required if line not in stage["lines"])
-    return errors
+    return errors + line_errors(stage["lines"], exercise or {})
 
 
-def compose_errors(config):
+def compose_errors(config, exercise=None):
+    exercise = exercise or {}
     errors = contract_errors(config)
     api = config.get("services", {}).get("api", {})
     if 8080 not in [port.get("target") for port in api.get("ports", [])]:
         errors.append("api: container port 8080 is not published")
     if "/data" not in [volume.get("target") for volume in api.get("volumes", [])]:
         errors.append("api: no volume at /data")
+    # Compose accepts tmpfs options after the path, such as /tmp:size=16m.
+    mounted = [path.split(":")[0] for path in api.get("tmpfs") or []]
+    errors.extend("api: no tmpfs at " + path for path in exercise.get("tmpfs", ()) if path not in mounted)
+    environment = api.get("environment") or {}
+    errors.extend("api: %s is not %s" % (name, value) for name, value in exercise.get("environment", {}).items()
+                  if environment.get(name) != value)
     return errors
 
 
@@ -92,9 +109,13 @@ def read_exercise(name):
 
 
 def file_errors(exercise, path):
+    if exercise["kind"] == "compose":
+        return compose_errors(load(path), exercise)
+    text = path.read_text(encoding="utf-8")
     if exercise["kind"] == "dockerfile":
-        return dockerfile_errors(path.read_text(encoding="utf-8"), exercise.get("required", ()))
-    return compose_errors(load(path))
+        return dockerfile_errors(text, exercise)
+    lines = [line.strip() for line in text.splitlines()]
+    return line_errors([line for line in lines if line and not line.startswith("#")], exercise)
 
 
 def docker(*args, check=True, environment=None):
@@ -105,16 +126,54 @@ def docker(*args, check=True, environment=None):
     return result.stdout.strip()
 
 
-def run_dockerfile(path):
-    """Build the image with Stockyard's files and check it in a container without a network."""
-    image = "stockyard-check:" + uuid.uuid4().hex[:12]
+def run_image(exercise, path):
+    """Build the image and check it in containers without a network."""
+    # The context is Stockyard's folder, or the folder of the exercise when it has its own program.
+    own = exercise.get("context") == "exercise"
+    context = path.parent if own else ROOT / "stockyard"
+    dockerfile = path if exercise["kind"] == "dockerfile" else path.parent / "Dockerfile"
+    name = "stockyard-check:" + uuid.uuid4().hex[:12]
+    container = name.replace(":", "-")
+    isolated = ("--network", "none", "--cap-drop", "ALL")
+    errors = []
     try:
-        docker("build", "--quiet", "--tag", image, "--file", str(path), str(ROOT / "stockyard"))
-        code = "import os, app.server; print(os.getuid())"
-        user = docker("run", "--rm", "--network", "none", "--cap-drop", "ALL", image, "python", "-c", code)
-        return [] if user.isdigit() and user != "0" else ["the container runs as root"]
+        docker("build", "--quiet", "--tag", name, "--file", str(dockerfile), str(context))
+        user = docker("run", "--rm", *isolated, "--entrypoint", "python", name, "-c", "import os; print(os.getuid())")
+        if not user.isdigit() or user == "0":
+            errors.append("the container runs as root")
+        if "output" in exercise:
+            output = docker("run", "--rm", *isolated, name, *exercise.get("arguments", ()))
+            if output.splitlines() != exercise["output"]:
+                errors.append("unexpected output: " + output)
+        else:
+            errors.extend(service_errors(name, container, isolated))
+        return errors
     finally:
-        docker("image", "rm", "--force", image, check=False)
+        docker("rm", "--force", "--volumes", container, check=False)
+        docker("image", "rm", "--force", name, check=False)
+
+
+def service_errors(name, container, isolated):
+    """A service must become healthy, when it has a health check, and stop before it is killed."""
+    docker("run", "--detach", "--name", container, *isolated, name)
+    state = "{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}"
+    status = health = ""
+    for _ in range(60):
+        status, health = docker("inspect", "--format", state, container).split()
+        if status != "running" or health in ("healthy", "unhealthy"):
+            break
+        if health == "none":
+            time.sleep(1)
+            status = docker("inspect", "--format", "{{.State.Status}}", container)
+            break
+        time.sleep(0.5)
+    if status != "running":
+        return ["the container stopped: " + docker("logs", container, check=False)[-300:]]
+    if health not in ("healthy", "none"):
+        return ["the container is not healthy"]
+    docker("stop", "--time", "10", container)
+    code = docker("inspect", "--format", "{{.State.ExitCode}}", container)
+    return [] if code == "0" else ["the container did not stop cleanly: exit code " + code]
 
 
 def run_compose(path):
@@ -137,7 +196,7 @@ def run_compose(path):
 
 
 def run_errors(exercise, path):
-    return (run_dockerfile if exercise["kind"] == "dockerfile" else run_compose)(path)
+    return run_compose(path) if exercise["kind"] == "compose" else run_image(exercise, path)
 
 
 def main(arguments=None):
