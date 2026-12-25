@@ -1,0 +1,42 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "startErrors": [
+    "api: port published beyond this machine",
+    "api: container port 8080 is not published"
+  ],
+  "defects": [
+    {
+      "name": "port open to the network",
+      "find": "\"127.0.0.1:${STOCKYARD_PORT:-8080}:8080\"",
+      "replace": "\"${STOCKYARD_PORT:-8080}:8080\"",
+      "errors": [
+        "api: port published beyond this machine"
+      ]
+    },
+    {
+      "name": "wrong container port",
+      "find": "\"127.0.0.1:${STOCKYARD_PORT:-8080}:8080\"",
+      "replace": "\"127.0.0.1:${STOCKYARD_PORT:-8080}:8000\"",
+      "errors": [
+        "api: container port 8080 is not published"
+      ]
+    },
+    {
+      "name": "volume in another folder",
+      "find": "- data:/data",
+      "replace": "- data:/srv/data",
+      "errors": [
+        "api: no volume at /data"
+      ]
+    },
+    {
+      "name": "writable root filesystem",
+      "find": "    read_only: true\n",
+      "replace": "",
+      "errors": [
+        "api: writable root filesystem"
+      ]
+    }
+  ]
+}

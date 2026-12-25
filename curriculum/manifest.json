@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "guideId": "docker-study-guide",
-  "status": "planned",
+  "status": "in-progress",
   "locales": [
     "en",
     "pt-BR",
@@ -83,7 +83,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/why-containers/README.md",
             "pt-BR": "modules/m00/why-containers/README.pt-BR.md",
@@ -116,7 +116,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/installing-docker/README.md",
             "pt-BR": "modules/m00/installing-docker/README.pt-BR.md",
@@ -149,7 +149,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/client-and-engine/README.md",
             "pt-BR": "modules/m00/client-and-engine/README.pt-BR.md",
@@ -182,7 +182,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/first-container/README.md",
             "pt-BR": "modules/m00/first-container/README.pt-BR.md",
@@ -215,7 +215,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/the-stockyard-project/README.md",
             "pt-BR": "modules/m00/the-stockyard-project/README.pt-BR.md",
@@ -248,7 +248,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/running-stockyard/README.md",
             "pt-BR": "modules/m00/running-stockyard/README.pt-BR.md",
@@ -281,7 +281,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/daily-cleanup/README.md",
             "pt-BR": "modules/m00/daily-cleanup/README.pt-BR.md",

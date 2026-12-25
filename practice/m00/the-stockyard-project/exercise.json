@@ -1,0 +1,53 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "required": [
+    "COPY app ./app"
+  ],
+  "startErrors": [
+    "the final stage runs as root",
+    "missing instruction: COPY app ./app"
+  ],
+  "defects": [
+    {
+      "name": "base image without digest",
+      "find": "@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "",
+      "errors": [
+        "FROM without tag and digest: python:3.12-slim"
+      ]
+    },
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    },
+    {
+      "name": "USER root",
+      "find": "USER 10001:10001",
+      "replace": "USER root",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    },
+    {
+      "name": "code not copied",
+      "find": "COPY app ./app\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: COPY app ./app"
+      ]
+    },
+    {
+      "name": "shell form",
+      "find": "CMD [\"python\", \"-m\", \"app.server\"]",
+      "replace": "CMD python -m app.server",
+      "errors": [
+        "the final CMD is not in exec form"
+      ]
+    }
+  ]
+}
