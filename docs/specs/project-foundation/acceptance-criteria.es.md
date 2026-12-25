@@ -10,7 +10,7 @@ Sprint 1. Un elemento marcado tiene evidencia en el repositorio; los demás depe
 - [x] AC-01.04 · Mapa de superposición contrastado con las guías publicadas
 - [x] AC-01.05 · Stockyard 0.1.0 supera sus pruebas y ocho verificaciones con contenedores reales, y no deja nada atrás
 - [x] AC-01.06 · Toda imagen base tiene etiqueta y digest
-- [ ] AC-01.07 · Repositorio público, licencia MIT y configuración aprobada, verificados por lectura
+- [x] AC-01.07 · Repositorio público, licencia MIT y configuración aprobada, verificados por lectura
 - [ ] AC-01.08 · CI aprobado en Ubuntu y Windows, con logs leídos
 - [ ] AC-01.09 · Cuatro checks obligatorios en modo estricto, verificados por lectura
 - [ ] AC-01.10 · Codex Review y auditoría separada en el HEAD exacto

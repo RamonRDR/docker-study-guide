@@ -10,7 +10,7 @@ Sprint 1. A checked item has evidence in the repository; the others depend on Gi
 - [x] AC-01.04 · Overlap map reviewed against the published guides
 - [x] AC-01.05 · Stockyard 0.1.0 passes its tests and eight checks in real containers, and leaves nothing behind
 - [x] AC-01.06 · Every base image has a tag and a digest
-- [ ] AC-01.07 · Public repository, MIT license and approved settings, read back
+- [x] AC-01.07 · Public repository, MIT license and approved settings, read back
 - [ ] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
 - [ ] AC-01.09 · Four required checks in strict mode, read back
 - [ ] AC-01.10 · Codex Review and separate audit on the exact HEAD

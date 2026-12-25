@@ -10,7 +10,7 @@ Sprint 1. Um item marcado tem evidência no repositório; os outros dependem do 
 - [x] AC-01.04 · Mapa de sobreposição conferido com os guias publicados
 - [x] AC-01.05 · O Stockyard 0.1.0 passa nos testes e em oito verificações com containers de verdade, e não deixa nada para trás
 - [x] AC-01.06 · Toda imagem de base tem tag e digest
-- [ ] AC-01.07 · Repositório público, licença MIT e configurações aprovadas, conferidos por leitura
+- [x] AC-01.07 · Repositório público, licença MIT e configurações aprovadas, conferidos por leitura
 - [ ] AC-01.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
 - [ ] AC-01.09 · Quatro checks obrigatórios em modo estrito, conferidos por leitura
 - [ ] AC-01.10 · Codex Review e auditoria separada no HEAD exato
