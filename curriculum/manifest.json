@@ -1963,7 +1963,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/what-containers-isolate/README.md",
             "pt-BR": "modules/m07/what-containers-isolate/README.pt-BR.md",
@@ -1996,7 +1996,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/running-without-root/README.md",
             "pt-BR": "modules/m07/running-without-root/README.pt-BR.md",
@@ -2029,7 +2029,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/multi-stage-builds/README.md",
             "pt-BR": "modules/m07/multi-stage-builds/README.pt-BR.md",
@@ -2062,7 +2062,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/dropping-privileges/README.md",
             "pt-BR": "modules/m07/dropping-privileges/README.pt-BR.md",
@@ -2095,7 +2095,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/build-secrets/README.md",
             "pt-BR": "modules/m07/build-secrets/README.pt-BR.md",
@@ -2128,7 +2128,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/updating-images/README.md",
             "pt-BR": "modules/m07/updating-images/README.pt-BR.md",
@@ -2161,7 +2161,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m07/security-review/README.md",
             "pt-BR": "modules/m07/security-review/README.pt-BR.md",

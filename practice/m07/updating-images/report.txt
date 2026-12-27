@@ -1,0 +1,9 @@
+FICTIONAL REPORT for the exercise. The packages and the numbers do not exist.
+Image: price-board:1    Date: 2026-12-20
+
+ID        SEVERITY  PACKAGE        INSTALLED  FIXED IN  WHERE
+DEMO-001  CRITICAL  demo-archive   1.0        none      base image
+DEMO-002  HIGH      demo-tls       3.1        3.2       base image
+DEMO-003  HIGH      demo-compiler  9.0        9.1       build stage
+DEMO-004  MEDIUM    demo-web       2.4        2.5       requirements.txt
+DEMO-005  LOW       demo-shell     5.2        5.3       base image
