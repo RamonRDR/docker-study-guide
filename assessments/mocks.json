@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "mocks": [
+    {
+      "id": "mock-junior",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m00.client-and-engine",
+        "m02.first-dockerfile",
+        "m02.reviewing-a-dockerfile",
+        "m03.named-volumes",
+        "m04.publishing-ports",
+        "m05.compose-commands"
+      ],
+      "stages": [
+        {
+          "title": {
+            "en": "Opening",
+            "pt-BR": "Abertura",
+            "es": "Apertura"
+          },
+          "minutes": 3,
+          "prompt": {
+            "en": "Tell me about one program that you put in a container, at work or while you were studying. Which problem did the container solve, and what did it not solve?",
+            "pt-BR": "Conte sobre um programa que você colocou em um container, no trabalho ou nos estudos. Qual problema o container resolveu, e o que ele não resolveu?",
+            "es": "Háblame de un programa que pusiste en un contenedor, en el trabajo o estudiando. ¿Qué problema resolvió el contenedor, y qué no resolvió?"
+          },
+          "answer": {
+            "en": "While I was studying, I worked with a small inventory API in Python. On my machine it ran with version 3.12, and a friend had an older one, where it failed. I wrote a Dockerfile with the right base image, and then the same image started on both machines. What it did not solve was the data. In my first version, the items were in a file inside the container, and I lost them when I replaced the container to change a port. So I moved the file to a named volume. I also learned that the volume is not a backup, because there is still only one copy.",
+            "pt-BR": "Nos estudos, trabalhei com uma pequena API de estoque em Python. Na minha máquina ela era executada com a versão 3.12, e um amigo tinha uma versão mais antiga, na qual ela falhava. Escrevi um Dockerfile com a imagem base certa, e então a mesma imagem iniciou nas duas máquinas. O que ele não resolveu foram os dados. Na minha primeira versão, os itens ficavam em um arquivo dentro do container, e eu os perdi quando substituí o container para mudar uma porta. Então passei o arquivo para um volume nomeado. Também aprendi que o volume não é um backup, porque ainda existe uma cópia só.",
+            "es": "Mientras estudiaba, trabajé con una pequeña API de inventario en Python. En mi equipo se ejecutaba con la versión 3.12, y un amigo tenía una más antigua, con la que fallaba. Escribí un Dockerfile con la imagen base correcta, y entonces la misma imagen se inició en los dos equipos. Lo que no resolvió fueron los datos. En mi primera versión, los artículos estaban en un archivo dentro del contenedor, y los perdí cuando reemplacé el contenedor para cambiar un puerto. Entonces pasé el archivo a un volumen con nombre. También aprendí que el volumen no es una copia de seguridad, porque sigue habiendo una sola copia."
+          },
+          "rubric": {
+            "en": [
+              "Tells one concrete case, with a program and its problem",
+              "Explains what the container gave: the same version and files on every machine",
+              "Names a limit, such as the data, without calling the container a solution for everything",
+              "Tells it in less than three minutes"
+            ],
+            "pt-BR": [
+              "Conta um caso concreto, com um programa e o problema dele",
+              "Explica o que o container deu: a mesma versão e os mesmos arquivos em cada máquina",
+              "Cita um limite, como os dados, sem tratar o container como solução para tudo",
+              "Conta em menos de três minutos"
+            ],
+            "es": [
+              "Cuenta un caso concreto, con un programa y su problema",
+              "Explica qué dio el contenedor: la misma versión y los mismos archivos en cada equipo",
+              "Menciona un límite, como los datos, sin tratar el contenedor como solución para todo",
+              "Lo cuenta en menos de tres minutos"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Concepts",
+            "pt-BR": "Conceitos",
+            "es": "Conceptos"
+          },
+          "minutes": 7,
+          "prompt": {
+            "en": "Answer each question in about two minutes. One: you type `docker run` with the name of an image. What happens until you see the output of the program? Two: a program must keep its data when the container is replaced, needs a folder for temporary files and must read a settings file of your machine. What do you use for each one? Three: why do we write `127.0.0.1` before the port in `--publish`?",
+            "pt-BR": "Responda a cada pergunta em cerca de dois minutos. Um: você digita `docker run` com o nome de uma imagem. O que acontece até você ver a saída do programa? Dois: um programa precisa manter os dados quando o container é substituído, precisa de uma pasta para arquivos temporários e precisa ler um arquivo de configuração da sua máquina. O que você usa para cada caso? Três: por que escrevemos `127.0.0.1` antes da porta em `--publish`?",
+            "es": "Responde a cada pregunta en unos dos minutos. Uno: escribes `docker run` con el nombre de una imagen. ¿Qué ocurre hasta que ves la salida del programa? Dos: un programa debe conservar sus datos cuando se reemplaza el contenedor, necesita una carpeta para archivos temporales y debe leer un archivo de configuración de tu equipo. ¿Qué usas en cada caso? Tres: ¿por qué escribimos `127.0.0.1` antes del puerto en `--publish`?"
+          },
+          "answer": {
+            "en": "One: the `docker` program is only the client, and it sends the request to the engine. The engine looks for the image among its own and, if it is missing, downloads it from the registry in its name, normally Docker Hub. Then it creates a container, with its own writable layer and network, and starts the main process. What the process writes to its standard output arrives in my terminal. When the process ends, the container stops.\n\nTwo: for the data, a named volume, because it lives outside the container. For the temporary files, a `tmpfs`, which stays in memory and disappears at the stop. For the settings file, a read-only bind mount of that one file, and not of the whole folder, because the program can read everything that I mount.\n\nThree: without the address, Docker publishes the port on every address of the machine, so other people on the same network can call the service. With `127.0.0.1`, only my machine can. A development service often has no password, so I open it to others only when that is really needed.",
+            "pt-BR": "Um: o programa `docker` é só o cliente e envia o pedido para a engine. A engine procura a imagem entre as que já tem e, se ela faltar, baixa do registry que está no nome, normalmente o Docker Hub. Depois cria um container, com a própria camada gravável e a própria rede, e inicia o processo principal. O que o processo escreve na saída padrão chega ao meu terminal. Quando o processo termina, o container para.\n\nDois: para os dados, um volume nomeado, porque ele vive fora do container. Para os arquivos temporários, um `tmpfs`, que fica na memória e desaparece na parada. Para o arquivo de configuração, um bind mount somente leitura desse único arquivo, e não da pasta inteira, porque o programa pode ler tudo o que eu montar.\n\nTrês: sem o endereço, o Docker publica a porta em todos os endereços da máquina, então outras pessoas na mesma rede podem chamar o serviço. Com `127.0.0.1`, só a minha máquina pode. Um serviço de desenvolvimento muitas vezes não tem senha, então só o abro para outros quando isso é realmente necessário.",
+            "es": "Uno: el programa `docker` es solo el cliente y envía la petición a la engine. La engine busca la imagen entre las que ya tiene y, si falta, la descarga del registry que está en el nombre, normalmente Docker Hub. Después crea un contenedor, con su propia capa de escritura y su propia red, e inicia el proceso principal. Lo que el proceso escribe en la salida estándar llega a mi terminal. Cuando el proceso termina, el contenedor se detiene.\n\nDos: para los datos, un volumen con nombre, porque vive fuera del contenedor. Para los archivos temporales, un `tmpfs`, que está en memoria y desaparece al detenerlo. Para el archivo de configuración, un bind mount de solo lectura de ese único archivo, y no de toda la carpeta, porque el programa puede leer todo lo que yo monte.\n\nTres: sin la dirección, Docker publica el puerto en todas las direcciones del equipo, así que otras personas de la misma red pueden llamar al servicio. Con `127.0.0.1`, solo puede mi equipo. Un servicio de desarrollo muchas veces no tiene contraseña, así que lo abro a otros solo cuando de verdad hace falta."
+          },
+          "rubric": {
+            "en": [
+              "Separates the client, the engine and the registry, in the right order",
+              "Links the life of the container to its main process",
+              "Chooses a different storage for each need, with the reason",
+              "Says who can call the service with and without `127.0.0.1`"
+            ],
+            "pt-BR": [
+              "Separa o cliente, a engine e o registry, na ordem certa",
+              "Liga a vida do container ao processo principal dele",
+              "Escolhe um armazenamento diferente para cada necessidade, com o motivo",
+              "Diz quem pode chamar o serviço com e sem `127.0.0.1`"
+            ],
+            "es": [
+              "Separa el cliente, la engine y el registry, en el orden correcto",
+              "Relaciona la vida del contenedor con su proceso principal",
+              "Elige un almacenamiento distinto para cada necesidad, con el motivo",
+              "Dice quién puede llamar al servicio con y sin `127.0.0.1`"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Reviewing a Dockerfile",
+            "pt-BR": "Revisão de um Dockerfile",
+            "es": "Revisión de un Dockerfile"
+          },
+          "minutes": 9,
+          "prompt": {
+            "en": "This Dockerfile builds, and the service answers. The folder of the project also has a `.env` file and no `.dockerignore`. Walk me through it from the first line to the last. What would you change, and why?",
+            "pt-BR": "Este Dockerfile é construído, e o serviço responde. A pasta do projeto também tem um arquivo `.env` e não tem `.dockerignore`. Percorra-o comigo da primeira à última linha. O que você mudaria, e por quê?",
+            "es": "Este Dockerfile se construye, y el servicio responde. La carpeta del proyecto también tiene un archivo `.env` y no tiene `.dockerignore`. Recórrelo conmigo de la primera a la última línea. ¿Qué cambiarías, y por qué?"
+          },
+          "code": "FROM python:latest\nCOPY . /srv\nWORKDIR /srv\nRUN pip install -r requirements.txt\nENV API_KEY=not-a-real-key-55\nEXPOSE 7000\nCMD python returns.py",
+          "language": "dockerfile",
+          "answer": {
+            "en": "I follow the life of the image. `python:latest` can be another Python next month, so I would write a version with its digest, and the `slim` variant, because this service does not need a compiler.\n\n`COPY . /srv` takes everything, also `.env`, which then goes to anyone who has the image. I would copy only the files that I need and add a `.dockerignore`. The same line comes before `pip install`, so each change in the code installs all the packages again. I would copy `requirements.txt` first, install, and copy the code after it.\n\n`ENV API_KEY` is the most serious point: the key is visible with `docker history` and `docker inspect`. I would take it out, give it to the container at run time as a file and replace the key, because the old one is already known.\n\n`EXPOSE` is only a note, and it is fine. There is no `USER`, so the program runs as root; I would add `USER 10001:10001`. The last line is in the shell form, so the shell can be PID 1 and the program may not receive the stop signal. I would write `CMD [\"python\", \"returns.py\"]`, and the program should also handle SIGTERM. If I can do only one thing today, I start with the key and `.env`.",
+            "pt-BR": "Sigo a vida da imagem. `python:latest` pode ser outro Python no mês que vem, então eu escreveria uma versão com o digest, e a variante `slim`, porque este serviço não precisa de um compilador.\n\n`COPY . /srv` leva tudo, inclusive o `.env`, que então chega a qualquer pessoa que tenha a imagem. Eu copiaria só os arquivos de que preciso e criaria um `.dockerignore`. A mesma linha vem antes de `pip install`, então cada mudança no código instala todos os pacotes de novo. Eu copiaria primeiro o `requirements.txt`, instalaria e copiaria o código depois.\n\n`ENV API_KEY` é o ponto mais grave: a chave fica visível com `docker history` e `docker inspect`. Eu a retiraria, a entregaria ao container como um arquivo na execução e trocaria a chave, porque a antiga já é conhecida.\n\n`EXPOSE` é só uma anotação, e está bem. Não há `USER`, então o programa é executado como root; eu acrescentaria `USER 10001:10001`. A última linha está na forma shell, então o shell pode ser o PID 1 e o programa pode não receber o sinal de parada. Eu escreveria `CMD [\"python\", \"returns.py\"]`, e o programa também deveria tratar o SIGTERM. Se eu puder fazer só uma coisa hoje, começo pela chave e pelo `.env`.",
+            "es": "Sigo la vida de la imagen. `python:latest` puede ser otro Python el mes que viene, así que escribiría una versión con su digest, y la variante `slim`, porque este servicio no necesita un compilador.\n\n`COPY . /srv` se lleva todo, también `.env`, que entonces llega a cualquiera que tenga la imagen. Yo copiaría solo los archivos que necesito y añadiría un `.dockerignore`. La misma línea va antes de `pip install`, así que cada cambio en el código instala todos los paquetes de nuevo. Copiaría primero `requirements.txt`, instalaría y copiaría el código después.\n\n`ENV API_KEY` es el punto más grave: la clave se ve con `docker history` y `docker inspect`. La quitaría, se la daría al contenedor como un archivo en la ejecución y cambiaría la clave, porque la anterior ya se conoce.\n\n`EXPOSE` es solo una anotación, y está bien. No hay `USER`, así que el programa se ejecuta como root; añadiría `USER 10001:10001`. La última línea está en la forma shell, así que el shell puede ser el PID 1 y el programa puede no recibir la señal de parada. Escribiría `CMD [\"python\", \"returns.py\"]`, y el programa también debería manejar SIGTERM. Si hoy puedo hacer una sola cosa, empiezo por la clave y por `.env`."
+          },
+          "rubric": {
+            "en": [
+              "Finds at least four problems, and says the consequence of each one",
+              "Sees that the key and `.env` stay in the image, and that the key must be replaced",
+              "Explains the order of `COPY` and `pip install` with the cache",
+              "Proposes the corrected lines, not only \"this is bad practice\"",
+              "Says what comes first, and leaves alone what is right"
+            ],
+            "pt-BR": [
+              "Encontra pelo menos quatro problemas e diz a consequência de cada um",
+              "Vê que a chave e o `.env` ficam na imagem, e que a chave deve ser trocada",
+              "Explica a ordem de `COPY` e `pip install` com o cache",
+              "Propõe as linhas corrigidas, e não só \"isto é má prática\"",
+              "Diz o que vem primeiro e não mexe no que está certo"
+            ],
+            "es": [
+              "Encuentra al menos cuatro problemas y dice la consecuencia de cada uno",
+              "Ve que la clave y `.env` quedan en la imagen, y que la clave debe cambiarse",
+              "Explica el orden de `COPY` y `pip install` con la caché",
+              "Propone las líneas corregidas, y no solo \"esto es mala práctica\"",
+              "Dice qué va primero y no toca lo que está bien"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "The service does not answer",
+            "pt-BR": "O serviço não responde",
+            "es": "El servicio no responde"
+          },
+          "minutes": 7,
+          "prompt": {
+            "en": "A colleague started the service and cannot open it in the browser. These are the three commands that they ran on their machine. Explain what each output proves, find the cause and say how you repair it.",
+            "pt-BR": "Uma pessoa da equipe iniciou o serviço e não consegue abri-lo no navegador. Estes são os três comandos que ela executou na própria máquina. Explique o que cada saída prova, encontre a causa e diga como corrige.",
+            "es": "Una persona del equipo inició el servicio y no puede abrirlo en el navegador. Estos son los tres comandos que ejecutó en su equipo. Explica qué demuestra cada salida, encuentra la causa y di cómo la corriges."
+          },
+          "code": "$ docker ps --format \"{{.Names}}: {{.Status}} | {{.Ports}}\"\nreturns: Up 2 minutes | 7000/tcp\n\n$ docker logs returns\nreturns listening on 0.0.0.0:7000\n\n$ curl http://127.0.0.1:7000/health\ncurl: (7) Failed to connect to 127.0.0.1 port 7000 after 0 ms: Couldn't connect to server",
+          "language": "text",
+          "answer": {
+            "en": "The first output says that the container is running, so the program did not end. The ports column shows `7000/tcp`, without an address of the machine. That is only the note of `EXPOSE`: the port was not published. The log says that the program listens on `0.0.0.0:7000`, so inside the container everything is right. The third one says that nobody accepts connections on port 7000 of the machine, which agrees with the first.\n\nSo the cause is the missing `--publish`. I cannot add it to a container that exists. First I would check with `docker diff` that it has no file that someone needs. Then I would remove it and create another one with `--publish 127.0.0.1:7000:7000`, and repeat the same `curl`.\n\nTo avoid the problem next time, I would put the port in a Compose file, so that nobody depends on remembering the option. If the log had said `127.0.0.1:7000`, publishing would not be enough, and I would change the address where the program listens.",
+            "pt-BR": "A primeira saída diz que o container está em execução, então o programa não terminou. A coluna de portas mostra `7000/tcp`, sem um endereço da máquina. Isso é só a anotação do `EXPOSE`: a porta não foi publicada. O log diz que o programa escuta em `0.0.0.0:7000`, então dentro do container está tudo certo. A terceira diz que ninguém aceita conexões na porta 7000 da máquina, o que combina com a primeira.\n\nEntão a causa é a falta de `--publish`. Não dá para acrescentá-lo a um container que já existe. Primeiro eu conferiria com `docker diff` se ele não tem um arquivo de que alguém precisa. Depois o removeria, criaria outro com `--publish 127.0.0.1:7000:7000` e repetiria o mesmo `curl`.\n\nPara evitar o problema da próxima vez, eu poria a porta em um arquivo do Compose, para ninguém depender de lembrar a opção. Se o log dissesse `127.0.0.1:7000`, publicar não bastaria, e eu mudaria o endereço em que o programa escuta.",
+            "es": "La primera salida dice que el contenedor está en ejecución, así que el programa no terminó. La columna de puertos muestra `7000/tcp`, sin una dirección del equipo. Eso es solo la anotación de `EXPOSE`: el puerto no se publicó. El log dice que el programa escucha en `0.0.0.0:7000`, así que dentro del contenedor todo está bien. La tercera dice que nadie acepta conexiones en el puerto 7000 del equipo, lo que coincide con la primera.\n\nEntonces la causa es la falta de `--publish`. No puedo añadirlo a un contenedor que ya existe. Primero comprobaría con `docker diff` que no tiene un archivo que alguien necesite. Después lo eliminaría, crearía otro con `--publish 127.0.0.1:7000:7000` y repetiría el mismo `curl`.\n\nPara evitar el problema la próxima vez, pondría el puerto en un archivo de Compose, para que nadie dependa de recordar la opción. Si el log dijera `127.0.0.1:7000`, publicar no bastaría, y yo cambiaría la dirección en la que escucha el programa."
+          },
+          "rubric": {
+            "en": [
+              "Says what each output proves, before proposing a change",
+              "Separates `EXPOSE` from a published port",
+              "Knows that the port is fixed when the container is created",
+              "Publishes on `127.0.0.1` and repeats the same test at the end"
+            ],
+            "pt-BR": [
+              "Diz o que cada saída prova, antes de propor uma mudança",
+              "Separa `EXPOSE` de uma porta publicada",
+              "Sabe que a porta é fixada quando o container é criado",
+              "Publica em `127.0.0.1` e repete o mesmo teste no fim"
+            ],
+            "es": [
+              "Dice qué demuestra cada salida, antes de proponer un cambio",
+              "Separa `EXPOSE` de un puerto publicado",
+              "Sabe que el puerto se fija cuando se crea el contenedor",
+              "Publica en `127.0.0.1` y repite la misma prueba al final"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Your first week",
+            "pt-BR": "Sua primeira semana",
+            "es": "Tu primera semana"
+          },
+          "minutes": 4,
+          "prompt": {
+            "en": "It is your first week here, and you receive a repository with a Dockerfile and a Compose file that you do not know. How do you start it for the first time, and what do you do if it does not work?",
+            "pt-BR": "É a sua primeira semana aqui, e você recebe um repositório com um Dockerfile e um arquivo do Compose que não conhece. Como você o inicia pela primeira vez, e o que faz se não funcionar?",
+            "es": "Es tu primera semana aquí, y recibes un repositorio con un Dockerfile y un archivo de Compose que no conoces. ¿Cómo lo inicias por primera vez, y qué haces si no funciona?"
+          },
+          "answer": {
+            "en": "First I read the README and the two files, because starting a project runs what they say. I look for the ports, the volumes, the folders of my machine that are mounted and the variables that I must fill in. Then I run `docker compose config --quiet`, which finds errors without starting anything, and `docker compose up --build`. If it fails, I run `docker compose ps --all` to see which service stopped, and I read the log of that one first. I give myself a time limit, for example half an hour. After that I ask, and I bring the command, the message and what I already tried. If the README missed a step, I propose the correction, so that the next person does not lose the same time.",
+            "pt-BR": "Primeiro leio o README e os dois arquivos, porque iniciar um projeto executa o que eles dizem. Procuro as portas, os volumes, as pastas da minha máquina que são montadas e as variáveis que preciso preencher. Depois executo `docker compose config --quiet`, que encontra erros sem iniciar nada, e `docker compose up --build`. Se falhar, executo `docker compose ps --all` para ver qual serviço parou, e leio primeiro o log dele. Eu me dou um limite de tempo, por exemplo meia hora. Depois disso pergunto, e levo o comando, a mensagem e o que já tentei. Se faltava uma etapa no README, proponho a correção, para a próxima pessoa não perder o mesmo tempo.",
+            "es": "Primero leo el README y los dos archivos, porque iniciar un proyecto ejecuta lo que ellos dicen. Busco los puertos, los volúmenes, las carpetas de mi equipo que se montan y las variables que debo completar. Después ejecuto `docker compose config --quiet`, que encuentra errores sin iniciar nada, y `docker compose up --build`. Si falla, ejecuto `docker compose ps --all` para ver qué servicio se detuvo, y leo primero el log de ese servicio. Me doy un límite de tiempo, por ejemplo media hora. Después pregunto, y llevo el comando, el mensaje y lo que ya intenté. Si faltaba un paso en el README, propongo la corrección, para que la próxima persona no pierda el mismo tiempo."
+          },
+          "rubric": {
+            "en": [
+              "Reads the files before running them",
+              "Has an order: state, log, and then a change",
+              "Asks for help in time, with evidence",
+              "Leaves the project better for the next person"
+            ],
+            "pt-BR": [
+              "Lê os arquivos antes de executá-los",
+              "Tem uma ordem: estado, log e só então uma mudança",
+              "Pede ajuda a tempo, com evidências",
+              "Deixa o projeto melhor para a próxima pessoa"
+            ],
+            "es": [
+              "Lee los archivos antes de ejecutarlos",
+              "Tiene un orden: estado, log y solo entonces un cambio",
+              "Pide ayuda a tiempo, con evidencias",
+              "Deja el proyecto mejor para la próxima persona"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock-mid",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.layer-cache",
+        "m03.file-permissions",
+        "m04.localhost-in-containers",
+        "m05.startup-order",
+        "m05.validating-compose",
+        "m06.database-credentials",
+        "m07.build-secrets",
+        "m07.dropping-privileges",
+        "m08.restart-policies"
+      ],
+      "stages": [
+        {
+          "title": {
+            "en": "Opening",
+            "pt-BR": "Abertura",
+            "es": "Apertura"
+          },
+          "minutes": 4,
+          "prompt": {
+            "en": "Tell me about a change that you made to an image or to a Compose file and that made the life of the team better. How did you know that it was better?",
+            "pt-BR": "Conte sobre uma mudança que você fez em uma imagem ou em um arquivo do Compose e que melhorou a vida da equipe. Como você soube que tinha melhorado?",
+            "es": "Háblame de un cambio que hiciste en una imagen o en un archivo de Compose y que mejoró la vida del equipo. ¿Cómo supiste que había mejorado?"
+          },
+          "answer": {
+            "en": "In a study project with an API and PostgreSQL, the first start failed about one time in three. The README said \"if it fails, run it again\". I looked at the states and saw that the API tried to connect while the database was still preparing its files. Someone had already tried a `sleep`. I added a health check to the database and changed `depends_on` to wait for `service_healthy`. To prove it, I removed the volumes and started the project ten times before the change and ten times after it: three failures before, and none after. The cost is that the start waits a few seconds more on a new volume. I also deleted that sentence from the README, because the file now guarantees it.",
+            "pt-BR": "Em um projeto de estudo com uma API e PostgreSQL, o primeiro início falhava cerca de uma vez em cada três. O README dizia \"se falhar, execute de novo\". Olhei os estados e vi que a API tentava se conectar enquanto o banco ainda preparava os arquivos. Alguém já tinha tentado um `sleep`. Acrescentei uma verificação de saúde ao banco e mudei o `depends_on` para esperar `service_healthy`. Para provar, removi os volumes e iniciei o projeto dez vezes antes da mudança e dez vezes depois: três falhas antes e nenhuma depois. O custo é que o início espera alguns segundos a mais com um volume novo. Também apaguei aquela frase do README, porque agora o arquivo garante isso.",
+            "es": "En un proyecto de estudio con una API y PostgreSQL, el primer inicio fallaba más o menos una de cada tres veces. El README decía \"si falla, ejecútalo de nuevo\". Miré los estados y vi que la API intentaba conectarse mientras la base de datos todavía preparaba sus archivos. Alguien ya había probado un `sleep`. Añadí una comprobación de salud a la base de datos y cambié `depends_on` para esperar `service_healthy`. Para demostrarlo, eliminé los volúmenes e inicié el proyecto diez veces antes del cambio y diez veces después: tres fallos antes y ninguno después. El costo es que el inicio espera unos segundos más con un volumen nuevo. También borré aquella frase del README, porque ahora lo garantiza el archivo."
+          },
+          "rubric": {
+            "en": [
+              "Describes the problem with evidence, not only the change",
+              "Measures or tests before and after",
+              "Mentions a cost or a rejected option",
+              "Says what was their own work, in less than four minutes"
+            ],
+            "pt-BR": [
+              "Descreve o problema com evidências, e não só a mudança",
+              "Mede ou testa antes e depois",
+              "Cita um custo ou uma opção rejeitada",
+              "Diz o que foi trabalho próprio, em menos de quatro minutos"
+            ],
+            "es": [
+              "Describe el problema con evidencias, y no solo el cambio",
+              "Mide o prueba antes y después",
+              "Menciona un costo o una opción rechazada",
+              "Dice qué fue trabajo propio, en menos de cuatro minutos"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Concepts",
+            "pt-BR": "Conceitos",
+            "es": "Conceptos"
+          },
+          "minutes": 9,
+          "prompt": {
+            "en": "Answer each question in about three minutes. One: a build needs a token to download a package, and the running API needs a database password. Where do you put each one, and where do you never put them? Two: you update the API while the database keeps running. What survives when Compose replaces a container, and what is lost? Three: what does a digest guarantee, and what does it not guarantee?",
+            "pt-BR": "Responda a cada pergunta em cerca de três minutos. Um: um build precisa de um token para baixar um pacote, e a API em execução precisa da senha do banco. Onde você coloca cada um, e onde nunca coloca? Dois: você atualiza a API enquanto o banco continua em execução. O que sobrevive quando o Compose substitui um container, e o que se perde? Três: o que um digest garante, e o que ele não garante?",
+            "es": "Responde a cada pregunta en unos tres minutos. Uno: un build necesita un token para descargar un paquete, y la API en ejecución necesita la contraseña de la base de datos. ¿Dónde pones cada uno, y dónde no los pones nunca? Dos: actualizas la API mientras la base de datos sigue en ejecución. ¿Qué sobrevive cuando Compose reemplaza un contenedor, y qué se pierde? Tres: ¿qué garantiza un digest, y qué no garantiza?"
+          },
+          "answer": {
+            "en": "One: they belong to different moments. The token is for the build, so I use `RUN --mount=type=secret`: the command reads the file, and the file does not stay in the layer. The password is for the container, so I use a Compose secret, a file in `/run/secrets`, and the program receives only the path. I never put them in `ARG`, `ENV`, a copied file or Git. `ARG` stays in the history of the image, and variables appear in `docker inspect`.\n\nTwo: the volumes, the networks and the images stay. The writable layer, the log and the variables of the old container go away with it. So before an update I check that every important file goes to a volume, and I copy the log if I still need it. For a moment there is no API, and the clients must accept that or try again.\n\nThree: a digest guarantees the same content, today and on another machine. It does not say that the content is good, and it does not bring corrections. A pinned image gets old in silence, so I pin it and also plan the update as a reviewed change, with the build and the tests.",
+            "pt-BR": "Um: eles pertencem a momentos diferentes. O token é do build, então uso `RUN --mount=type=secret`: o comando lê o arquivo, e o arquivo não fica na camada. A senha é do container, então uso um segredo do Compose, um arquivo em `/run/secrets`, e o programa recebe só o caminho. Nunca os coloco em `ARG`, `ENV`, em um arquivo copiado ou no Git. O `ARG` fica no histórico da imagem, e as variáveis aparecem em `docker inspect`.\n\nDois: os volumes, as redes e as imagens ficam. A camada gravável, o log e as variáveis do container antigo vão embora com ele. Por isso, antes de uma atualização, confiro se todo arquivo importante vai para um volume e copio o log, se ainda precisar dele. Por um momento não há API, e os clientes precisam aceitar isso ou tentar de novo.\n\nTrês: um digest garante o mesmo conteúdo, hoje e em outra máquina. Ele não diz que o conteúdo é bom e não traz correções. Uma imagem fixada envelhece em silêncio, então eu a fixo e também planejo a atualização como uma mudança revisada, com o build e os testes.",
+            "es": "Uno: pertenecen a momentos distintos. El token es del build, así que uso `RUN --mount=type=secret`: el comando lee el archivo, y el archivo no queda en la capa. La contraseña es del contenedor, así que uso un secreto de Compose, un archivo en `/run/secrets`, y el programa recibe solo la ruta. Nunca los pongo en `ARG`, `ENV`, en un archivo copiado ni en Git. `ARG` queda en el historial de la imagen, y las variables aparecen en `docker inspect`.\n\nDos: los volúmenes, las redes y las imágenes se quedan. La capa de escritura, el log y las variables del contenedor anterior se van con él. Por eso, antes de una actualización, compruebo que todo archivo importante vaya a un volumen y copio el log, si todavía lo necesito. Por un momento no hay API, y los clientes deben aceptarlo o intentarlo de nuevo.\n\nTres: un digest garantiza el mismo contenido, hoy y en otro equipo. No dice que el contenido sea bueno y no trae correcciones. Una imagen fijada envejece en silencio, así que la fijo y también planifico la actualización como un cambio revisado, con el build y las pruebas."
+          },
+          "rubric": {
+            "en": [
+              "Separates a secret of the build from a secret of the container",
+              "Says where a badly placed secret can be read",
+              "Names what is lost with the container, including the log",
+              "Presents pinning and updating as two parts of one habit"
+            ],
+            "pt-BR": [
+              "Separa um segredo do build de um segredo do container",
+              "Diz onde um segredo mal colocado pode ser lido",
+              "Cita o que se perde com o container, inclusive o log",
+              "Apresenta fixar e atualizar como duas partes de um hábito"
+            ],
+            "es": [
+              "Separa un secreto del build de un secreto del contenedor",
+              "Dice dónde se puede leer un secreto mal colocado",
+              "Menciona lo que se pierde con el contenedor, incluido el log",
+              "Presenta fijar y actualizar como dos partes de un hábito"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Reviewing a Compose file",
+            "pt-BR": "Revisão de um arquivo do Compose",
+            "es": "Revisión de un archivo de Compose"
+          },
+          "minutes": 10,
+          "prompt": {
+            "en": "A colleague opens a pull request with this file for a parcel tracker. They say: \"both containers start, but the API cannot find the database\". Find that cause first. Then review the rest, and order what you found.",
+            "pt-BR": "Uma pessoa da equipe abre um pull request com este arquivo para um rastreador de encomendas. Ela diz: \"os dois containers iniciam, mas a API não encontra o banco\". Encontre primeiro essa causa. Depois revise o resto e ordene o que encontrou.",
+            "es": "Una persona del equipo abre un pull request con este archivo para un rastreador de paquetes. Dice: \"los dos contenedores se inician, pero la API no encuentra la base de datos\". Encuentra primero esa causa. Después revisa el resto y ordena lo que encontraste."
+          },
+          "code": "services:\n  tracker:\n    build: .\n    ports:\n      - \"8200:8200\"\n    environment:\n      DB_HOST: localhost\n      DB_PASSWORD: not-a-real-password\n    depends_on:\n      - db\n  db:\n    image: postgres:17-alpine\n    environment:\n      POSTGRES_PASSWORD: not-a-real-password\n    ports:\n      - \"5432:5432\"",
+          "language": "yaml",
+          "answer": {
+            "en": "The cause is `DB_HOST: localhost`. Inside `tracker`, `localhost` is its own container. The name must be `db`, the name of the service, and the port stays 5432. After that, a new volume or a slow machine would show another problem: the short form of `depends_on` waits only for the start, so I would add a health check with `pg_isready` and `condition: service_healthy`.\n\nThen I order the rest by risk. First, `5432:5432` and `8200:8200` have no address, so the whole network reaches the database and the API. The API does not need the port of `db`, so I would remove it, and publish 8200 on `127.0.0.1`. Second, the password is written twice in a file that goes to Git. I would use a file secret for both services and change the password. Third, `db` has no named volume. The image creates one without a name, and after `docker compose down` the next container starts empty, so the data seems to disappear.\n\nLast, the barriers and the maintenance: a digest for the image, `read_only`, `cap_drop` and a user without root. I would ask for the first three points in this pull request and offer to do the last group in another one, so that this one stays small. Before I approve, I would read `docker compose config` and start it once with an empty volume.",
+            "pt-BR": "A causa é `DB_HOST: localhost`. Dentro de `tracker`, `localhost` é o próprio container. O nome precisa ser `db`, o nome do serviço, e a porta continua 5432. Depois disso, um volume novo ou uma máquina lenta mostraria outro problema: a forma curta de `depends_on` espera só o início, então eu acrescentaria uma verificação de saúde com `pg_isready` e `condition: service_healthy`.\n\nDepois ordeno o resto por risco. Primeiro, `5432:5432` e `8200:8200` não têm endereço, então a rede inteira alcança o banco e a API. A API não precisa da porta de `db`, então eu a retiraria e publicaria 8200 em `127.0.0.1`. Segundo, a senha está escrita duas vezes em um arquivo que vai para o Git. Eu usaria um segredo em arquivo para os dois serviços e trocaria a senha. Terceiro, `db` não tem um volume nomeado. A imagem cria um sem nome, e depois de `docker compose down` o próximo container começa vazio, então os dados parecem sumir.\n\nPor último, as barreiras e a manutenção: um digest para a imagem, `read_only`, `cap_drop` e um usuário sem root. Eu pediria os três primeiros pontos neste pull request e me ofereceria para fazer o último grupo em outro, para este continuar pequeno. Antes de aprovar, eu leria `docker compose config` e o iniciaria uma vez com um volume vazio.",
+            "es": "La causa es `DB_HOST: localhost`. Dentro de `tracker`, `localhost` es su propio contenedor. El nombre debe ser `db`, el nombre del servicio, y el puerto sigue siendo 5432. Después, un volumen nuevo o un equipo lento mostraría otro problema: la forma corta de `depends_on` espera solo el inicio, así que yo añadiría una comprobación de salud con `pg_isready` y `condition: service_healthy`.\n\nDespués ordeno el resto por riesgo. Primero, `5432:5432` y `8200:8200` no tienen dirección, así que toda la red llega a la base de datos y a la API. La API no necesita el puerto de `db`, así que lo quitaría y publicaría 8200 en `127.0.0.1`. Segundo, la contraseña está escrita dos veces en un archivo que va a Git. Usaría un secreto en archivo para los dos servicios y cambiaría la contraseña. Tercero, `db` no tiene un volumen con nombre. La imagen crea uno sin nombre, y después de `docker compose down` el siguiente contenedor empieza vacío, así que los datos parecen desaparecer.\n\nPor último, las barreras y el mantenimiento: un digest para la imagen, `read_only`, `cap_drop` y un usuario sin root. Pediría los tres primeros puntos en este pull request y me ofrecería a hacer el último grupo en otro, para que este siga siendo pequeño. Antes de aprobar, leería `docker compose config` y lo iniciaría una vez con un volumen vacío."
+          },
+          "rubric": {
+            "en": [
+              "Finds `localhost` first and explains whose address it is",
+              "Sees the open ports, the password in the file and the missing volume",
+              "Orders by who can reach it and what is lost, not by the order of the lines",
+              "Separates what blocks the pull request from what can come later",
+              "Says how to test the result"
+            ],
+            "pt-BR": [
+              "Encontra `localhost` primeiro e explica de quem é esse endereço",
+              "Vê as portas abertas, a senha no arquivo e a falta do volume",
+              "Ordena por quem alcança e o que se perde, e não pela ordem das linhas",
+              "Separa o que bloqueia o pull request do que pode vir depois",
+              "Diz como testar o resultado"
+            ],
+            "es": [
+              "Encuentra `localhost` primero y explica de quién es esa dirección",
+              "Ve los puertos abiertos, la contraseña en el archivo y la falta del volumen",
+              "Ordena por quién puede llegar y qué se pierde, y no por el orden de las líneas",
+              "Separa lo que bloquea el pull request de lo que puede venir después",
+              "Dice cómo probar el resultado"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "A container keeps restarting",
+            "pt-BR": "Um container reinicia sem parar",
+            "es": "Un contenedor se reinicia sin parar"
+          },
+          "minutes": 12,
+          "prompt": {
+            "en": "Yesterday the team released a version of `courier` whose image no longer runs as root. Today it restarts all the time. It writes a list of parcels in `/data`, in a named volume that has been in use for months. Read the outputs. Say what you discard, what the cause is, how you repair it without losing the list, and what you change so that it does not happen again.",
+            "pt-BR": "Ontem a equipe publicou uma versão de `courier` cuja imagem não é mais executada como root. Hoje ele reinicia o tempo todo. Ele grava uma lista de encomendas em `/data`, em um volume nomeado que está em uso há meses. Leia as saídas. Diga o que você descarta, qual é a causa, como corrige sem perder a lista e o que muda para isso não acontecer de novo.",
+            "es": "Ayer el equipo publicó una versión de `courier` cuya imagen ya no se ejecuta como root. Hoy se reinicia todo el tiempo. Escribe una lista de paquetes en `/data`, en un volumen con nombre que lleva meses en uso. Lee las salidas. Di qué descartas, cuál es la causa, cómo la corriges sin perder la lista y qué cambias para que no vuelva a ocurrir."
+          },
+          "code": "$ docker compose ps --all --format \"{{.Service}}: {{.Status}}\"\ncourier: Restarting (1) 4 seconds ago\n\n$ docker inspect --format \"{{.State.OOMKilled}} {{.RestartCount}}\" parcels-courier-1\nfalse 214\n\n$ docker compose logs --tail 1 courier\ncourier-1  | PermissionError: [Errno 13] Permission denied: '/data/outbox.log'\n\n$ docker compose run --rm courier id\nuid=10001 gid=10001 groups=10001\n\n$ docker compose run --rm courier ls -ln /data\ntotal 52\n-rw-r--r-- 1 0 0 51204 Dec 26 18:02 outbox.log",
+          "language": "text",
+          "answer": {
+            "en": "Code 1 means that the program itself reported an error, so nobody killed it, and `false` discards the memory. The restart policy only repeats the same failure. The log names it: the program cannot open `/data/outbox.log`.\n\nThe last two outputs give the cause. The process is user 10001, and the file belongs to user 0, with writing only for its owner. The old version ran as root and created it. The new image probably prepares `/data` with the right owner, but Docker copies that owner only to an empty volume, and this one has months of files.\n\nFirst I stop the service, so that the volume does not change, and I make a copy of it. I would not go back to root as the final solution. The file can be read by others, so I create a new volume and use the new image to copy the file from the old volume, mounted read-only. Whoever copies becomes the owner. Then I compare the two files, point the service to the new volume and start it. I keep the old volume until the team confirms the list. If the parcels cannot wait, starting the previous image again is a fair temporary step, with a date to finish.\n\nFor the future, I would test an update with a copy of a volume that is already in use, not only with an empty one, because the empty one always works. I would also give the policy a limit or an alert on the number of restarts: 214 attempts happened, and nobody knew.",
+            "pt-BR": "O código 1 significa que o próprio programa informou um erro, então ninguém o encerrou, e `false` descarta a memória. A política de reinício só repete a mesma falha. O log dá o nome dela: o programa não consegue abrir `/data/outbox.log`.\n\nAs duas últimas saídas dão a causa. O processo é o usuário 10001, e o arquivo pertence ao usuário 0, com escrita só para o dono. A versão antiga era executada como root e o criou. A imagem nova provavelmente prepara `/data` com o dono certo, mas o Docker copia esse dono só para um volume vazio, e este tem meses de arquivos.\n\nPrimeiro paro o serviço, para o volume não mudar, e faço uma cópia dele. Eu não voltaria para root como solução final. O arquivo pode ser lido por outros, então crio um volume novo e uso a imagem nova para copiar o arquivo do volume antigo, montado como somente leitura. Quem copia vira o dono. Depois comparo os dois arquivos, aponto o serviço para o volume novo e o inicio. Guardo o volume antigo até a equipe confirmar a lista. Se as encomendas não puderem esperar, iniciar de novo a imagem anterior é um passo temporário aceitável, com data para terminar.\n\nPara o futuro, eu testaria uma atualização com uma cópia de um volume já em uso, e não só com um vazio, porque o vazio sempre funciona. Também daria à política um limite, ou um alerta sobre o número de reinícios: houve 214 tentativas, e ninguém soube.",
+            "es": "El código 1 significa que el propio programa informó de un error, así que nadie lo terminó, y `false` descarta la memoria. La política de reinicio solo repite el mismo fallo. El log le da nombre: el programa no puede abrir `/data/outbox.log`.\n\nLas dos últimas salidas dan la causa. El proceso es el usuario 10001, y el archivo pertenece al usuario 0, con escritura solo para su dueño. La versión anterior se ejecutaba como root y lo creó. La imagen nueva probablemente prepara `/data` con el dueño correcto, pero Docker copia ese dueño solo a un volumen vacío, y este tiene meses de archivos.\n\nPrimero detengo el servicio, para que el volumen no cambie, y hago una copia. No volvería a root como solución final. Otros usuarios pueden leer el archivo, así que creo un volumen nuevo y uso la imagen nueva para copiar el archivo desde el volumen anterior, montado en solo lectura. Quien copia pasa a ser el dueño. Después comparo los dos archivos, apunto el servicio al volumen nuevo y lo inicio. Conservo el volumen anterior hasta que el equipo confirme la lista. Si los paquetes no pueden esperar, iniciar de nuevo la imagen anterior es un paso temporal aceptable, con fecha para terminar.\n\nPara el futuro, probaría una actualización con una copia de un volumen ya en uso, y no solo con uno vacío, porque el vacío siempre funciona. También le daría a la política un límite, o una alerta sobre el número de reinicios: hubo 214 intentos, y nadie lo supo."
+          },
+          "rubric": {
+            "en": [
+              "Reads the code, `OOMKilled` and the log, and says what each one discards",
+              "Connects the release to the owner of the files in an old volume",
+              "Protects the data before the repair, and never removes the volume",
+              "Repairs the owner, instead of staying as root or using `chmod 777`",
+              "Proposes a test or an alert that would have found it"
+            ],
+            "pt-BR": [
+              "Lê o código, o `OOMKilled` e o log, e diz o que cada um descarta",
+              "Liga a nova versão ao dono dos arquivos em um volume antigo",
+              "Protege os dados antes da correção e nunca remove o volume",
+              "Corrige o dono, em vez de continuar como root ou usar `chmod 777`",
+              "Propõe um teste ou um alerta que teria encontrado o problema"
+            ],
+            "es": [
+              "Lee el código, `OOMKilled` y el log, y dice qué descarta cada uno",
+              "Relaciona la nueva versión con el dueño de los archivos de un volumen antiguo",
+              "Protege los datos antes de la corrección y nunca elimina el volumen",
+              "Corrige el dueño, en lugar de seguir como root o usar `chmod 777`",
+              "Propone una prueba o una alerta que lo habría detectado"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "A slow build",
+            "pt-BR": "Um build lento",
+            "es": "Un build lento"
+          },
+          "minutes": 6,
+          "prompt": {
+            "en": "Each small change in the code of an API takes six minutes to build, and the image has 1.2 GB. You have one afternoon. What do you look at, in which order, and how do you show the result?",
+            "pt-BR": "Cada pequena mudança no código de uma API leva seis minutos para construir, e a imagem tem 1,2 GB. Você tem uma tarde. O que você olha, em que ordem, e como mostra o resultado?",
+            "es": "Cada pequeño cambio en el código de una API tarda seis minutos en construirse, y la imagen tiene 1,2 GB. Tienes una tarde. ¿Qué miras, en qué orden, y cómo muestras el resultado?"
+          },
+          "answer": {
+            "en": "I measure first. I change one line of code and build with `--progress plain`, to see which steps are `CACHED` and which one takes the time. I use `docker history` to see which step brings the megabytes. The two problems can have different causes.\n\nFor the time, I expect the code to be copied before the installation of the packages. Copying the lock first and the code last is a change of a few lines, and it helps every person on every build, so I start there. I also check the size of the context and `.dockerignore`.\n\nFor the size, I look at the base image and at the build tools. The `slim` variant is often enough, and a second stage can leave the compiler out. I run the tests after each change, because a library can miss something in a smaller base.\n\nAt the end I show the same two numbers, before and after, for the same change of one line. I do not promise a percentage: if the packages of the API are large, the image stays large, and I say so.",
+            "pt-BR": "Primeiro eu meço. Mudo uma linha de código e construo com `--progress plain`, para ver quais etapas estão `CACHED` e qual delas gasta o tempo. Uso `docker history` para ver qual etapa traz os megabytes. Os dois problemas podem ter causas diferentes.\n\nPara o tempo, espero encontrar o código copiado antes da instalação dos pacotes. Copiar primeiro o lock e por último o código é uma mudança de poucas linhas, e ajuda todas as pessoas em todos os builds, então começo por aí. Também confiro o tamanho do contexto e o `.dockerignore`.\n\nPara o tamanho, olho a imagem base e as ferramentas de build. A variante `slim` muitas vezes basta, e uma segunda etapa pode deixar o compilador de fora. Executo os testes depois de cada mudança, porque pode faltar algo para uma biblioteca em uma base menor.\n\nNo fim, mostro os mesmos dois números, antes e depois, para a mesma mudança de uma linha. Não prometo uma porcentagem: se os pacotes da API são grandes, a imagem continua grande, e eu digo isso.",
+            "es": "Primero mido. Cambio una línea de código y construyo con `--progress plain`, para ver qué pasos están `CACHED` y cuál se lleva el tiempo. Uso `docker history` para ver qué paso trae los megabytes. Los dos problemas pueden tener causas distintas.\n\nPara el tiempo, espero encontrar el código copiado antes de la instalación de los paquetes. Copiar primero el lock y al final el código es un cambio de pocas líneas, y ayuda a todas las personas en todos los builds, así que empiezo por ahí. También reviso el tamaño del contexto y `.dockerignore`.\n\nPara el tamaño, miro la imagen base y las herramientas de build. La variante `slim` muchas veces basta, y una segunda etapa puede dejar fuera el compilador. Ejecuto las pruebas después de cada cambio, porque a una biblioteca le puede faltar algo en una base más pequeña.\n\nAl final muestro los mismos dos números, antes y después, para el mismo cambio de una línea. No prometo un porcentaje: si los paquetes de la API son grandes, la imagen sigue siendo grande, y lo digo."
+          },
+          "rubric": {
+            "en": [
+              "Measures before changing, and separates time from size",
+              "Starts with the change that costs little and helps every build",
+              "Mentions the order of the steps, the base image and a second stage",
+              "Compares the same case before and after, without promising a number"
+            ],
+            "pt-BR": [
+              "Mede antes de mudar e separa o tempo do tamanho",
+              "Começa pela mudança que custa pouco e ajuda todos os builds",
+              "Cita a ordem das etapas, a imagem base e uma segunda etapa",
+              "Compara o mesmo caso antes e depois, sem prometer um número"
+            ],
+            "es": [
+              "Mide antes de cambiar y separa el tiempo del tamaño",
+              "Empieza por el cambio que cuesta poco y ayuda a todos los builds",
+              "Menciona el orden de los pasos, la imagen base y una segunda etapa",
+              "Compara el mismo caso antes y después, sin prometer un número"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "A situation at work",
+            "pt-BR": "Uma situação no trabalho",
+            "es": "Una situación en el trabajo"
+          },
+          "minutes": 4,
+          "prompt": {
+            "en": "A release is planned for today. A colleague with more experience than you says: \"just add `--privileged` for now, and we remove it next week\". What do you say and do?",
+            "pt-BR": "Uma publicação está marcada para hoje. Uma pessoa com mais experiência do que você diz: \"é só pôr `--privileged` por enquanto, e a gente tira na semana que vem\". O que você diz e faz?",
+            "es": "Hay una publicación prevista para hoy. Una persona con más experiencia que tú dice: \"añade `--privileged` por ahora, y lo quitamos la semana que viene\". ¿Qué dices y haces?"
+          },
+          "answer": {
+            "en": "I would not start with \"no\". I would ask which operation fails and ask to see the message, because that is the fastest way to a real solution. Then I would say what the option costs: it removes almost all the barriers between the container and the machine, so a flaw in this service becomes a flaw in the server. And \"next week\" rarely has a date or an owner. I would offer an alternative with a time limit: let us look at the error together for thirty minutes. It is often the owner of a folder or a missing `tmpfs`. If we do not find it, I would prefer to keep the current version in production and release tomorrow. If the person still wants to go on, the decision is not mine alone, so I would take it to whoever is responsible for the server, with the facts and without drama.",
+            "pt-BR": "Eu não começaria com \"não\". Perguntaria qual operação falha e pediria para ver a mensagem, porque esse é o caminho mais rápido para uma solução de verdade. Depois diria quanto a opção custa: ela retira quase todas as barreiras entre o container e a máquina, então uma falha neste serviço vira uma falha no servidor. E \"semana que vem\" raramente tem data ou responsável. Eu ofereceria uma alternativa com limite de tempo: vamos olhar o erro juntos por trinta minutos. Muitas vezes é o dono de uma pasta ou um `tmpfs` que falta. Se não encontrarmos, eu preferiria manter a versão atual em produção e publicar amanhã. Se a pessoa ainda quiser seguir, a decisão não é só minha, então eu a levaria a quem responde pelo servidor, com os fatos e sem drama.",
+            "es": "No empezaría con \"no\". Preguntaría qué operación falla y pediría ver el mensaje, porque es el camino más rápido hacia una solución real. Después diría cuánto cuesta la opción: quita casi todas las barreras entre el contenedor y el equipo, así que un fallo en este servicio se convierte en un fallo en el servidor. Y \"la semana que viene\" rara vez tiene fecha o responsable. Ofrecería una alternativa con límite de tiempo: miremos el error juntos durante treinta minutos. Muchas veces es el dueño de una carpeta o un `tmpfs` que falta. Si no lo encontramos, preferiría mantener la versión actual en producción y publicar mañana. Si la persona todavía quiere seguir, la decisión no es solo mía, así que la llevaría a quien responde por el servidor, con los hechos y sin drama."
+          },
+          "rubric": {
+            "en": [
+              "Asks for the real error before discussing the solution",
+              "Explains the risk in terms of what someone could do, with respect",
+              "Offers an alternative that takes the release into account",
+              "Knows who must decide if there is no agreement"
+            ],
+            "pt-BR": [
+              "Pede o erro real antes de discutir a solução",
+              "Explica o risco pelo que alguém poderia fazer, com respeito",
+              "Oferece uma alternativa que leva em conta a publicação",
+              "Sabe quem deve decidir se não houver acordo"
+            ],
+            "es": [
+              "Pide el error real antes de discutir la solución",
+              "Explica el riesgo por lo que alguien podría hacer, con respeto",
+              "Ofrece una alternativa que tiene en cuenta la publicación",
+              "Sabe quién debe decidir si no hay acuerdo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock-senior",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m02.signals-and-pid-one",
+        "m03.backup-and-restore",
+        "m04.isolating-services",
+        "m05.first-compose-file",
+        "m06.migrations-and-seed-data",
+        "m06.database-credentials",
+        "m07.multi-stage-builds",
+        "m07.build-secrets",
+        "m07.updating-images",
+        "m07.what-containers-isolate",
+        "m08.beyond-one-machine"
+      ],
+      "stages": [
+        {
+          "title": {
+            "en": "Opening",
+            "pt-BR": "Abertura",
+            "es": "Apertura"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "Tell me about a technical decision with containers that had a real cost. Which options did you have, what did you give up, and what would you do differently today?",
+            "pt-BR": "Conte sobre uma decisão técnica com containers que teve um custo real. Quais opções você tinha, do que abriu mão, e o que faria diferente hoje?",
+            "es": "Háblame de una decisión técnica con contenedores que tuvo un costo real. ¿Qué opciones tenías, a qué renunciaste, y qué harías distinto hoy?"
+          },
+          "answer": {
+            "en": "In a study project that simulated a small shop, I moved the stock from SQLite to PostgreSQL. The options were to stay with one file in a volume, to use a database managed by a cloud provider, or to run PostgreSQL in a container next to the API. I chose the container, because the second copy of the API needed to write at the same time, and the project had no budget.\n\nWhat I gave up was simplicity. Before, the project had one container and no password. After, it had startup order, migrations, a secret file and a backup that is no longer the copy of one file. I underestimated the backup: the first time that I tried to restore, the file existed, but it was from an empty database.\n\nToday I would write the restore test before the change, not after it. I would also write down the condition that justifies the server, more than one writer, so that the next person can see when that reason is no longer true.",
+            "pt-BR": "Em um projeto de estudo que simulava uma pequena loja, passei o estoque de SQLite para PostgreSQL. As opções eram continuar com um arquivo em um volume, usar um banco gerenciado por um provedor de nuvem ou executar o PostgreSQL em um container ao lado da API. Escolhi o container, porque a segunda cópia da API precisava gravar ao mesmo tempo, e o projeto não tinha orçamento.\n\nAbri mão da simplicidade. Antes, o projeto tinha um container e nenhuma senha. Depois, passou a ter ordem de início, migrações, um arquivo de segredo e um backup que não é mais a cópia de um arquivo. Subestimei o backup: na primeira vez que tentei restaurar, o arquivo existia, mas era de um banco vazio.\n\nHoje eu escreveria o teste de restauração antes da mudança, e não depois. Também anotaria a condição que justifica o servidor, mais de um programa gravando, para a próxima pessoa ver quando esse motivo deixar de valer.",
+            "es": "En un proyecto de estudio que simulaba una pequeña tienda, pasé el inventario de SQLite a PostgreSQL. Las opciones eran seguir con un archivo en un volumen, usar una base de datos gestionada por un proveedor de nube o ejecutar PostgreSQL en un contenedor junto a la API. Elegí el contenedor, porque la segunda copia de la API necesitaba escribir al mismo tiempo, y el proyecto no tenía presupuesto.\n\nRenuncié a la simplicidad. Antes, el proyecto tenía un contenedor y ninguna contraseña. Después, pasó a tener orden de inicio, migraciones, un archivo de secreto y una copia de seguridad que ya no es la copia de un archivo. Subestimé la copia de seguridad: la primera vez que intenté restaurar, el archivo existía, pero era de una base de datos vacía.\n\nHoy escribiría la prueba de restauración antes del cambio, y no después. También anotaría la condición que justifica el servidor, más de un programa que escribe, para que la próxima persona vea cuándo ese motivo deja de ser cierto."
+          },
+          "rubric": {
+            "en": [
+              "Presents at least two real options, with the reason for the choice",
+              "Says what the decision cost, without hiding a mistake",
+              "Shows a lesson that changes how they decide today",
+              "Tells it in less than five minutes, with one example"
+            ],
+            "pt-BR": [
+              "Apresenta pelo menos duas opções reais, com o motivo da escolha",
+              "Diz quanto a decisão custou, sem esconder um erro",
+              "Mostra um aprendizado que muda como decide hoje",
+              "Conta em menos de cinco minutos, com um exemplo"
+            ],
+            "es": [
+              "Presenta al menos dos opciones reales, con el motivo de la elección",
+              "Dice cuánto costó la decisión, sin ocultar un error",
+              "Muestra un aprendizaje que cambia cómo decide hoy",
+              "Lo cuenta en menos de cinco minutos, con un ejemplo"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Design: a small API and its database",
+            "pt-BR": "Projeto: uma pequena API e o banco dela",
+            "es": "Diseño: una pequeña API y su base de datos"
+          },
+          "minutes": 18,
+          "prompt": {
+            "en": "Twelve bicycle repair shops will use an API to book repairs, with PostgreSQL. There are about 40 users, from 8:00 to 19:00. The company has one server and three developers, and no operations team. They can lose at most one hour of bookings and can wait half a day if the server is lost. Design the setup with Docker, from the image to the backup. First tell me what you would ask. Say what you leave out on purpose.",
+            "pt-BR": "Doze oficinas de bicicletas vão usar uma API para agendar consertos, com PostgreSQL. São cerca de 40 usuários, das 8h às 19h. A empresa tem um servidor e três pessoas desenvolvedoras, e nenhuma equipe de operação. Ela pode perder no máximo uma hora de agendamentos e pode esperar meio dia se o servidor for perdido. Projete a estrutura com Docker, da imagem ao backup. Primeiro diga o que você perguntaria. Diga também o que deixa de fora de propósito.",
+            "es": "Doce talleres de bicicletas usarán una API para reservar reparaciones, con PostgreSQL. Son unos 40 usuarios, de 8:00 a 19:00. La empresa tiene un servidor y tres personas desarrolladoras, y ningún equipo de operación. Puede perder como máximo una hora de reservas y puede esperar medio día si se pierde el servidor. Diseña la estructura con Docker, desde la imagen hasta la copia de seguridad. Primero dime qué preguntarías. Di también qué dejas fuera a propósito."
+          },
+          "answer": {
+            "en": "I would ask three things. Is there personal data of customers? Who receives an alert at 8:00? Where can a copy of the data live outside this server? I assume names and phone numbers, one of the developers, and storage at another provider.\n\nWith these numbers, Compose on one server is enough. The night gives time for updates, and half a day is enough to rebuild a server if the files, the images and the backup are elsewhere.\n\n**Image.** One image for the API, built and tested once, sent to a private registry and used by digest. A pinned `slim` base, a lock with hashes, a regular user, the exec form, and a health check that asks only the API.\n\n**Services.** `db`, `migrate` and `api`, plus an entry point that receives HTTPS. Only the entry point publishes a port to the outside, and it needs that. `api` is on two networks, and `db` only on the internal one. `migrate` waits for a healthy `db`, and `api` waits for `migrate` to end well. All of them have `read_only`, `cap_drop: ALL`, `no-new-privileges`, a memory limit with a margin, log limits and `unless-stopped`, except `migrate`, which ends.\n\n**Secrets.** Files outside Git, one password for each environment, and a written way to change them.\n\n**Data.** A named volume with a fixed project name. To lose at most one hour, a nightly copy is not enough: I run `pg_dump` every hour while the shops are open, and send it out of the server, encrypted. Once a month, someone restores it on another machine and counts the bookings. An alert says when a copy is missing.\n\n**Operation.** An outside check of the address, an alert for restarts and disk, and a fixed day each month for the image updates. A deploy is a change of digest, and going back is the previous digest. A migration must therefore work with the old version too: first add a column, and remove the old one only in a later release.\n\nI leave out an orchestrator, a second server and a continuous copy of the database. They solve problems that this company does not have, and three people would have to maintain them. I would review this if the shops start to work at night, or if half a day without service becomes too expensive.",
+            "pt-BR": "Eu perguntaria três coisas. Há dados pessoais de clientes? Quem recebe um alerta às 8h? Onde uma cópia dos dados pode ficar fora deste servidor? Suponho nomes e telefones, uma das pessoas desenvolvedoras e um armazenamento em outro provedor.\n\nCom esses números, o Compose em um servidor basta. A noite dá tempo para as atualizações, e meio dia basta para refazer um servidor, se os arquivos, as imagens e o backup estiverem em outro lugar.\n\n**Imagem.** Uma imagem para a API, construída e testada uma vez, enviada a um registry privado e usada pelo digest. Uma base `slim` fixada, um lock com hashes, um usuário comum, a forma exec e uma verificação de saúde que pergunta só à API.\n\n**Serviços.** `db`, `migrate` e `api`, mais um ponto de entrada que recebe HTTPS. Só o ponto de entrada publica uma porta para fora, e ele precisa disso. `api` fica em duas redes, e `db` só na interna. `migrate` espera um `db` saudável, e `api` espera `migrate` terminar bem. Todos têm `read_only`, `cap_drop: ALL`, `no-new-privileges`, um limite de memória com margem, limites de log e `unless-stopped`, menos `migrate`, que termina.\n\n**Segredos.** Arquivos fora do Git, uma senha para cada ambiente e um procedimento escrito para trocá-las.\n\n**Dados.** Um volume nomeado, com um nome de projeto fixo. Para perder no máximo uma hora, uma cópia por noite não basta: executo `pg_dump` de hora em hora enquanto as oficinas estão abertas e o envio para fora do servidor, criptografado. Uma vez por mês, alguém o restaura em outra máquina e conta os agendamentos. Um alerta avisa quando falta uma cópia.\n\n**Operação.** Uma verificação externa do endereço, um alerta para reinícios e disco, e um dia fixo por mês para as atualizações de imagem. Um deploy é uma mudança de digest, e voltar atrás é usar o digest anterior. Por isso, uma migração precisa funcionar também com a versão antiga: primeiro criar uma coluna e só remover a antiga em uma versão posterior.\n\nDeixo de fora um orquestrador, um segundo servidor e uma cópia contínua do banco. Eles resolvem problemas que esta empresa não tem, e três pessoas precisariam mantê-los. Eu reveria isso se as oficinas passassem a trabalhar à noite, ou se meio dia sem serviço ficasse caro demais.",
+            "es": "Preguntaría tres cosas. ¿Hay datos personales de clientes? ¿Quién recibe una alerta a las 8:00? ¿Dónde puede estar una copia de los datos fuera de este servidor? Supongo nombres y teléfonos, una de las personas desarrolladoras y un almacenamiento en otro proveedor.\n\nCon estos números, basta Compose en un servidor. La noche da tiempo para las actualizaciones, y medio día alcanza para rehacer un servidor, si los archivos, las imágenes y la copia de seguridad están en otro lugar.\n\n**Imagen.** Una imagen para la API, construida y probada una vez, enviada a un registry privado y usada por su digest. Una base `slim` fijada, un lock con hashes, un usuario normal, la forma exec y una comprobación de salud que pregunta solo a la API.\n\n**Servicios.** `db`, `migrate` y `api`, más un punto de entrada que recibe HTTPS. Solo el punto de entrada publica un puerto hacia fuera, y lo necesita. `api` está en dos redes, y `db` solo en la interna. `migrate` espera un `db` saludable, y `api` espera a que `migrate` termine bien. Todos tienen `read_only`, `cap_drop: ALL`, `no-new-privileges`, un límite de memoria con margen, límites de log y `unless-stopped`, menos `migrate`, que termina.\n\n**Secretos.** Archivos fuera de Git, una contraseña para cada entorno y un procedimiento escrito para cambiarlas.\n\n**Datos.** Un volumen con nombre, con un nombre de proyecto fijo. Para perder como máximo una hora, una copia por noche no basta: ejecuto `pg_dump` cada hora mientras los talleres están abiertos y lo envío fuera del servidor, cifrado. Una vez al mes, alguien lo restaura en otro equipo y cuenta las reservas. Una alerta avisa cuando falta una copia.\n\n**Operación.** Una comprobación externa de la dirección, una alerta para reinicios y disco, y un día fijo al mes para las actualizaciones de imagen. Un despliegue es un cambio de digest, y volver atrás es usar el digest anterior. Por eso, una migración debe funcionar también con la versión anterior: primero añadir una columna y quitar la antigua solo en una versión posterior.\n\nDejo fuera un orquestador, un segundo servidor y una copia continua de la base de datos. Resuelven problemas que esta empresa no tiene, y tres personas tendrían que mantenerlos. Lo revisaría si los talleres empezaran a trabajar de noche, o si medio día sin servicio resultara demasiado caro."
+          },
+          "rubric": {
+            "en": [
+              "Asks before designing, and says what is assumed",
+              "Links each choice to a number of the case, such as one hour or half a day",
+              "Covers networks, startup order, secrets, limits and the user of the processes",
+              "Has a backup outside the server, with a tested restore and an alert",
+              "Says what is left out, and which change would reopen the decision"
+            ],
+            "pt-BR": [
+              "Pergunta antes de projetar e diz o que está supondo",
+              "Liga cada escolha a um número do caso, como uma hora ou meio dia",
+              "Cobre redes, ordem de início, segredos, limites e o usuário dos processos",
+              "Tem um backup fora do servidor, com uma restauração testada e um alerta",
+              "Diz o que fica de fora e qual mudança reabriria a decisão"
+            ],
+            "es": [
+              "Pregunta antes de diseñar y dice qué está suponiendo",
+              "Relaciona cada elección con un número del caso, como una hora o medio día",
+              "Cubre redes, orden de inicio, secretos, límites y el usuario de los procesos",
+              "Tiene una copia de seguridad fuera del servidor, con una restauración probada y una alerta",
+              "Dice qué queda fuera y qué cambio reabriría la decisión"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Reviewing a multi-stage Dockerfile",
+            "pt-BR": "Revisão de um Dockerfile com várias etapas",
+            "es": "Revisión de un Dockerfile de varias etapas"
+          },
+          "minutes": 12,
+          "prompt": {
+            "en": "The author says: \"it has two stages, so the token and the tools stay out of the final image\". The service runs in two copies, and the folder of the project has a `.git` folder and no `.dockerignore`. Is the sentence true? Review the file, order your findings by risk and say what you would accept for now.",
+            "pt-BR": "Quem escreveu diz: \"são duas etapas, então o token e as ferramentas ficam fora da imagem final\". O serviço é executado em duas cópias, e a pasta do projeto tem uma pasta `.git` e não tem `.dockerignore`. A frase é verdadeira? Revise o arquivo, ordene o que encontrou por risco e diga o que aceitaria por enquanto.",
+            "es": "Quien lo escribió dice: \"tiene dos etapas, así que el token y las herramientas quedan fuera de la imagen final\". El servicio se ejecuta en dos copias, y la carpeta del proyecto tiene una carpeta `.git` y no tiene `.dockerignore`. ¿Es cierta la frase? Revisa el archivo, ordena lo que encontraste por riesgo y di qué aceptarías por ahora."
+          },
+          "code": "FROM python:3.12 AS build\nARG FEED_TOKEN\nWORKDIR /srv\nCOPY . .\nRUN python tools/fetch_wheels.py \"$FEED_TOKEN\" && pip install --target libs wheels/*.whl\n\nFROM python:3.12-slim\nWORKDIR /srv\nENV PYTHONPATH=/srv/libs\nCOPY --from=build /srv .\nHEALTHCHECK CMD [\"python\", \"-c\", \"import server\"]\nCMD [\"sh\", \"-c\", \"python migrate.py && python server.py\"]",
+          "language": "dockerfile",
+          "answer": {
+            "en": "It is true only in part. The history of the final image does not show the token, because `ARG` belongs to the first stage. But the token stays in the history of that stage, which anyone can keep with `--target build`, in the terminal of whoever typed `--build-arg`, and perhaps in a build log. And the last stage copies the whole `/srv`, so all the source comes along, with `.git` and any private file of the folder.\n\nMy order is this. First, the private files: anyone with the image has the history of the project. I would write a `.dockerignore` that allows only what is needed and copy only the libraries and the code to the last stage. Second, the token: `RUN --mount=type=secret`, and a new token if the old one was in a shared log. Third, there is no `USER` in the last stage, so the service runs as root.\n\nThen the operation. The command runs the migration at every start, and with two copies they can run at the same time; I would give it a service of its own. The shell is PID 1 and does not pass on the stop signal, so each stop takes ten seconds and can cut a request. The health check only imports the module: it passes with the service blocked, and it can even repeat work that the import does. It should ask the service.\n\nLast, the bases have no digest and the packages have no hashes. I would not block an internal service for this, if there is a date for it. I would say what is right too: separating the stages was a good idea, and the final base is small.",
+            "pt-BR": "É verdadeira só em parte. O histórico da imagem final não mostra o token, porque o `ARG` pertence à primeira etapa. Mas o token fica no histórico dessa etapa, que qualquer pessoa pode guardar com `--target build`, no terminal de quem digitou `--build-arg` e talvez em um log de build. E a última etapa copia o `/srv` inteiro, então todo o código-fonte vem junto, com o `.git` e qualquer arquivo privado da pasta.\n\nMinha ordem é esta. Primeiro, os arquivos privados: quem tem a imagem tem o histórico do projeto. Eu escreveria um `.dockerignore` que permite só o necessário e copiaria só as bibliotecas e o código para a última etapa. Segundo, o token: `RUN --mount=type=secret`, e um token novo se o antigo esteve em um log compartilhado. Terceiro, não há `USER` na última etapa, então o serviço é executado como root.\n\nDepois, a operação. O comando executa a migração a cada início, e com duas cópias elas podem acontecer ao mesmo tempo; eu daria a ela um serviço próprio. O shell é o PID 1 e não repassa o sinal de parada, então cada parada leva dez segundos e pode cortar um pedido. A verificação de saúde só importa o módulo: ela passa com o serviço travado e pode até repetir um trabalho que a importação faz. Ela deveria perguntar ao serviço.\n\nPor último, as bases não têm digest e os pacotes não têm hashes. Eu não bloquearia um serviço interno por isso, se houver uma data para corrigir. Também diria o que está certo: separar as etapas foi uma boa ideia, e a base final é pequena.",
+            "es": "Es cierta solo en parte. El historial de la imagen final no muestra el token, porque `ARG` pertenece a la primera etapa. Pero el token queda en el historial de esa etapa, que cualquiera puede conservar con `--target build`, en la terminal de quien escribió `--build-arg` y quizá en un log de build. Y la última etapa copia todo `/srv`, así que viene todo el código fuente, con `.git` y cualquier archivo privado de la carpeta.\n\nMi orden es este. Primero, los archivos privados: quien tiene la imagen tiene el historial del proyecto. Escribiría un `.dockerignore` que permita solo lo necesario y copiaría solo las bibliotecas y el código a la última etapa. Segundo, el token: `RUN --mount=type=secret`, y un token nuevo si el anterior estuvo en un log compartido. Tercero, no hay `USER` en la última etapa, así que el servicio se ejecuta como root.\n\nDespués, la operación. El comando ejecuta la migración en cada inicio, y con dos copias pueden coincidir; le daría un servicio propio. El shell es el PID 1 y no pasa la señal de parada, así que cada parada tarda diez segundos y puede cortar una petición. La comprobación de salud solo importa el módulo: pasa con el servicio bloqueado y hasta puede repetir un trabajo que hace la importación. Debería preguntar al servicio.\n\nPor último, las bases no tienen digest y los paquetes no tienen hashes. No bloquearía un servicio interno por esto, si hay una fecha para corregirlo. También diría lo que está bien: separar las etapas fue una buena idea, y la base final es pequeña."
+          },
+          "rubric": {
+            "en": [
+              "Answers the sentence of the author with precision: true for the final history, false for the rest",
+              "Sees that `COPY --from=build /srv .` brings the private files back",
+              "Finds at least two operation defects: the migration, PID 1 or the health check",
+              "Orders by risk, and says what can wait and until when",
+              "Recognizes what is right and gives comments that the author can use"
+            ],
+            "pt-BR": [
+              "Responde à frase com precisão: verdadeira para o histórico final, falsa para o resto",
+              "Vê que `COPY --from=build /srv .` traz de volta os arquivos privados",
+              "Encontra pelo menos dois defeitos de operação: a migração, o PID 1 ou a verificação de saúde",
+              "Ordena por risco e diz o que pode esperar e até quando",
+              "Reconhece o que está certo e faz comentários que a pessoa consegue usar"
+            ],
+            "es": [
+              "Responde a la frase con precisión: cierta para el historial final, falsa para el resto",
+              "Ve que `COPY --from=build /srv .` trae de vuelta los archivos privados",
+              "Encuentra al menos dos defectos de operación: la migración, el PID 1 o la comprobación de salud",
+              "Ordena por riesgo y dice qué puede esperar y hasta cuándo",
+              "Reconoce lo que está bien y hace comentarios que la persona puede usar"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "An incident: the data is gone",
+            "pt-BR": "Um incidente: os dados sumiram",
+            "es": "Un incidente: los datos desaparecieron"
+          },
+          "minutes": 10,
+          "prompt": {
+            "en": "It is 9:10 on a Monday. On Sunday, someone reorganized the folders of the server and started the rental service again. The API is healthy, but the list of rentals is empty, and customers are already creating new ones. You have these outputs. What do you do in the first ten minutes, what is the cause, and what do you change afterwards?",
+            "pt-BR": "São 9h10 de uma segunda-feira. No domingo, alguém reorganizou as pastas do servidor e iniciou de novo o serviço de aluguéis. A API está saudável, mas a lista de aluguéis está vazia, e os clientes já estão criando novos. Você tem estas saídas. O que faz nos primeiros dez minutos, qual é a causa, e o que muda depois?",
+            "es": "Son las 9:10 de un lunes. El domingo, alguien reorganizó las carpetas del servidor e inició de nuevo el servicio de alquileres. La API está saludable, pero la lista de alquileres está vacía, y los clientes ya están creando nuevos. Tienes estas salidas. ¿Qué haces en los primeros diez minutos, cuál es la causa, y qué cambias después?"
+          },
+          "code": "$ pwd\n/opt/rental-2026\n\n$ docker compose ps --format \"{{.Name}}: {{.Status}}\"\nrental-2026-api-1: Up 14 hours (healthy)\nrental-2026-db-1: Up 14 hours (healthy)\n\n$ docker volume ls --filter name=rental\nDRIVER    VOLUME NAME\nlocal     rental-2026_data\nlocal     rental_data\n\n$ head -n 3 compose.yaml\nservices:\n  api:\n    image: registry.example.com/rental/api:4.2",
+          "language": "text",
+          "answer": {
+            "en": "First I protect the data. I tell the team that nobody removes a volume or runs a prune, and I say to the users that the service is in maintenance. Then I stop the API, because each new rental makes the repair harder.\n\nThe outputs show two volumes. The Compose file has no `name`, so the project takes the name of its folder. The folder was `rental` and is now `rental-2026`, so Compose created another project with another volume, and that one is empty. The old data should be in `rental_data`. Before I believe it, I mount that volume read-only in a temporary container and look at the size and the dates of the files, and I make a copy of both volumes.\n\nTo return, I set `name: rental` in the file and start the service again. It uses the old volume, and I check a rental that I know. The rentals of this morning are in the other volume. I would not mix the two databases in a hurry: I export these few rows, someone from the business checks them, and we add them to the correct one. I keep `rental-2026_data` until this is done.\n\nAfterwards I write what happened without blaming the person. The defect is a name that depended on a folder. I would fix the name of the project in every Compose file, and add an alert for a list that is suddenly empty, because `healthy` said only that the process answered. I would also check why the change was made on a Sunday, alone and without a check at the end.",
+            "pt-BR": "Primeiro protejo os dados. Aviso à equipe que ninguém remove um volume nem executa um prune, e digo aos usuários que o serviço está em manutenção. Depois paro a API, porque cada aluguel novo torna o conserto mais difícil.\n\nAs saídas mostram dois volumes. O arquivo do Compose não tem `name`, então o projeto usa o nome da pasta. A pasta era `rental` e agora é `rental-2026`, então o Compose criou outro projeto com outro volume, e esse está vazio. Os dados antigos devem estar em `rental_data`. Antes de acreditar nisso, monto esse volume como somente leitura em um container temporário, olho o tamanho e as datas dos arquivos e faço uma cópia dos dois volumes.\n\nPara voltar, defino `name: rental` no arquivo e inicio o serviço de novo. Ele usa o volume antigo, e confiro um aluguel que conheço. Os aluguéis desta manhã estão no outro volume. Eu não misturaria os dois bancos com pressa: exporto essas poucas linhas, alguém do negócio as confere, e nós as acrescentamos ao banco certo. Guardo `rental-2026_data` até isso terminar.\n\nDepois escrevo o que aconteceu, sem culpar a pessoa. O defeito é um nome que dependia de uma pasta. Eu fixaria o nome do projeto em cada arquivo do Compose e criaria um alerta para uma lista que fica vazia de repente, porque `healthy` dizia só que o processo respondia. Também veria por que a mudança foi feita em um domingo, por uma pessoa sozinha e sem uma conferência no fim.",
+            "es": "Primero protejo los datos. Aviso al equipo de que nadie elimina un volumen ni ejecuta un prune, y digo a los usuarios que el servicio está en mantenimiento. Después detengo la API, porque cada alquiler nuevo hace más difícil la reparación.\n\nLas salidas muestran dos volúmenes. El archivo de Compose no tiene `name`, así que el proyecto toma el nombre de su carpeta. La carpeta era `rental` y ahora es `rental-2026`, así que Compose creó otro proyecto con otro volumen, y ese está vacío. Los datos anteriores deberían estar en `rental_data`. Antes de creerlo, monto ese volumen en solo lectura en un contenedor temporal, miro el tamaño y las fechas de los archivos y hago una copia de los dos volúmenes.\n\nPara volver, defino `name: rental` en el archivo e inicio el servicio de nuevo. Usa el volumen anterior, y compruebo un alquiler que conozco. Los alquileres de esta mañana están en el otro volumen. No mezclaría las dos bases de datos con prisa: exporto esas pocas filas, alguien del negocio las revisa, y las añadimos a la correcta. Conservo `rental-2026_data` hasta terminar.\n\nDespués escribo lo que ocurrió, sin culpar a la persona. El defecto es un nombre que dependía de una carpeta. Fijaría el nombre del proyecto en cada archivo de Compose y añadiría una alerta para una lista que se queda vacía de repente, porque `healthy` solo decía que el proceso respondía. También vería por qué el cambio se hizo un domingo, por una persona sola y sin una comprobación al final."
+          },
+          "rubric": {
+            "en": [
+              "Stops the damage first: no removal, no new writes, and a message to the users",
+              "Explains the empty list with the name of the project and the two volumes",
+              "Proves the idea by reading the old volume before changing anything",
+              "Remembers the rentals created this morning",
+              "Repairs the process, not only the name, and does not look for someone to blame"
+            ],
+            "pt-BR": [
+              "Interrompe o dano primeiro: nenhuma remoção, nenhuma gravação nova e um aviso aos usuários",
+              "Explica a lista vazia com o nome do projeto e os dois volumes",
+              "Prova a ideia lendo o volume antigo antes de mudar algo",
+              "Lembra dos aluguéis criados nesta manhã",
+              "Corrige o processo, e não só o nome, e não procura culpados"
+            ],
+            "es": [
+              "Detiene el daño primero: ninguna eliminación, ninguna escritura nueva y un aviso a los usuarios",
+              "Explica la lista vacía con el nombre del proyecto y los dos volúmenes",
+              "Demuestra la idea leyendo el volumen anterior antes de cambiar algo",
+              "Recuerda los alquileres creados esta mañana",
+              "Corrige el proceso, y no solo el nombre, y no busca culpables"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Decisions for a team",
+            "pt-BR": "Decisões para uma equipe",
+            "es": "Decisiones para un equipo"
+          },
+          "minutes": 10,
+          "prompt": {
+            "en": "Two decisions, about five minutes for each one. One: your team maintains twenty services, and their base images were last updated a year ago. A scanner shows 340 findings. What is your plan for the next three months? Two: another team asks you to mount the socket of the engine in a dashboard container, so that everyone can see the logs. What do you answer?",
+            "pt-BR": "Duas decisões, cerca de cinco minutos para cada uma. Um: sua equipe mantém vinte serviços, e as imagens base foram atualizadas pela última vez há um ano. Um scanner mostra 340 resultados. Qual é o seu plano para os próximos três meses? Dois: outra equipe pede que você monte o socket da engine em um container de painel, para todos verem os logs. O que você responde?",
+            "es": "Dos decisiones, unos cinco minutos para cada una. Uno: tu equipo mantiene veinte servicios, y sus imágenes base se actualizaron por última vez hace un año. Un escáner muestra 340 resultados. ¿Cuál es tu plan para los próximos tres meses? Dos: otro equipo te pide montar el socket de la engine en un contenedor de panel, para que todos vean los logs. ¿Qué respondes?"
+          },
+          "answer": {
+            "en": "One: 340 is not a plan, and zero is not my goal. In the first two weeks, I separate the services that people outside can reach, and I update their base image first. Many findings come from the same few base images, so one new digest can remove a large part of the list. For what is left, I ask three questions: is there a correction, is the package in the final image, and can someone reach it?\n\nIn the second month, I make the update a routine. A tool opens a change with the new digest, the tests run, and a person reviews it. A service without tests gets at least one that starts it and calls it, because otherwise nobody will dare to update. In the third month, the rest follows, and we define a rule, for example at most 30 days between updates. What we accept has a reason, an owner and a date. I would show the age of the images to the managers, more than the number of findings.\n\nTwo: I answer no to the socket and yes to the need. Whoever can use the socket can create a container that sees the whole machine, so a flaw in the dashboard would give the server away. Mounting it as read-only does not help, because the orders still pass. What they need is to read logs. I would send the logs to a central place where each person has their own access, and the lines have no secrets. If that takes three weeks, I offer something smaller now, such as a daily export of the services that they follow. If someone still wants the socket, it is a risk of the whole server, and the person responsible for it must accept it in writing.",
+            "pt-BR": "Um: 340 não é um plano, e zero não é a minha meta. Nas duas primeiras semanas, separo os serviços que pessoas de fora alcançam e atualizo primeiro a imagem base deles. Muitos resultados vêm das mesmas poucas imagens base, então um digest novo pode tirar boa parte da lista. Para o que sobra, faço três perguntas: existe correção, o pacote está na imagem final, e alguém consegue alcançá-lo?\n\nNo segundo mês, transformo a atualização em rotina. Uma ferramenta abre uma mudança com o digest novo, os testes são executados, e uma pessoa revisa. Um serviço sem testes ganha pelo menos um que o inicia e o chama, porque sem isso ninguém terá coragem de atualizar. No terceiro mês, vem o resto, e definimos uma regra, por exemplo no máximo 30 dias entre atualizações. O que aceitamos tem um motivo, um responsável e uma data. À gestão, eu mostraria a idade das imagens, mais do que o número de resultados.\n\nDois: respondo não ao socket e sim à necessidade. Quem pode usar o socket pode criar um container que vê a máquina inteira, então uma falha no painel entregaria o servidor. Montá-lo como somente leitura não ajuda, porque as ordens ainda passam. O que eles precisam é ler logs. Eu enviaria os logs para um lugar central, em que cada pessoa tem o próprio acesso e as linhas não têm segredos. Se isso levar três semanas, ofereço algo menor agora, como uma exportação diária dos serviços que eles acompanham. Se alguém ainda quiser o socket, o risco é do servidor inteiro, e quem responde por ele precisa aceitá-lo por escrito.",
+            "es": "Uno: 340 no es un plan, y cero no es mi meta. En las dos primeras semanas, separo los servicios a los que llegan personas de fuera y actualizo primero su imagen base. Muchos resultados vienen de las mismas pocas imágenes base, así que un digest nuevo puede quitar buena parte de la lista. Para lo que queda, hago tres preguntas: ¿existe una corrección, está el paquete en la imagen final, y puede alguien llegar a él?\n\nEn el segundo mes, convierto la actualización en una rutina. Una herramienta abre un cambio con el digest nuevo, se ejecutan las pruebas, y una persona lo revisa. Un servicio sin pruebas recibe al menos una que lo inicia y lo llama, porque sin eso nadie se atreverá a actualizar. En el tercer mes sigue el resto, y definimos una regla, por ejemplo como máximo 30 días entre actualizaciones. Lo que aceptamos tiene un motivo, un responsable y una fecha. A la dirección le mostraría la edad de las imágenes, más que el número de resultados.\n\nDos: respondo no al socket y sí a la necesidad. Quien puede usar el socket puede crear un contenedor que ve todo el equipo, así que un fallo en el panel entregaría el servidor. Montarlo en solo lectura no ayuda, porque las órdenes siguen pasando. Lo que necesitan es leer logs. Enviaría los logs a un lugar central, donde cada persona tiene su propio acceso y las líneas no tienen secretos. Si eso tarda tres semanas, ofrezco algo más pequeño ahora, como una exportación diaria de los servicios que siguen. Si alguien todavía quiere el socket, el riesgo es de todo el servidor, y quien responde por él debe aceptarlo por escrito."
+          },
+          "rubric": {
+            "en": [
+              "Turns the list into an order, by exposure and by correction",
+              "Builds a routine that continues after the three months",
+              "Explains why the socket is worth as much as the server, also as read-only",
+              "Answers the need of the other team with a real alternative",
+              "Says who accepts a risk, and leaves it in writing"
+            ],
+            "pt-BR": [
+              "Transforma a lista em uma ordem, por exposição e por correção",
+              "Cria uma rotina que continua depois dos três meses",
+              "Explica por que o socket vale tanto quanto o servidor, mesmo como somente leitura",
+              "Responde à necessidade da outra equipe com uma alternativa real",
+              "Diz quem aceita um risco e deixa isso por escrito"
+            ],
+            "es": [
+              "Convierte la lista en un orden, por exposición y por corrección",
+              "Crea una rutina que continúa después de los tres meses",
+              "Explica por qué el socket vale tanto como el servidor, también en solo lectura",
+              "Responde a la necesidad del otro equipo con una alternativa real",
+              "Dice quién acepta un riesgo y lo deja por escrito"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Your questions",
+            "pt-BR": "Suas perguntas",
+            "es": "Tus preguntas"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "What would you ask us, to know how we run our services? Give at least three questions, and say what each answer would tell you.",
+            "pt-BR": "O que você nos perguntaria para saber como operamos os nossos serviços? Faça pelo menos três perguntas e diga o que cada resposta revelaria.",
+            "es": "¿Qué nos preguntarías para saber cómo operamos nuestros servicios? Haz al menos tres preguntas y di qué te revelaría cada respuesta."
+          },
+          "answer": {
+            "en": "First: when did you last restore a backup, and how long did it take? A date and a number tell me that the data is safe. \"We have backups\" tells me that nobody has tried. Second: how does a change of one line arrive in production, and how do you go back? I want to know whether the server runs the same image that was tested, and whether going back is a habit or an adventure. Third: tell me about the last failure, and what changed after it. If the answer is the name of a person, the team hides mistakes; if it is a change in the process, it learns. I would also ask what you expect from me in the first three months, because I would like to start with the service that hurts the most, and not with the tool that I like the most.",
+            "pt-BR": "Primeira: quando vocês restauraram um backup pela última vez, e quanto tempo levou? Uma data e um número me dizem que os dados estão seguros. \"Temos backups\" me diz que ninguém tentou. Segunda: como uma mudança de uma linha chega à produção, e como vocês voltam atrás? Quero saber se o servidor executa a mesma imagem que foi testada, e se voltar atrás é um hábito ou uma aventura. Terceira: contem sobre a última falha e o que mudou depois dela. Se a resposta for o nome de uma pessoa, a equipe esconde erros; se for uma mudança no processo, ela aprende. Eu também perguntaria o que vocês esperam de mim nos primeiros três meses, porque gostaria de começar pelo serviço que mais dá trabalho, e não pela ferramenta de que mais gosto.",
+            "es": "Primera: ¿cuándo restauraron una copia de seguridad por última vez, y cuánto tardó? Una fecha y un número me dicen que los datos están a salvo. \"Tenemos copias\" me dice que nadie lo ha intentado. Segunda: ¿cómo llega a producción un cambio de una línea, y cómo vuelven atrás? Quiero saber si el servidor ejecuta la misma imagen que se probó, y si volver atrás es un hábito o una aventura. Tercera: cuéntenme el último fallo y qué cambió después. Si la respuesta es el nombre de una persona, el equipo oculta los errores; si es un cambio en el proceso, aprende. También preguntaría qué esperan de mí en los primeros tres meses, porque me gustaría empezar por el servicio que da más trabajo, y no por la herramienta que más me gusta."
+          },
+          "rubric": {
+            "en": [
+              "Asks about facts, such as a date or an example, not about opinions",
+              "Covers data, changes and failures",
+              "Says what each answer would reveal",
+              "Shows interest in the problems of the team, not only in tools"
+            ],
+            "pt-BR": [
+              "Pergunta sobre fatos, como uma data ou um exemplo, e não sobre opiniões",
+              "Cobre dados, mudanças e falhas",
+              "Diz o que cada resposta revelaria",
+              "Mostra interesse pelos problemas da equipe, e não só por ferramentas"
+            ],
+            "es": [
+              "Pregunta por hechos, como una fecha o un ejemplo, y no por opiniones",
+              "Cubre datos, cambios y fallos",
+              "Dice qué revelaría cada respuesta",
+              "Muestra interés por los problemas del equipo, y no solo por las herramientas"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
