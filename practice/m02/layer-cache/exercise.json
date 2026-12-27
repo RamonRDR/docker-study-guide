@@ -1,0 +1,67 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY install.py dependencies.txt ./",
+    "RUN python install.py",
+    "COPY app.py ./"
+  ],
+  "forbidden": [
+    "COPY . ."
+  ],
+  "order": [
+    [
+      "COPY install.py dependencies.txt ./",
+      "RUN python install.py"
+    ],
+    [
+      "RUN python install.py",
+      "COPY app.py ./"
+    ]
+  ],
+  "output": [
+    "using units 1.4",
+    "using labels 2.0"
+  ],
+  "startErrors": [
+    "missing instruction: COPY install.py dependencies.txt ./",
+    "missing instruction: COPY app.py ./",
+    "remove this instruction: COPY . ."
+  ],
+  "defects": [
+    {
+      "name": "code copied before the slow step",
+      "find": "RUN python install.py\n# The code changes often, so it comes last.\nCOPY app.py ./",
+      "replace": "COPY app.py ./\nRUN python install.py",
+      "errors": [
+        "wrong order: RUN python install.py must come before COPY app.py ./"
+      ]
+    },
+    {
+      "name": "everything copied at the start",
+      "find": "COPY install.py dependencies.txt ./",
+      "replace": "COPY . .",
+      "errors": [
+        "missing instruction: COPY install.py dependencies.txt ./",
+        "remove this instruction: COPY . ."
+      ]
+    },
+    {
+      "name": "slow step before its files",
+      "find": "COPY install.py dependencies.txt ./\nRUN python install.py",
+      "replace": "RUN python install.py\nCOPY install.py dependencies.txt ./",
+      "errors": [
+        "wrong order: COPY install.py dependencies.txt ./ must come before RUN python install.py"
+      ]
+    },
+    {
+      "name": "slow step missing",
+      "find": "RUN python install.py\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN python install.py"
+      ]
+    }
+  ]
+}

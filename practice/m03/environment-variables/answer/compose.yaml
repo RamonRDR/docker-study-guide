@@ -1,0 +1,26 @@
+name: stockyard-practice
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stockyard-practice:m03-environment
+    ports:
+      # Only this machine can reach the API.
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    environment:
+      # The API reads these names. Any other name is ignored without a warning.
+      STOCKYARD_DB: /data/training.db
+      # The port inside the container, the same one that is published above.
+      STOCKYARD_PORT: "8080"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

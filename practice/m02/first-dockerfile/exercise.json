@@ -1,0 +1,67 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "WORKDIR /srv",
+    "COPY low_stock.py ."
+  ],
+  "order": [
+    [
+      "WORKDIR /srv",
+      "COPY low_stock.py ."
+    ]
+  ],
+  "output": [
+    "order BOLT-M8",
+    "order WASHER-M8"
+  ],
+  "startErrors": [
+    "the final stage runs as root",
+    "the final CMD is not in exec form",
+    "missing instruction: WORKDIR /srv",
+    "missing instruction: COPY low_stock.py ."
+  ],
+  "defects": [
+    {
+      "name": "base image without digest",
+      "find": "@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "",
+      "errors": [
+        "FROM without tag and digest: python:3.12-slim"
+      ]
+    },
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    },
+    {
+      "name": "command as text",
+      "find": "CMD [\"python\", \"low_stock.py\"]",
+      "replace": "CMD python low_stock.py",
+      "errors": [
+        "the final CMD is not in exec form"
+      ]
+    },
+    {
+      "name": "copy before the working folder",
+      "find": "WORKDIR /srv\nCOPY low_stock.py .",
+      "replace": "COPY low_stock.py .\nWORKDIR /srv",
+      "errors": [
+        "wrong order: WORKDIR /srv must come before COPY low_stock.py ."
+      ]
+    },
+    {
+      "name": "program not copied",
+      "find": "COPY low_stock.py .\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: COPY low_stock.py ."
+      ]
+    }
+  ]
+}

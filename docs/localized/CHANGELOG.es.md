@@ -6,3 +6,4 @@
 
 - Sprint 1: documentos de fundación, diez ADR, el currículo planificado (12 módulos, 96 entradas) con su esquema y validador, el mapa de superposición, Stockyard 0.1.0 con su imagen y su archivo Compose, y CI en Ubuntu y Windows.
 - Sprint 2: M00 con siete lecciones y respuestas, dos ejercicios y el verificador de imágenes y archivos Compose con defectos.
+- Sprint 3: M01, M02 y M03 con 24 lecciones y respuestas, 14 ejercicios y un verificador que también cubre programas del ejercicio, `.dockerignore`, scripts, `tmpfs` y variables.

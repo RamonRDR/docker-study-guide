@@ -24,3 +24,15 @@ Verificado localmente el 25/12/2026 en Linux, con Docker Engine 29.10.2 y Compos
 - El verificador acepta las dos respuestas, rechaza los dos inicios y los nueve defectos plantados, y no deja contenedor, red, volumen ni imagen propios.
 
 No verificado: Docker Desktop, WSL, macOS ni Windows PowerShell 5.1.
+
+## Sprint 3
+
+Sprint 2 cerrado el 25/12/2026: PR 2 con squash en `af86b89`, con los cuatro checks obligatorios aprobados en `main`.
+
+Verificado localmente el 27/12/2026 en Linux, con Docker Engine 29.10.2 y Compose 5.8.1:
+
+- Los comandos de M01, M02 y M03 se ejecutaron, y las salidas mostradas vienen de ellos. PowerShell 7 analizó todos los comandos sin error, pero no los ejecutó.
+- El verificador acepta las 14 respuestas nuevas y rechaza los 14 inicios y los 58 defectos plantados.
+- Los dos comandos que instalan desde PyPI se ejecutaron con la red y el certificado del equipo de prueba agregados a la imagen. La forma normal se ejecuta en CI.
+
+No verificado: Docker Desktop, WSL, macOS ni Windows PowerShell 5.1. Las observaciones sobre ellos en las lecciones vienen de la documentación.

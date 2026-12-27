@@ -1,0 +1,77 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY load.py suppliers.csv ./",
+    "RUN python load.py",
+    "COPY service.py ./"
+  ],
+  "forbidden": [
+    "USER root"
+  ],
+  "order": [
+    [
+      "COPY load.py suppliers.csv ./",
+      "RUN python load.py"
+    ],
+    [
+      "RUN python load.py",
+      "COPY service.py ./"
+    ],
+    [
+      "RUN python load.py",
+      "USER 10001:10001"
+    ]
+  ],
+  "startErrors": [
+    "FROM without tag and digest: python:3.12-slim",
+    "the final stage runs as root",
+    "the final CMD is not in exec form",
+    "remove this instruction: USER root",
+    "wrong order: RUN python load.py must come before COPY service.py ./"
+  ],
+  "defects": [
+    {
+      "name": "base image without digest",
+      "find": "@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "",
+      "errors": [
+        "FROM without tag and digest: python:3.12-slim"
+      ]
+    },
+    {
+      "name": "root at the end",
+      "find": "CMD [\"python\", \"service.py\"]",
+      "replace": "USER root\nCMD [\"python\", \"service.py\"]",
+      "errors": [
+        "the final stage runs as root",
+        "remove this instruction: USER root"
+      ]
+    },
+    {
+      "name": "command as text",
+      "find": "CMD [\"python\", \"service.py\"]",
+      "replace": "CMD python service.py",
+      "errors": [
+        "the final CMD is not in exec form"
+      ]
+    },
+    {
+      "name": "code before the data",
+      "find": "RUN python load.py\nCOPY service.py ./",
+      "replace": "COPY service.py ./\nRUN python load.py",
+      "errors": [
+        "wrong order: RUN python load.py must come before COPY service.py ./"
+      ]
+    },
+    {
+      "name": "user before the step that writes",
+      "find": "RUN python load.py\nCOPY service.py ./\n# Nothing after this line needs root.\nUSER 10001:10001",
+      "replace": "USER 10001:10001\nRUN python load.py\nCOPY service.py ./",
+      "errors": [
+        "wrong order: RUN python load.py must come before USER 10001:10001"
+      ]
+    }
+  ]
+}

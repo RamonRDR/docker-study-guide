@@ -24,3 +24,15 @@ Checked locally on 2026-12-25 on Linux, with Docker Engine 29.10.2 and Compose 5
 - The checker accepts the two answers, rejects the two starts and the nine planted defects, and leaves no container, network, volume or image of its own.
 
 Not verified: Docker Desktop, WSL, macOS and Windows PowerShell 5.1.
+
+## Sprint 3
+
+Sprint 2 closed on 2026-12-25: PR 2 squashed as `af86b89`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5.8.1:
+
+- The commands of M01, M02 and M03 were run, and the outputs shown come from them. PowerShell 7 parsed every command without an error, but did not run them.
+- The checker accepts the 14 new answers, and rejects the 14 starts and the 58 planted defects.
+- The two commands that install from PyPI were run with the network and the certificate of the test machine added to the image. The normal form runs in CI.
+
+Not verified: Docker Desktop, WSL, macOS and Windows PowerShell 5.1. The notes about them in the lessons come from the documentation.

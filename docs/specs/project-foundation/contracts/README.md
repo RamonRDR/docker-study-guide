@@ -23,7 +23,7 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 ## Practice
 
-Each exercise is a folder `practice/mNN/lesson-slug` with `start`, `answer` and `exercise.json`: the kind of file (`dockerfile` or `compose`), the problems expected in the start and the planted defects, each with the exact problems it must cause. [`practice/check.py`](../../../../practice/check.py) checks the learner's file, and [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves the checker in CI.
+Each exercise is a folder `practice/mNN/lesson-slug` with `start`, `answer` and `exercise.json`: the kind of file (`dockerfile`, `compose` or `lines`, for files such as `.dockerignore`), the problems expected in the start and the planted defects, each with the exact problems it must cause. [`practice/check.py`](../../../../practice/check.py) checks the learner's file, and [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves the checker in CI. Optional fields say which lines are required, forbidden or ordered, if the build uses the folder of the exercise, and which output, `tmpfs` or variables are expected.
 
 ## Learning Hub
 

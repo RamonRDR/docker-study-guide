@@ -23,7 +23,7 @@ O [Stockyard](../../../../stockyard/app/server.py) 0.1.0 escuta na porta 8080 e 
 
 ## Prática
 
-Cada exercício é uma pasta `practice/mNN/slug-da-aula` com `start`, `answer` e `exercise.json`: o tipo de arquivo (`dockerfile` ou `compose`), os problemas esperados no início e os defeitos plantados, cada um com os problemas exatos que deve causar. [`practice/check.py`](../../../../practice/check.py) confere o arquivo do aluno, e [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova o verificador no CI.
+Cada exercício é uma pasta `practice/mNN/slug-da-aula` com `start`, `answer` e `exercise.json`: o tipo de arquivo (`dockerfile`, `compose` ou `lines`, para arquivos como `.dockerignore`), os problemas esperados no início e os defeitos plantados, cada um com os problemas exatos que deve causar. [`practice/check.py`](../../../../practice/check.py) confere o arquivo do aluno, e [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova o verificador no CI. Campos opcionais dizem quais linhas são obrigatórias, proibidas ou ordenadas, se o build usa a pasta do exercício e qual saída, `tmpfs` ou variáveis são esperados.
 
 ## Learning Hub
 

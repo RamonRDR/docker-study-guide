@@ -24,6 +24,16 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-02.02 · Commands and outputs of the lessons observed in real containers on Linux
 - [x] AC-02.03 · The checker accepts each answer and rejects the start and every planted defect
 - [x] AC-02.04 · With `--run`, the checker builds and starts the answers, and leaves nothing behind
-- [ ] AC-02.05 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-02.06 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-02.07 · Authorized squash and check of main after the merge
+- [x] AC-02.05 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-02.06 · Codex Review and separate audit on the exact HEAD
+- [x] AC-02.07 · Authorized squash and check of main after the merge
+
+## Sprint 3
+
+- [x] AC-03.01 · 24 lessons of M01, M02 and M03 in three languages, with the same code, answers and navigation
+- [x] AC-03.02 · Commands and outputs of the lessons observed in real containers on Linux
+- [x] AC-03.03 · The checker accepts each answer and rejects the start and every planted defect
+- [x] AC-03.04 · With `--run`, the checker builds and starts the answers, and leaves nothing behind
+- [ ] AC-03.05 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-03.06 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-03.07 · Authorized squash and check of main after the merge

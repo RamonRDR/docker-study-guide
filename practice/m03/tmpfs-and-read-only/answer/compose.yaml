@@ -1,0 +1,24 @@
+name: stockyard-practice
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stockyard-practice:m03-tmpfs
+    ports:
+      # Only this machine can reach the API.
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    volumes:
+      # The stock must survive the container.
+      - data:/data
+    # Everything else in the filesystem is only for reading.
+    read_only: true
+    tmpfs:
+      # Temporary files, in memory, with a limit.
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

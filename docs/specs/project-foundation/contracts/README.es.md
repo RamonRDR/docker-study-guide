@@ -23,7 +23,7 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 ## Práctica
 
-Cada ejercicio es una carpeta `practice/mNN/slug-de-la-lección` con `start`, `answer` y `exercise.json`: el tipo de archivo (`dockerfile` o `compose`), los problemas esperados en el inicio y los defectos plantados, cada uno con los problemas exactos que debe causar. [`practice/check.py`](../../../../practice/check.py) comprueba el archivo del estudiante, y [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) demuestra el verificador en CI.
+Cada ejercicio es una carpeta `practice/mNN/slug-de-la-lección` con `start`, `answer` y `exercise.json`: el tipo de archivo (`dockerfile`, `compose` o `lines`, para archivos como `.dockerignore`), los problemas esperados en el inicio y los defectos plantados, cada uno con los problemas exactos que debe causar. [`practice/check.py`](../../../../practice/check.py) comprueba el archivo del estudiante, y [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) demuestra el verificador en CI. Los campos opcionales dicen qué líneas son obligatorias, prohibidas u ordenadas, si el build usa la carpeta del ejercicio y qué salida, `tmpfs` o variables se esperan.
 
 ## Learning Hub
 

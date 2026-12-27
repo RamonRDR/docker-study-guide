@@ -1,0 +1,61 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "ENTRYPOINT [\"python\", \"label.py\"]",
+    "CMD [\"SAMPLE\"]"
+  ],
+  "forbidden": [
+    "CMD [\"python\", \"label.py\", \"SAMPLE\"]"
+  ],
+  "arguments": [
+    "NUT-M8",
+    "WASHER-M8"
+  ],
+  "output": [
+    "[ NUT-M8 ]",
+    "[ WASHER-M8 ]"
+  ],
+  "startErrors": [
+    "missing instruction: ENTRYPOINT [\"python\", \"label.py\"]",
+    "missing instruction: CMD [\"SAMPLE\"]",
+    "remove this instruction: CMD [\"python\", \"label.py\", \"SAMPLE\"]"
+  ],
+  "defects": [
+    {
+      "name": "entry point as text",
+      "find": "ENTRYPOINT [\"python\", \"label.py\"]",
+      "replace": "ENTRYPOINT python label.py",
+      "errors": [
+        "missing instruction: ENTRYPOINT [\"python\", \"label.py\"]"
+      ]
+    },
+    {
+      "name": "program repeated in CMD",
+      "find": "CMD [\"SAMPLE\"]",
+      "replace": "CMD [\"python\", \"label.py\", \"SAMPLE\"]",
+      "errors": [
+        "missing instruction: CMD [\"SAMPLE\"]",
+        "remove this instruction: CMD [\"python\", \"label.py\", \"SAMPLE\"]"
+      ]
+    },
+    {
+      "name": "default argument as text",
+      "find": "CMD [\"SAMPLE\"]",
+      "replace": "CMD SAMPLE",
+      "errors": [
+        "the final CMD is not in exec form",
+        "missing instruction: CMD [\"SAMPLE\"]"
+      ]
+    },
+    {
+      "name": "no entry point",
+      "find": "ENTRYPOINT [\"python\", \"label.py\"]\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: ENTRYPOINT [\"python\", \"label.py\"]"
+      ]
+    }
+  ]
+}
