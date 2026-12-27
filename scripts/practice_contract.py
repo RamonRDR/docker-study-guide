@@ -3,6 +3,7 @@
     python -m scripts.practice_contract          reads the files (Compose files need the Docker client)
     python -m scripts.practice_contract --run    also builds and starts each answer with Docker
 """
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -36,6 +37,8 @@ def contract_errors(name):
             problems.append("%s: %s: invalid planted defect" % (name, defect["name"]))
             continue
         with tempfile.TemporaryDirectory() as temporary:
+            # Other files of the answer, such as a second Compose file, are part of what is checked.
+            shutil.copytree(answer.parent, temporary, dirs_exist_ok=True)
             path = Path(temporary) / exercise["file"]
             path.write_text(text.replace(defect["find"], defect["replace"]), encoding="utf-8")
             compare(defect["name"], path, defect["errors"])

@@ -1,9 +1,12 @@
 import copy
 import io
+import runpy
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from practice.check import compose_errors, dockerfile_errors, instructions, line_errors, main, read_exercise
+from practice.check import ROOT, compose_errors, dockerfile_errors, instructions, line_errors, main, read_exercise
 from scripts.practice_contract import contract_errors, names
 from tests.test_compose_contract import VALID
 
@@ -66,6 +69,56 @@ class ComposeTests(unittest.TestCase):
         config = copy.deepcopy(VALID)
         config["services"]["api"].update(tmpfs=["/tmp:size=16m"], environment={"MODE": "test"})
         self.assertEqual(compose_errors(config, exercise), [])
+
+
+class RelationTests(unittest.TestCase):
+    exercise = {
+        "services": ["api", "db"], "volumes": [], "mounts": {}, "internal": ["back"], "healthchecks": ["db"],
+        "networks": {"db": ["back"]}, "depends": {"api": {"db": "service_healthy"}},
+        "secrets": {"api": ["password"]}, "noVariables": {"db": ["POSTGRES_PASSWORD"]},
+    }
+
+    def config(self):
+        config = copy.deepcopy(VALID)
+        db = copy.deepcopy(config["services"]["api"])
+        db.update(ports=[], networks={"back": None}, healthcheck={"test": ["CMD", "true"]}, environment={})
+        config["services"]["db"] = db
+        config["services"]["api"].update(depends_on={"db": {"condition": "service_healthy"}},
+                                         secrets=[{"source": "password"}])
+        config["networks"] = {"back": {"internal": True}}
+        return config
+
+    def test_valid(self):
+        self.assertEqual(compose_errors(self.config(), self.exercise), [])
+
+    def test_each_defect_is_reported(self):
+        for service, change, expected in (
+                ("db", {"ports": VALID["services"]["api"]["ports"]}, "db: this service must not publish a port"),
+                ("db", {"networks": {"back": None, "front": None}}, "db: networks are back, front, not back"),
+                ("db", {"healthcheck": None}, "db: no health check"),
+                ("db", {"environment": {"POSTGRES_PASSWORD": "x"}}, "db: remove the variable POSTGRES_PASSWORD"),
+                ("api", {"depends_on": {"db": {"condition": "service_started"}}},
+                 "api: does not wait for db (service_healthy)"),
+                ("api", {"secrets": []}, "api: no secret password")):
+            with self.subTest(expected=expected):
+                config = self.config()
+                config["services"][service].update(change)
+                self.assertEqual(compose_errors(config, self.exercise), [expected])
+        config = self.config()
+        config["networks"]["back"] = {}
+        self.assertEqual(compose_errors(config, self.exercise), ["network back: not internal"])
+
+
+class StartTests(unittest.TestCase):
+    def test_the_password_is_created_once(self):
+        scope = runpy.run_path(str(ROOT / "stockyard-postgresql" / "start.py"))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "secrets" / "db_password.txt"
+            self.assertTrue(scope["create_password"](path))
+            first = path.read_text(encoding="utf-8")
+            self.assertGreaterEqual(len(first), 32)
+            self.assertFalse(scope["create_password"](path))
+            self.assertEqual(path.read_text(encoding="utf-8"), first)
 
 
 class CommandTests(unittest.TestCase):

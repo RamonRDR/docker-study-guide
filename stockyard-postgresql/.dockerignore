@@ -1,0 +1,6 @@
+# Refuse everything, then let in only what the image needs.
+*
+!app
+!migrations
+!requirements.txt
+**/__pycache__

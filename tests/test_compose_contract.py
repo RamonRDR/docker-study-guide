@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from scripts.compose_contract import contract_errors
+from scripts.compose_contract import contract_errors, stack_errors
 
 VALID = {
     "services": {"api": {
@@ -40,6 +40,26 @@ class ComposeContractTests(unittest.TestCase):
         config["volumes"] = {}
         self.assertEqual(contract_errors(config),
                          ["unexpected services: api, extra", "missing data volume"])
+
+
+class StackContractTests(unittest.TestCase):
+    def config(self):
+        service = copy.deepcopy(VALID["services"]["api"])
+        inner = dict(copy.deepcopy(service), ports=[], networks={"back": None})
+        return {"services": {"api": service, "db": dict(inner, environment={"POSTGRES_PASSWORD_FILE": "/x"}),
+                             "migrate": inner},
+                "networks": {"back": {"internal": True}}, "volumes": {"data": {}}}
+
+    def test_valid(self):
+        self.assertEqual(stack_errors(self.config()), [])
+
+    def test_each_defect_is_reported(self):
+        config = self.config()
+        config["services"]["migrate"]["ports"] = VALID["services"]["api"]["ports"]
+        config["services"]["db"]["environment"] = {"POSTGRES_PASSWORD": "x"}
+        config["networks"]["back"]["internal"] = False
+        self.assertEqual(stack_errors(config), [
+            "migrate: port published", "db: reachable beyond the internal network", "db: password in a variable"])
 
 
 if __name__ == "__main__":

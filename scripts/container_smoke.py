@@ -28,7 +28,8 @@ def compose(*args, **options):
 
 def call(method, path, payload=None):
     body = None if payload is None else json.dumps(payload).encode()
-    request = urllib.request.Request("http://127.0.0.1:%s%s" % (PORT, path), body, method=method)
+    request = urllib.request.Request("http://127.0.0.1:%s%s" % (PORT, path), body,
+                                     {"Content-Type": "application/json"}, method=method)
     # Never send this local request through a proxy.
     with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=10) as reply:
         return reply.status, json.loads(reply.read())

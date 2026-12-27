@@ -7,6 +7,7 @@ Without --run, the file is only read. With --run, it is also built and started w
 everything the checker creates is removed at the end. Passing does not prove that an image is secure.
 """
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -87,12 +88,20 @@ def dockerfile_errors(text, exercise=None):
 
 def compose_errors(config, exercise=None):
     exercise = exercise or {}
-    errors = contract_errors(config)
-    api = config.get("services", {}).get("api", {})
-    if 8080 not in [port.get("target") for port in api.get("ports", [])]:
-        errors.append("api: container port 8080 is not published")
-    if "/data" not in [volume.get("target") for volume in api.get("volumes", [])]:
-        errors.append("api: no volume at /data")
+    services = config.get("services", {})
+    errors = contract_errors(config, exercise.get("services", ["api"]), exercise.get("volumes", ["data"]))
+    published = exercise.get("published", {"api": 8080})
+    for name, service in sorted(services.items()):
+        ports = [port.get("target") for port in service.get("ports", [])]
+        if name in published and published[name] not in ports:
+            errors.append("%s: container port %d is not published" % (name, published[name]))
+        elif name not in published and ports:
+            errors.append(name + ": this service must not publish a port")
+    for name, target in exercise.get("mounts", {"api": "/data"}).items():
+        if target not in [volume.get("target") for volume in services.get(name, {}).get("volumes", [])]:
+            errors.append("%s: no volume at %s" % (name, target))
+    errors.extend(relation_errors(config, exercise))
+    api = services.get("api", {})
     # Compose accepts tmpfs options after the path, such as /tmp:size=16m.
     mounted = [path.split(":")[0] for path in api.get("tmpfs") or []]
     errors.extend("api: no tmpfs at " + path for path in exercise.get("tmpfs", ()) if path not in mounted)
@@ -102,15 +111,46 @@ def compose_errors(config, exercise=None):
     return errors
 
 
+def relation_errors(config, exercise):
+    """Networks, startup order, health checks, secrets and profiles of each service."""
+    errors = []
+    services = config.get("services", {})
+    networks = config.get("networks") or {}
+    errors.extend("network %s: not internal" % name for name in exercise.get("internal", ())
+                  if (networks.get(name) or {}).get("internal") is not True)
+    for name, wanted in exercise.get("networks", {}).items():
+        found = sorted(services.get(name, {}).get("networks") or {})
+        if found != sorted(wanted):
+            errors.append("%s: networks are %s, not %s" % (name, ", ".join(found), ", ".join(sorted(wanted))))
+    for name, wanted in exercise.get("depends", {}).items():
+        found = services.get(name, {}).get("depends_on") or {}
+        errors.extend("%s: does not wait for %s (%s)" % (name, other, condition)
+                      for other, condition in wanted.items() if found.get(other, {}).get("condition") != condition)
+    errors.extend(name + ": no health check" for name in exercise.get("healthchecks", ())
+                  if not (services.get(name, {}).get("healthcheck") or {}).get("test"))
+    for name, wanted in exercise.get("secrets", {}).items():
+        found = [secret.get("source") for secret in services.get(name, {}).get("secrets") or []]
+        errors.extend("%s: no secret %s" % (name, secret) for secret in wanted if secret not in found)
+    for name, forbidden in exercise.get("noVariables", {}).items():
+        environment = services.get(name, {}).get("environment") or {}
+        errors.extend("%s: remove the variable %s" % (name, key) for key in forbidden if key in environment)
+    return errors
+
+
 def read_exercise(name):
     if not EXERCISE_ID.fullmatch(name) or not (PRACTICE / name / "exercise.json").is_file():
         raise ValueError("unknown exercise: " + name)
     return json.loads((PRACTICE / name / "exercise.json").read_text(encoding="utf-8"))
 
 
+def compose_files(exercise, path):
+    return [path.parent / name for name in exercise.get("files", [exercise["file"]])]
+
+
 def file_errors(exercise, path):
     if exercise["kind"] == "compose":
-        return compose_errors(load(path), exercise)
+        # "files" lists every Compose file in order; the learner may edit only one of them.
+        return compose_errors(load(*compose_files(exercise, path)), exercise)
     text = path.read_text(encoding="utf-8")
     if exercise["kind"] == "dockerfile":
         return dockerfile_errors(text, exercise)
@@ -128,9 +168,9 @@ def docker(*args, check=True, environment=None):
 
 def run_image(exercise, path):
     """Build the image and check it in containers without a network."""
-    # The context is Stockyard's folder, or the folder of the exercise when it has its own program.
-    own = exercise.get("context") == "exercise"
-    context = path.parent if own else ROOT / "stockyard"
+    # The context is a folder of the repository, or the folder of the exercise when it has its own program.
+    context = exercise.get("context", "stockyard")
+    context = path.parent if context == "exercise" else ROOT / context
     dockerfile = path if exercise["kind"] == "dockerfile" else path.parent / "Dockerfile"
     name = "stockyard-check:" + uuid.uuid4().hex[:12]
     container = name.replace(":", "-")
@@ -176,15 +216,38 @@ def service_errors(name, container, isolated):
     return [] if code == "0" else ["the container did not stop cleanly: exit code " + code]
 
 
-def run_compose(path):
-    """Start the project under a name of its own, call the API from this machine and remove it."""
+def local_password():
+    """Create the local password of the PostgreSQL project, as its start.py does. Return the file, if new."""
+    location = ROOT / "stockyard-postgresql" / "start.py"
+    spec = importlib.util.spec_from_file_location("stockyard_start", location)
+    start = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(start)
+    return start.PASSWORD if start.create_password() else None
+
+
+def run_compose(exercise, path):
+    """Start the project under a name of its own, check it and remove it.
+
+    Without probes, the check calls the API from this machine. Each probe runs a command in a service.
+    """
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = str(probe.getsockname()[1])
     environment = dict(os.environ, STOCKYARD_PORT=port)
-    project = ("compose", "-p", "stockyard-check-" + uuid.uuid4().hex[:12], "-f", str(path))
+    files = [part for file in compose_files(exercise, path) for part in ("-f", str(file))]
+    project = ("compose", "-p", "stockyard-check-" + uuid.uuid4().hex[:12], *files)
+    built = {service["image"] for service in load(*compose_files(exercise, path))["services"].values()
+             if "build" in service and "image" in service}
+    password = local_password() if exercise.get("password") else None
     try:
-        docker(*project, "up", "--build", "--detach", "--wait", "--wait-timeout", "60", environment=environment)
+        docker(*project, "up", "--build", "--detach", "--wait", "--wait-timeout", "90", environment=environment)
+        errors = []
+        for probe in exercise.get("probes", ()):
+            output = docker(*project, "exec", "-T", probe["service"], *probe["command"], environment=environment)
+            if output.splitlines() != probe["output"]:
+                errors.append("%s: unexpected output: %s" % (probe["service"], output))
+        if exercise.get("probes"):
+            return errors
         # Never send this local request through a proxy.
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open("http://127.0.0.1:%s/health" % port, timeout=10) as reply:
@@ -192,11 +255,16 @@ def run_compose(path):
     except OSError as error:
         return ["the API did not answer on this machine: %s" % error]
     finally:
-        docker(*project, "down", "--volumes", "--rmi", "all", check=False, environment=environment)
+        # Remove only what this check built: a downloaded image, such as PostgreSQL, stays for the next one.
+        docker(*project, "down", "--volumes", "--rmi", "local", check=False, environment=environment)
+        for image in sorted(built):
+            docker("image", "rm", "--force", image, check=False)
+        if password:
+            password.unlink()
 
 
 def run_errors(exercise, path):
-    return run_compose(path) if exercise["kind"] == "compose" else run_image(exercise, path)
+    return run_compose(exercise, path) if exercise["kind"] == "compose" else run_image(exercise, path)
 
 
 def main(arguments=None):

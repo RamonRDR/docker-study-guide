@@ -51,6 +51,8 @@ class LessonTests(unittest.TestCase):
                 # Images built in the lessons set their own user; the base image does not.
                 if " practice-python:" in command or " python:" in command:
                     self.assertIn(" --user 10001 ", command)
+                if " practice-postgres:" in command or " postgres:" in command:
+                    self.assertRegex(command, r" --user 70(:70)? ")
                 for port in re.findall(r"(?:-p|--publish) (\S+)", command):
                     self.assertTrue(port.startswith("127.0.0.1:"), port)
 
