@@ -2,7 +2,13 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Não lançado
+## 1.0.0
+
+[Notas da versão](../releases/v1.0.0.pt-BR.md)
+
+A primeira versão tem o currículo completo em três idiomas, o Stockyard e as pastas de prática, os projetos, a referência, as avaliações, o contrato de integração e a identidade visual V1.
+
+### Histórico do desenvolvimento
 
 - Sprint 1: documentos de fundação, dez ADRs, o currículo planejado (12 módulos, 96 entradas) com schema e validador, o mapa de sobreposição, o Stockyard 0.1.0 com a imagem e o arquivo Compose, e CI no Ubuntu e no Windows.
 - Sprint 2: M00 com sete aulas e respostas, dois exercícios e o verificador de imagens e arquivos Compose com defeito.
@@ -12,3 +18,4 @@
 - Sprint 6: oito projetos (M09) com soluções, 36 quizzes, 12 desafios, 24 perguntas de entrevista e três entrevistas simuladas (M11), e um verificador que também cobre um segundo arquivo, um segundo ambiente e passos como um backup.
 - Sprint 7: uma revisão final do guia inteiro, o contrato de integração, a página de handoff e um consumidor de referência que recusa conteúdo alterado ou inseguro.
 - Sprint 8: a identidade visual, com camadas empilhadas em azul, o README final nos três idiomas, a página do currículo completo e verificações que os comparam com os dados.
+- Sprint 9: notas da versão em três idiomas, com os números comparados com o currículo, e a versão no README. O conteúdo não mudou.

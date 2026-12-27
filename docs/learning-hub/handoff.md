@@ -2,7 +2,7 @@
 
 [English](handoff.md) · [Português](handoff.pt-BR.md) · [Español](handoff.es.md)
 
-This page tells a site how to use the content of this guide safely. **State: no integration is active.** Version 1.0.0 is not published yet, and no site uses this content.
+This page tells a site how to use the content of this guide safely. **State: no integration is active.** No site uses this content yet.
 
 ## What the site receives
 

@@ -110,3 +110,16 @@ Verificado localmente el 27/12/2026 en Linux:
 - Los badges de Docker muestran las versiones de la verificación local. La ejecución en `main` usó Docker Engine 29.4.2 y Compose 5.1.3, y el README lo dice.
 
 Este registro no verifica: el README en el propio GitHub, cómo muestra cada sitio la imagen de vista previa, que el mantenedor sube en la configuración de GitHub, ni Windows y Codex Review, que pertenecen al PR.
+
+## Sprint 9
+
+El Sprint 8 se cerró el 27/12/2026: el mantenedor aprobó el arte y el README, y el PR 8 tuvo squash en `9d0542c`, con las cuatro verificaciones obligatorias en verde en `main`.
+
+Verificado el 27/12/2026:
+
+- El README ahora usa los números de esa ejecución en `main`: 106 pruebas del repositorio, 56 ejercicios y 17 comprobaciones de contenedores.
+- Los números de las notas de la versión se comparan con el currículo y las evaluaciones, y una prueba demuestra que un número incorrecto se detecta.
+- La descripción, el sitio, la licencia MIT y los 20 temas del repositorio corresponden al contenido y no necesitan cambios.
+- Este sprint cambia solo la presentación, las notas, los registros y sus verificaciones. Las rutas congeladas son iguales a las de `9d0542c`.
+
+Este registro forma parte de la versión, así que se escribió antes de la etiqueta. La etiqueta, la release y la imagen de vista previa se verifican después de la publicación, fuera de este archivo.

@@ -32,7 +32,7 @@ def required_groups():
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
     answers = ["modules/m%02d/answers/README" % number for number in range(9)]
     for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff", "docs/curriculum",
-                 "docs/assets/learning-hub/README"] + answers + [
+                 "docs/releases/v1.0.0", "docs/assets/learning-hub/README"] + answers + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:

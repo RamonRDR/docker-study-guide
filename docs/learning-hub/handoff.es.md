@@ -2,7 +2,7 @@
 
 [English](handoff.md) · [Português](handoff.pt-BR.md) · [Español](handoff.es.md)
 
-Esta página explica cómo un sitio puede usar el contenido de esta guía de forma segura. **Estado: ninguna integración está activa.** La versión 1.0.0 todavía no está publicada, y ningún sitio usa este contenido.
+Esta página explica cómo un sitio puede usar el contenido de esta guía de forma segura. **Estado: ninguna integración está activa.** Ningún sitio usa este contenido todavía.
 
 ## Qué recibe el sitio
 
