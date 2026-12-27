@@ -67,9 +67,9 @@
 
 <p align="center"><strong>Pruebas y ejecución</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481"><img alt="Repository tests 95 PASS" src="https://img.shields.io/badge/Repository%20tests-95%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481"><img alt="Exercises 56 PASS" src="https://img.shields.io/badge/Exercises-56%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481"><img alt="Container checks 17 PASS" src="https://img.shields.io/badge/Container%20checks-17%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52117349475"><img alt="Repository tests 106 PASS" src="https://img.shields.io/badge/Repository%20tests-106%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52117349475"><img alt="Exercises 56 PASS" src="https://img.shields.io/badge/Exercises-56%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52117349475"><img alt="Container checks 17 PASS" src="https://img.shields.io/badge/Container%20checks-17%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -77,7 +77,7 @@
 <p align="center"><strong>Documentación e integridad del repositorio</strong></p>
 <p align="center">
   <a href="../curriculum.es.md"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52117349475"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
   <a href="../learning-hub/handoff.es.md"><img alt="Integration contract schema 1" src="https://img.shields.io/badge/Integration%20contract-schema%201-176B87" /></a>
 </p>
 
@@ -90,14 +90,14 @@
   <a href="../specs/project-foundation/specification.es.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-1D4ED8" /></a>
 </p>
 
-<sub>Registro verificado: <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481">GitHub Actions run 52115516481</a>, main 4449b89, árbol 20c93454, 27/12/2026 UTC. Los números son de esa ejecución, no en vivo. Los contenedores se ejecutaron solo en Ubuntu, y los tres grupos son diferentes: no sumes los números. Esa ejecución usó Docker Engine 29.4.2 y Compose 5.1.3. Los badges de Docker muestran las versiones de la verificación local.</sub>
+<sub>Registro verificado: <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52117349475">GitHub Actions run 52117349475</a>, main 9d0542c, árbol ebb40c65, 27/12/2026 UTC. Los números son de esa ejecución, no en vivo. Los contenedores se ejecutaron solo en Ubuntu, y los tres grupos son diferentes: no sumes los números. Esa ejecución usó Docker Engine 29.4.2 y Compose 5.1.3. Los badges de Docker muestran las versiones de la verificación local.</sub>
 <!-- technical-badges:end -->
 
 </div>
 
 Una guía gratuita e independiente de Docker para quienes desarrollan backend, en inglés, portugués y español. Aprendes a ejecutar e inspeccionar contenedores, escribir imágenes pequeñas y seguras, guardar datos en volúmenes, conectar servicios y reproducir una API con su base de datos usando Compose. La práctica usa Stockyard, una API de inventario ficticia y pequeña que se ejecuta en tu propia máquina.
 
-**Estado:** en desarrollo. Los 12 módulos están publicados, y la versión 1.0.0 todavía no se ha lanzado.
+Versión 1.0.0 · [Notas de la versión](../releases/v1.0.0.es.md)
 
 ## Cómo estudiar
 
