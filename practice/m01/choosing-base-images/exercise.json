@@ -1,0 +1,54 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY label.py ./"
+  ],
+  "forbidden": [
+    "RUN apt-get update && apt-get install --yes gcc"
+  ],
+  "output": [
+    "BOLT-M8, shelf 4",
+    "Python 3.12",
+    "C library: glibc"
+  ],
+  "startErrors": [
+    "FROM without tag and digest: python:latest",
+    "remove this instruction: RUN apt-get update && apt-get install --yes gcc"
+  ],
+  "defects": [
+    {
+      "name": "tag that moves to another Python",
+      "find": "python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "python:latest",
+      "errors": [
+        "FROM without tag and digest: python:latest"
+      ]
+    },
+    {
+      "name": "tag without digest",
+      "find": "@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "",
+      "errors": [
+        "FROM without tag and digest: python:3.12-slim"
+      ]
+    },
+    {
+      "name": "digest without the tag that people read",
+      "find": ":3.12-slim@",
+      "replace": "@",
+      "errors": [
+        "FROM without tag and digest: python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
+      ]
+    },
+    {
+      "name": "compiler that the program does not use",
+      "find": "COPY label.py ./",
+      "replace": "RUN apt-get update && apt-get install --yes gcc\nCOPY label.py ./",
+      "errors": [
+        "remove this instruction: RUN apt-get update && apt-get install --yes gcc"
+      ]
+    }
+  ]
+}

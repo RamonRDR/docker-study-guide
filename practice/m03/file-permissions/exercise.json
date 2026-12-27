@@ -1,0 +1,60 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "RUN mkdir /data && chown 10001:10001 /data"
+  ],
+  "forbidden": [
+    "RUN mkdir /data",
+    "RUN chmod 777 /data"
+  ],
+  "order": [
+    [
+      "RUN mkdir /data && chown 10001:10001 /data",
+      "USER 10001:10001"
+    ]
+  ],
+  "output": [
+    "user 10001, lines: 1"
+  ],
+  "startErrors": [
+    "missing instruction: RUN mkdir /data && chown 10001:10001 /data",
+    "remove this instruction: RUN mkdir /data"
+  ],
+  "defects": [
+    {
+      "name": "folder still owned by root",
+      "find": "RUN mkdir /data && chown 10001:10001 /data",
+      "replace": "RUN mkdir /data",
+      "errors": [
+        "missing instruction: RUN mkdir /data && chown 10001:10001 /data",
+        "remove this instruction: RUN mkdir /data"
+      ]
+    },
+    {
+      "name": "folder open to every user",
+      "find": "RUN mkdir /data && chown 10001:10001 /data",
+      "replace": "RUN mkdir /data && chown 10001:10001 /data\nRUN chmod 777 /data",
+      "errors": [
+        "remove this instruction: RUN chmod 777 /data"
+      ]
+    },
+    {
+      "name": "program running as root",
+      "find": "USER 10001:10001",
+      "replace": "USER root",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    },
+    {
+      "name": "owner changed after USER",
+      "find": "RUN mkdir /data && chown 10001:10001 /data",
+      "replace": "USER 10001:10001\nRUN mkdir /data && chown 10001:10001 /data",
+      "errors": [
+        "wrong order: RUN mkdir /data && chown 10001:10001 /data must come before USER 10001:10001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "RUN python prepare.py && rm supplier.bin"
+  ],
+  "forbidden": [
+    "RUN python prepare.py",
+    "RUN rm supplier.bin"
+  ],
+  "order": [
+    [
+      "COPY prepare.py show.py ./",
+      "RUN python prepare.py && rm supplier.bin"
+    ],
+    [
+      "RUN python prepare.py && rm supplier.bin",
+      "USER 10001:10001"
+    ]
+  ],
+  "output": [
+    "BOLT-M8 12",
+    "NUT-M8 30"
+  ],
+  "startErrors": [
+    "missing instruction: RUN python prepare.py && rm supplier.bin",
+    "remove this instruction: RUN python prepare.py",
+    "remove this instruction: RUN rm supplier.bin"
+  ],
+  "defects": [
+    {
+      "name": "file deleted in a later layer",
+      "find": "RUN python prepare.py && rm supplier.bin",
+      "replace": "RUN python prepare.py\nRUN rm supplier.bin",
+      "errors": [
+        "missing instruction: RUN python prepare.py && rm supplier.bin",
+        "remove this instruction: RUN python prepare.py",
+        "remove this instruction: RUN rm supplier.bin"
+      ]
+    },
+    {
+      "name": "file never deleted",
+      "find": "RUN python prepare.py && rm supplier.bin",
+      "replace": "RUN python prepare.py",
+      "errors": [
+        "missing instruction: RUN python prepare.py && rm supplier.bin",
+        "remove this instruction: RUN python prepare.py"
+      ]
+    },
+    {
+      "name": "regular user before the work that needs root",
+      "find": "\nRUN python prepare.py && rm supplier.bin\n\nUSER 10001:10001",
+      "replace": "\nUSER 10001:10001\n\nRUN python prepare.py && rm supplier.bin",
+      "errors": [
+        "wrong order: RUN python prepare.py && rm supplier.bin must come before USER 10001:10001"
+      ]
+    },
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    }
+  ]
+}

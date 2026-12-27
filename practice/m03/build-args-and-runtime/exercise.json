@@ -1,0 +1,78 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "ARG APP_VERSION=dev",
+    "ENV APP_VERSION=$APP_VERSION",
+    "ENV APP_MODE=normal"
+  ],
+  "forbidden": [
+    "ENV DEMO_TOKEN=not-a-real-token",
+    "ARG DEMO_TOKEN=not-a-real-token"
+  ],
+  "order": [
+    [
+      "ARG APP_VERSION=dev",
+      "ENV APP_VERSION=$APP_VERSION"
+    ]
+  ],
+  "output": [
+    "version: dev",
+    "mode: normal"
+  ],
+  "startErrors": [
+    "missing instruction: ENV APP_VERSION=$APP_VERSION",
+    "remove this instruction: ENV DEMO_TOKEN=not-a-real-token"
+  ],
+  "defects": [
+    {
+      "name": "build argument not kept for run time",
+      "find": "ENV APP_VERSION=$APP_VERSION\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: ENV APP_VERSION=$APP_VERSION"
+      ]
+    },
+    {
+      "name": "argument declared before FROM",
+      "find": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\n# ARG exists only during the build, and only after the FROM of its stage.\nARG APP_VERSION=dev\n",
+      "replace": "ARG APP_VERSION=dev\nFROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\n",
+      "errors": [
+        "missing instruction: ARG APP_VERSION=dev"
+      ]
+    },
+    {
+      "name": "run-time setting declared as ARG",
+      "find": "ENV APP_MODE=normal",
+      "replace": "ARG APP_MODE=normal",
+      "errors": [
+        "missing instruction: ENV APP_MODE=normal"
+      ]
+    },
+    {
+      "name": "variable set before its argument",
+      "find": "ARG APP_VERSION=dev\n# ENV stays in the image, so the program can read it when the container runs.\nENV APP_VERSION=$APP_VERSION\n",
+      "replace": "ENV APP_VERSION=$APP_VERSION\nARG APP_VERSION=dev\n",
+      "errors": [
+        "wrong order: ARG APP_VERSION=dev must come before ENV APP_VERSION=$APP_VERSION"
+      ]
+    },
+    {
+      "name": "token in a variable",
+      "find": "ENV APP_MODE=normal",
+      "replace": "ENV APP_MODE=normal\nENV DEMO_TOKEN=not-a-real-token",
+      "errors": [
+        "remove this instruction: ENV DEMO_TOKEN=not-a-real-token"
+      ]
+    },
+    {
+      "name": "token in a build argument",
+      "find": "ENV APP_MODE=normal",
+      "replace": "ENV APP_MODE=normal\nARG DEMO_TOKEN=not-a-real-token",
+      "errors": [
+        "remove this instruction: ARG DEMO_TOKEN=not-a-real-token"
+      ]
+    }
+  ]
+}

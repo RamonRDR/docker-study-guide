@@ -1,0 +1,38 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "tmpfs": [
+    "/tmp"
+  ],
+  "startErrors": [
+    "api: writable root filesystem",
+    "api: no volume at /data",
+    "api: no tmpfs at /tmp"
+  ],
+  "defects": [
+    {
+      "name": "writable root filesystem",
+      "find": "    read_only: true\n",
+      "replace": "",
+      "errors": [
+        "api: writable root filesystem"
+      ]
+    },
+    {
+      "name": "no place for temporary files",
+      "find": "- /tmp:size=16m",
+      "replace": "- /run:size=16m",
+      "errors": [
+        "api: no tmpfs at /tmp"
+      ]
+    },
+    {
+      "name": "volume away from the data",
+      "find": "- data:/data",
+      "replace": "- data:/var/lib/stockyard",
+      "errors": [
+        "api: no volume at /data"
+      ]
+    }
+  ]
+}

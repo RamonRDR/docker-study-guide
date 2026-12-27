@@ -1,0 +1,51 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]",
+    "CMD [\"python\", \"service.py\"]"
+  ],
+  "forbidden": [
+    "HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"--version\"]"
+  ],
+  "startErrors": [
+    "missing instruction: HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]",
+    "remove this instruction: HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"--version\"]"
+  ],
+  "defects": [
+    {
+      "name": "check that never fails",
+      "find": "HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]",
+      "replace": "HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"--version\"]",
+      "errors": [
+        "missing instruction: HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]",
+        "remove this instruction: HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"--version\"]"
+      ]
+    },
+    {
+      "name": "no health check",
+      "find": "HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]"
+      ]
+    },
+    {
+      "name": "health check turned off",
+      "find": "HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]",
+      "replace": "HEALTHCHECK NONE",
+      "errors": [
+        "missing instruction: HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 CMD [\"python\", \"check.py\"]"
+      ]
+    },
+    {
+      "name": "check runs in place of the service",
+      "find": "[\"python\", \"service.py\"]",
+      "replace": "[\"python\", \"check.py\"]",
+      "errors": [
+        "missing instruction: CMD [\"python\", \"service.py\"]"
+      ]
+    }
+  ]
+}

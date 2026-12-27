@@ -24,6 +24,16 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-02.02 · Comandos e saídas das aulas observados em containers de verdade no Linux
 - [x] AC-02.03 · O verificador aceita cada resposta e recusa o início e todos os defeitos plantados
 - [x] AC-02.04 · Com `--run`, o verificador constrói e inicia as respostas, e não deixa nada para trás
-- [ ] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-02.06 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-02.07 · Squash autorizado e conferência da main depois do merge
+- [x] AC-02.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-02.06 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-02.07 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 3
+
+- [x] AC-03.01 · 24 aulas do M01, M02 e M03 nos três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-03.02 · Comandos e saídas das aulas observados em containers de verdade no Linux
+- [x] AC-03.03 · O verificador aceita cada resposta e recusa o início e todos os defeitos plantados
+- [x] AC-03.04 · Com `--run`, o verificador constrói e inicia as respostas, e não deixa nada para trás
+- [ ] AC-03.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-03.06 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-03.07 · Squash autorizado e conferência da main depois do merge

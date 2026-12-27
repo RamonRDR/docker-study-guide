@@ -10,7 +10,7 @@ from pathlib import Path
 from practice.check import PRACTICE, file_errors, read_exercise, run_errors
 
 
-def names(kinds=("dockerfile", "compose")):
+def names(kinds=("dockerfile", "lines", "compose")):
     found = sorted(path.parent.relative_to(PRACTICE).as_posix() for path in PRACTICE.glob("*/*/exercise.json"))
     return [name for name in found if read_exercise(name)["kind"] in kinds]
 

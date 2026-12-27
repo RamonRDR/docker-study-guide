@@ -3,7 +3,7 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from practice.check import compose_errors, dockerfile_errors, instructions, main, read_exercise
+from practice.check import compose_errors, dockerfile_errors, instructions, line_errors, main, read_exercise
 from scripts.practice_contract import contract_errors, names
 from tests.test_compose_contract import VALID
 
@@ -38,11 +38,17 @@ class DockerfileTests(unittest.TestCase):
 
     def test_required_line_must_be_in_the_final_stage(self):
         text = FROM + " AS build\nCOPY app ./app\n" + GOOD
-        self.assertEqual(dockerfile_errors(text, ["COPY app ./app"]), ["missing instruction: COPY app ./app"])
+        self.assertEqual(dockerfile_errors(text, {"required": ["COPY app ./app"]}), ["missing instruction: COPY app ./app"])
+
+    def test_lines(self):
+        exercise = {"required": ["a"], "forbidden": ["x"], "order": [["a", "b"]]}
+        self.assertEqual(line_errors(["a", "b"], exercise), [])
+        self.assertEqual(line_errors(["x"], exercise), ["missing instruction: a", "remove this instruction: x"])
+        self.assertEqual(line_errors(["b", "a"], exercise), ["wrong order: a must come before b"])
 
     def test_exercises(self):
-        self.assertTrue(names(("dockerfile",)))
-        for name in names(("dockerfile",)):
+        self.assertTrue(names(("dockerfile", "lines")))
+        for name in names(("dockerfile", "lines")):
             with self.subTest(name=name):
                 self.assertEqual(contract_errors(name), [])
 
@@ -53,6 +59,13 @@ class ComposeTests(unittest.TestCase):
         config = copy.deepcopy(VALID)
         config["services"]["api"].update(ports=[], volumes=[])
         self.assertEqual(compose_errors(config), ["api: container port 8080 is not published", "api: no volume at /data"])
+
+    def test_tmpfs_and_environment(self):
+        exercise = {"tmpfs": ["/tmp"], "environment": {"MODE": "test"}}
+        self.assertEqual(compose_errors(VALID, exercise), ["api: no tmpfs at /tmp", "api: MODE is not test"])
+        config = copy.deepcopy(VALID)
+        config["services"]["api"].update(tmpfs=["/tmp:size=16m"], environment={"MODE": "test"})
+        self.assertEqual(compose_errors(config, exercise), [])
 
 
 class CommandTests(unittest.TestCase):

@@ -1,0 +1,3 @@
+# Refuse everything, then let in only what the image needs.
+*
+!stock.py

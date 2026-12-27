@@ -1,0 +1,43 @@
+{
+  "kind": "lines",
+  "file": "start.sh",
+  "context": "exercise",
+  "required": [
+    "exec python worker.py"
+  ],
+  "forbidden": [
+    "python worker.py"
+  ],
+  "startErrors": [
+    "missing instruction: exec python worker.py",
+    "remove this instruction: python worker.py"
+  ],
+  "defects": [
+    {
+      "name": "shell stays as PID 1",
+      "find": "exec python worker.py",
+      "replace": "python worker.py",
+      "errors": [
+        "missing instruction: exec python worker.py",
+        "remove this instruction: python worker.py"
+      ]
+    },
+    {
+      "name": "worker in the background",
+      "find": "exec python worker.py",
+      "replace": "python worker.py &\nwait",
+      "errors": [
+        "missing instruction: exec python worker.py"
+      ]
+    },
+    {
+      "name": "another command after the worker",
+      "find": "exec python worker.py",
+      "replace": "python worker.py\necho \"finished\"",
+      "errors": [
+        "missing instruction: exec python worker.py",
+        "remove this instruction: python worker.py"
+      ]
+    }
+  ]
+}

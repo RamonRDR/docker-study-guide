@@ -1,0 +1,38 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "environment": {
+    "STOCKYARD_DB": "/data/training.db",
+    "STOCKYARD_PORT": "8080"
+  },
+  "startErrors": [
+    "api: STOCKYARD_DB is not /data/training.db",
+    "api: STOCKYARD_PORT is not 8080"
+  ],
+  "defects": [
+    {
+      "name": "misspelled variable",
+      "find": "STOCKYARD_DB:",
+      "replace": "STOCKYARD_DATABASE:",
+      "errors": [
+        "api: STOCKYARD_DB is not /data/training.db"
+      ]
+    },
+    {
+      "name": "database outside the volume",
+      "find": "/data/training.db",
+      "replace": "/srv/training.db",
+      "errors": [
+        "api: STOCKYARD_DB is not /data/training.db"
+      ]
+    },
+    {
+      "name": "port changed only inside the container",
+      "find": "STOCKYARD_PORT: \"8080\"",
+      "replace": "STOCKYARD_PORT: \"9000\"",
+      "errors": [
+        "api: STOCKYARD_PORT is not 8080"
+      ]
+    }
+  ]
+}

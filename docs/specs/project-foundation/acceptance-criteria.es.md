@@ -24,6 +24,16 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-02.02 · Comandos y salidas de las lecciones observados en contenedores reales en Linux
 - [x] AC-02.03 · El verificador acepta cada respuesta y rechaza el inicio y todos los defectos plantados
 - [x] AC-02.04 · Con `--run`, el verificador construye e inicia las respuestas, y no deja nada atrás
-- [ ] AC-02.05 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-02.06 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-02.07 · Squash autorizado y verificación de main después del merge
+- [x] AC-02.05 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-02.06 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-02.07 · Squash autorizado y verificación de main después del merge
+
+## Sprint 3
+
+- [x] AC-03.01 · 24 lecciones de M01, M02 y M03 en los tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-03.02 · Comandos y salidas de las lecciones observados en contenedores reales en Linux
+- [x] AC-03.03 · El verificador acepta cada respuesta y rechaza el inicio y todos los defectos plantados
+- [x] AC-03.04 · Con `--run`, el verificador construye e inicia las respuestas, y no deja nada atrás
+- [ ] AC-03.05 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-03.06 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-03.07 · Squash autorizado y verificación de main después del merge

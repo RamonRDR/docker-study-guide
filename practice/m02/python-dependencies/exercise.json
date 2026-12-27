@@ -1,0 +1,77 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY requirements.txt ./",
+    "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+    "COPY report.py ./"
+  ],
+  "forbidden": [
+    "RUN pip install tabulate"
+  ],
+  "order": [
+    [
+      "COPY requirements.txt ./",
+      "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+    ],
+    [
+      "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "COPY report.py ./"
+    ]
+  ],
+  "output": [
+    "| sku     |   quantity |",
+    "|---------|------------|",
+    "| BOLT-M8 |         12 |",
+    "| NUT-M8  |         45 |"
+  ],
+  "startErrors": [
+    "missing instruction: COPY requirements.txt ./",
+    "missing instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+    "remove this instruction: RUN pip install tabulate"
+  ],
+  "defects": [
+    {
+      "name": "version and content not fixed",
+      "find": "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "replace": "RUN pip install tabulate",
+      "errors": [
+        "missing instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+        "remove this instruction: RUN pip install tabulate"
+      ]
+    },
+    {
+      "name": "downloads kept in the layer",
+      "find": " --no-cache-dir",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+      ]
+    },
+    {
+      "name": "hashes not required",
+      "find": " --require-hashes",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+      ]
+    },
+    {
+      "name": "lock not copied",
+      "find": "COPY requirements.txt ./\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: COPY requirements.txt ./"
+      ]
+    },
+    {
+      "name": "packages installed after the code",
+      "find": "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt\nCOPY report.py ./",
+      "replace": "COPY report.py ./\nRUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "errors": [
+        "wrong order: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt must come before COPY report.py ./"
+      ]
+    }
+  ]
+}

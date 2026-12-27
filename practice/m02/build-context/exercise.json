@@ -1,0 +1,59 @@
+{
+  "kind": "lines",
+  "file": ".dockerignore",
+  "context": "exercise",
+  "required": [
+    "*",
+    "!stock.py"
+  ],
+  "forbidden": [
+    "!private"
+  ],
+  "order": [
+    [
+      "*",
+      "!stock.py"
+    ]
+  ],
+  "output": [
+    "stock.py"
+  ],
+  "startErrors": [
+    "missing instruction: *",
+    "missing instruction: !stock.py"
+  ],
+  "defects": [
+    {
+      "name": "nothing refused",
+      "find": "\n*\n",
+      "replace": "\nprices.csv\n",
+      "errors": [
+        "missing instruction: *"
+      ]
+    },
+    {
+      "name": "program refused",
+      "find": "!stock.py\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: !stock.py"
+      ]
+    },
+    {
+      "name": "exception before the rule",
+      "find": "*\n!stock.py",
+      "replace": "!stock.py\n*",
+      "errors": [
+        "wrong order: * must come before !stock.py"
+      ]
+    },
+    {
+      "name": "private folder let in",
+      "find": "!stock.py\n",
+      "replace": "!stock.py\n!private\n",
+      "errors": [
+        "remove this instruction: !private"
+      ]
+    }
+  ]
+}

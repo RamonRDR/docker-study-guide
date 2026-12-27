@@ -1,0 +1,20 @@
+name: stockyard-practice
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stockyard-practice:m03-tmpfs
+    ports:
+      # Only this machine can reach the API.
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    volumes:
+      - data:/var/lib/stockyard
+    tmpfs:
+      - /data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:
