@@ -1,0 +1,67 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "orders"
+  ],
+  "volumes": [],
+  "published": {},
+  "mounts": {},
+  "noVariables": {
+    "orders": [
+      "LOG_FILE"
+    ]
+  },
+  "settings": {
+    "orders": {
+      "logging.driver": "json-file",
+      "logging.options.max-size": "1m",
+      "logging.options.max-file": "3"
+    }
+  },
+  "probes": [
+    {
+      "service": "orders",
+      "command": [
+        "python",
+        "-c",
+        "import os; print(os.path.exists('/tmp/orders.log'))"
+      ],
+      "output": [
+        "False"
+      ]
+    }
+  ],
+  "startErrors": [
+    "orders: remove the variable LOG_FILE",
+    "orders: logging.driver is not json-file",
+    "orders: logging.options.max-size is not 1m",
+    "orders: logging.options.max-file is not 3"
+  ],
+  "defects": [
+    {
+      "name": "log in a file of the container",
+      "find": "    image: useful-logs-orders:1\n",
+      "replace": "    image: useful-logs-orders:1\n    environment:\n      LOG_FILE: /tmp/orders.log\n",
+      "errors": [
+        "orders: remove the variable LOG_FILE"
+      ]
+    },
+    {
+      "name": "number of files without a size, which limits nothing",
+      "find": "        max-size: \"1m\"\n",
+      "replace": "",
+      "errors": [
+        "orders: logging.options.max-size is not 1m"
+      ]
+    },
+    {
+      "name": "log that keeps nothing",
+      "find": "driver: json-file",
+      "replace": "driver: none",
+      "errors": [
+        "orders: logging.driver is not json-file"
+      ]
+    }
+  ]
+}

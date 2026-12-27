@@ -1,0 +1,40 @@
+name: restart-policies
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  prepare:
+    <<: *hardening
+    build: ../../../../stockyard
+    image: stockyard-practice:m08-restart
+    command: ["python", "-c", "from app.server import connect; connect('/data/stockyard.db').close(); print('database ready')"]
+    restart: always
+    volumes:
+      - data:/data
+    tmpfs:
+      - /tmp
+
+  api:
+    <<: *hardening
+    build: ../../../../stockyard
+    image: stockyard-practice:m08-restart
+    environment:
+      STOCKYARD_PORT: "8080/tcp"
+    restart: always
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    volumes:
+      - data:/data
+    tmpfs:
+      - /tmp
+    depends_on:
+      prepare:
+        condition: service_started
+
+volumes:
+  data:

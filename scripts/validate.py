@@ -30,7 +30,7 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    answers = ["modules/m%02d/answers/README" % number for number in range(8)]
+    answers = ["modules/m%02d/answers/README" % number for number in range(9)]
     for base in ["docs/roadmap", "docs/adr/README"] + answers + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [

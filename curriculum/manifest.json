@@ -2208,7 +2208,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/exit-codes-and-states/README.md",
             "pt-BR": "modules/m08/exit-codes-and-states/README.pt-BR.md",
@@ -2241,7 +2241,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/useful-logs/README.md",
             "pt-BR": "modules/m08/useful-logs/README.pt-BR.md",
@@ -2274,7 +2274,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/resource-limits/README.md",
             "pt-BR": "modules/m08/resource-limits/README.pt-BR.md",
@@ -2307,7 +2307,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/restart-policies/README.md",
             "pt-BR": "modules/m08/restart-policies/README.pt-BR.md",
@@ -2340,7 +2340,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/disk-usage/README.md",
             "pt-BR": "modules/m08/disk-usage/README.pt-BR.md",
@@ -2373,7 +2373,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/debugging-a-broken-stack/README.md",
             "pt-BR": "modules/m08/debugging-a-broken-stack/README.pt-BR.md",
@@ -2406,7 +2406,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/beyond-one-machine/README.md",
             "pt-BR": "modules/m08/beyond-one-machine/README.pt-BR.md",
