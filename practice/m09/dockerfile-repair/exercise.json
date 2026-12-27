@@ -1,0 +1,127 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "WORKDIR /srv",
+    "COPY make_zones.py zones.txt ./",
+    "COPY board.py check.py ./",
+    "RUN mkdir /state && chown 10001:10001 /state",
+    "HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 CMD [\"python\", \"check.py\"]",
+    "ENTRYPOINT [\"python\", \"board.py\"]",
+    "CMD [\"--port\", \"8060\"]"
+  ],
+  "forbidden": [
+    "ENV MAP_TOKEN=not-a-real-token-map-3",
+    "RUN cd /srv",
+    "COPY . .",
+    "RUN mkdir /state && chmod 777 /state",
+    "HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 CMD [\"curl\", \"--fail\", \"http://127.0.0.1:8060/up\"]",
+    "ENTRYPOINT python board.py"
+  ],
+  "order": [
+    [
+      "COPY make_zones.py zones.txt ./",
+      "RUN python make_zones.py"
+    ],
+    [
+      "RUN mkdir /state && chown 10001:10001 /state",
+      "USER 10001:10001"
+    ]
+  ],
+  "startErrors": [
+    "FROM without tag and digest: python:3.12-slim",
+    "the final stage runs as root",
+    "missing instruction: WORKDIR /srv",
+    "missing instruction: COPY make_zones.py zones.txt ./",
+    "missing instruction: COPY board.py check.py ./",
+    "missing instruction: RUN mkdir /state && chown 10001:10001 /state",
+    "missing instruction: HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 CMD [\"python\", \"check.py\"]",
+    "missing instruction: ENTRYPOINT [\"python\", \"board.py\"]",
+    "remove this instruction: ENV MAP_TOKEN=not-a-real-token-map-3",
+    "remove this instruction: RUN cd /srv",
+    "remove this instruction: COPY . .",
+    "remove this instruction: RUN mkdir /state && chmod 777 /state",
+    "remove this instruction: HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 CMD [\"curl\", \"--fail\", \"http://127.0.0.1:8060/up\"]",
+    "remove this instruction: ENTRYPOINT python board.py"
+  ],
+  "defects": [
+    {
+      "name": "base image that can change",
+      "find": "@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "",
+      "errors": [
+        "FROM without tag and digest: python:3.12-slim"
+      ]
+    },
+    {
+      "name": "token for every container",
+      "find": "ENV PYTHONUNBUFFERED=1\n",
+      "replace": "ENV PYTHONUNBUFFERED=1\nENV MAP_TOKEN=not-a-real-token-map-3\n",
+      "errors": [
+        "remove this instruction: ENV MAP_TOKEN=not-a-real-token-map-3"
+      ]
+    },
+    {
+      "name": "folder changed only for one step",
+      "find": "WORKDIR /srv",
+      "replace": "RUN cd /srv",
+      "errors": [
+        "missing instruction: WORKDIR /srv",
+        "remove this instruction: RUN cd /srv"
+      ]
+    },
+    {
+      "name": "whole folder in the image",
+      "find": "COPY board.py check.py ./",
+      "replace": "COPY . .",
+      "errors": [
+        "missing instruction: COPY board.py check.py ./",
+        "remove this instruction: COPY . ."
+      ]
+    },
+    {
+      "name": "folder open to everybody",
+      "find": "RUN mkdir /state && chown 10001:10001 /state",
+      "replace": "RUN mkdir /state && chmod 777 /state",
+      "errors": [
+        "missing instruction: RUN mkdir /state && chown 10001:10001 /state",
+        "remove this instruction: RUN mkdir /state && chmod 777 /state"
+      ]
+    },
+    {
+      "name": "program that the image does not have",
+      "find": "[\"python\", \"check.py\"]",
+      "replace": "[\"curl\", \"--fail\", \"http://127.0.0.1:8060/up\"]",
+      "errors": [
+        "missing instruction: HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 CMD [\"python\", \"check.py\"]",
+        "remove this instruction: HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 CMD [\"curl\", \"--fail\", \"http://127.0.0.1:8060/up\"]"
+      ]
+    },
+    {
+      "name": "port that the shell throws away",
+      "find": "ENTRYPOINT [\"python\", \"board.py\"]",
+      "replace": "ENTRYPOINT python board.py",
+      "errors": [
+        "missing instruction: ENTRYPOINT [\"python\", \"board.py\"]",
+        "remove this instruction: ENTRYPOINT python board.py"
+      ]
+    },
+    {
+      "name": "no regular user",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    },
+    {
+      "name": "user before the folder",
+      "find": "RUN mkdir /state && chown 10001:10001 /state\nUSER 10001:10001",
+      "replace": "USER 10001:10001\nRUN mkdir /state && chown 10001:10001 /state",
+      "errors": [
+        "wrong order: RUN mkdir /state && chown 10001:10001 /state must come before USER 10001:10001"
+      ]
+    }
+  ]
+}

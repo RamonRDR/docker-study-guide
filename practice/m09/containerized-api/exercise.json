@@ -1,0 +1,128 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "WORKDIR /srv",
+    "COPY toolshed ./toolshed",
+    "USER 10001:10001",
+    "ENV TOOLSHED_HOST=0.0.0.0",
+    "EXPOSE 8070",
+    "HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=3 CMD [\"python\", \"-m\", \"toolshed.probe\"]"
+  ],
+  "forbidden": [
+    "COPY . ."
+  ],
+  "order": [
+    [
+      "COPY toolshed ./toolshed",
+      "USER 10001:10001"
+    ]
+  ],
+  "also": {
+    ".dockerignore": {
+      "required": [
+        "*",
+        "!toolshed",
+        "toolshed/members.csv",
+        "**/__pycache__"
+      ],
+      "order": [
+        [
+          "*",
+          "!toolshed"
+        ],
+        [
+          "!toolshed",
+          "toolshed/members.csv"
+        ]
+      ]
+    }
+  },
+  "startErrors": [
+    "FROM without tag and digest: python:3.12-slim",
+    "the final stage runs as root",
+    "the final CMD is not in exec form",
+    "missing instruction: WORKDIR /srv",
+    "missing instruction: COPY toolshed ./toolshed",
+    "missing instruction: USER 10001:10001",
+    "missing instruction: ENV TOOLSHED_HOST=0.0.0.0",
+    "missing instruction: EXPOSE 8070",
+    "missing instruction: HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=3 CMD [\"python\", \"-m\", \"toolshed.probe\"]",
+    "remove this instruction: COPY . .",
+    ".dockerignore: missing instruction: *",
+    ".dockerignore: missing instruction: !toolshed",
+    ".dockerignore: missing instruction: toolshed/members.csv",
+    ".dockerignore: missing instruction: **/__pycache__"
+  ],
+  "defects": [
+    {
+      "name": "base image that can change",
+      "find": "@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+      "replace": "",
+      "errors": [
+        "FROM without tag and digest: python:3.12-slim"
+      ]
+    },
+    {
+      "name": "program that listens only inside",
+      "find": "ENV TOOLSHED_HOST=0.0.0.0\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: ENV TOOLSHED_HOST=0.0.0.0"
+      ]
+    },
+    {
+      "name": "no regular user",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root",
+        "missing instruction: USER 10001:10001"
+      ]
+    },
+    {
+      "name": "shell between Docker and the program",
+      "find": "\nCMD [\"python\", \"-m\", \"toolshed\"]",
+      "replace": "\nCMD python -m toolshed",
+      "errors": [
+        "the final CMD is not in exec form"
+      ]
+    },
+    {
+      "name": "check that never asks the service",
+      "find": "\"toolshed.probe\"",
+      "replace": "\"compileall\"",
+      "errors": [
+        "missing instruction: HEALTHCHECK --interval=5s --timeout=3s --start-period=10s --retries=3 CMD [\"python\", \"-m\", \"toolshed.probe\"]"
+      ]
+    },
+    {
+      "name": "everything copied",
+      "find": "COPY toolshed ./toolshed",
+      "replace": "COPY . .",
+      "errors": [
+        "missing instruction: COPY toolshed ./toolshed",
+        "remove this instruction: COPY . ."
+      ]
+    },
+    {
+      "name": "private file let in",
+      "file": ".dockerignore",
+      "find": "toolshed/members.csv\n",
+      "replace": "",
+      "errors": [
+        ".dockerignore: missing instruction: toolshed/members.csv"
+      ]
+    },
+    {
+      "name": "private file refused too early",
+      "file": ".dockerignore",
+      "find": "*\n!toolshed\ntoolshed/members.csv\n",
+      "replace": "*\ntoolshed/members.csv\n!toolshed\n",
+      "errors": [
+        ".dockerignore: wrong order: !toolshed must come before toolshed/members.csv"
+      ]
+    }
+  ]
+}

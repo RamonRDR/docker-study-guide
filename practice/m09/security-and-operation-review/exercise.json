@@ -1,0 +1,279 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "backup",
+    "db",
+    "migrate",
+    "verify"
+  ],
+  "volumes": [
+    "data",
+    "backups"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data",
+    "backup": "/backups",
+    "verify": "/backups"
+  },
+  "networks": {
+    "db": [
+      "back"
+    ],
+    "migrate": [
+      "back"
+    ],
+    "api": [
+      "back",
+      "front"
+    ],
+    "backup": [
+      "back"
+    ]
+  },
+  "internal": [
+    "back"
+  ],
+  "depends": {
+    "migrate": {
+      "db": "service_healthy"
+    },
+    "api": {
+      "migrate": "service_completed_successfully"
+    }
+  },
+  "healthchecks": [
+    "db"
+  ],
+  "secrets": {
+    "db": [
+      "db_password"
+    ],
+    "migrate": [
+      "db_password"
+    ],
+    "api": [
+      "db_password"
+    ],
+    "backup": [
+      "db_password"
+    ]
+  },
+  "noVariables": {
+    "db": [
+      "POSTGRES_PASSWORD"
+    ],
+    "backup": [
+      "PGPASSWORD"
+    ]
+  },
+  "settings": {
+    "db": {
+      "image": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+      "user": "70:70",
+      "mem_limit": "536870912",
+      "restart": "unless-stopped",
+      "logging.options.max-size": "10m",
+      "logging.options.max-file": "3"
+    },
+    "migrate": {
+      "restart": "None",
+      "mem_limit": "134217728"
+    },
+    "api": {
+      "mem_limit": "268435456",
+      "restart": "unless-stopped",
+      "logging.options.max-size": "10m",
+      "logging.options.max-file": "3"
+    },
+    "backup": {
+      "command.1": "backup.sh",
+      "volumes.0.source": "backups",
+      "mem_limit": "134217728"
+    },
+    "verify": {
+      "command.1": "verify.sh",
+      "network_mode": "none",
+      "volumes.0.read_only": "True",
+      "mem_limit": "268435456"
+    }
+  },
+  "password": true,
+  "steps": [
+    {
+      "arguments": [
+        "run",
+        "--rm",
+        "-T",
+        "backup"
+      ],
+      "output": [
+        "backups kept: 1"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "db",
+        "psql",
+        "--username",
+        "stockyard",
+        "--quiet",
+        "--command",
+        "DELETE FROM items"
+      ]
+    },
+    {
+      "arguments": [
+        "run",
+        "--rm",
+        "-T",
+        "verify"
+      ],
+      "output": [
+        "restored items: 2"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8080/items').read().decode())"
+      ],
+      "output": [
+        "[]"
+      ]
+    }
+  ],
+  "startErrors": [
+    "unexpected services: api, backup, db, migrate",
+    "api: port published beyond this machine",
+    "api: writable root filesystem",
+    "api: Linux capabilities not dropped",
+    "api: privilege escalation allowed",
+    "backup: writable root filesystem",
+    "backup: Linux capabilities not dropped",
+    "backup: privilege escalation allowed",
+    "db: port published beyond this machine",
+    "db: writable root filesystem",
+    "db: Linux capabilities not dropped",
+    "db: privilege escalation allowed",
+    "migrate: writable root filesystem",
+    "migrate: Linux capabilities not dropped",
+    "migrate: privilege escalation allowed",
+    "missing backups volume",
+    "db: this service must not publish a port",
+    "backup: no volume at /backups",
+    "verify: no volume at /backups",
+    "network back: not internal",
+    "db: networks are default, not back",
+    "migrate: networks are default, not back",
+    "api: networks are default, not back, front",
+    "backup: networks are default, not back",
+    "migrate: does not wait for db (service_healthy)",
+    "api: does not wait for migrate (service_completed_successfully)",
+    "db: no health check",
+    "db: no secret db_password",
+    "backup: no secret db_password",
+    "db: remove the variable POSTGRES_PASSWORD",
+    "db: image is not postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+    "db: user is not 70:70",
+    "db: mem_limit is not 536870912",
+    "db: restart is not unless-stopped",
+    "db: logging.options.max-size is not 10m",
+    "db: logging.options.max-file is not 3",
+    "migrate: restart is not None",
+    "migrate: mem_limit is not 134217728",
+    "api: mem_limit is not 268435456",
+    "api: restart is not unless-stopped",
+    "api: logging.options.max-size is not 10m",
+    "api: logging.options.max-file is not 3",
+    "backup: command.1 is not backup.sh",
+    "backup: volumes.0.source is not backups",
+    "backup: mem_limit is not 134217728",
+    "verify: command.1 is not verify.sh",
+    "verify: network_mode is not none",
+    "verify: volumes.0.read_only is not True",
+    "verify: mem_limit is not 268435456"
+  ],
+  "defects": [
+    {
+      "name": "API open to the Wi-Fi",
+      "find": "127.0.0.1:${STOCKYARD_PORT",
+      "replace": "${STOCKYARD_PORT",
+      "errors": [
+        "api: port published beyond this machine"
+      ]
+    },
+    {
+      "name": "port of the database for a desktop client",
+      "find": "    mem_limit: 512m\n",
+      "replace": "    mem_limit: 512m\n    ports:\n      - \"127.0.0.1:5432:5432\"\n",
+      "errors": [
+        "db: this service must not publish a port"
+      ]
+    },
+    {
+      "name": "password in the file",
+      "find": "POSTGRES_PASSWORD_FILE: /run/secrets/db_password",
+      "replace": "POSTGRES_PASSWORD: not-a-real-password-coop-7",
+      "errors": [
+        "db: remove the variable POSTGRES_PASSWORD"
+      ]
+    },
+    {
+      "name": "backup next to the data",
+      "find": "      - backups:/backups\n",
+      "replace": "      - data:/backups\n",
+      "errors": [
+        "backup: volumes.0.source is not backups"
+      ]
+    },
+    {
+      "name": "database without a memory limit",
+      "find": "    mem_limit: 512m\n",
+      "replace": "",
+      "errors": [
+        "db: mem_limit is not 536870912"
+      ]
+    },
+    {
+      "name": "log without a limit",
+      "find": "      max-size: \"10m\"\n",
+      "replace": "",
+      "errors": [
+        "db: logging.options.max-size is not 10m",
+        "api: logging.options.max-size is not 10m"
+      ]
+    },
+    {
+      "name": "database image without digest",
+      "find": "postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+      "replace": "postgres:17-alpine",
+      "errors": [
+        "db: image is not postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+      ]
+    },
+    {
+      "name": "check of the backup with a network",
+      "find": "    network_mode: none\n",
+      "replace": "    networks:\n      - front\n",
+      "errors": [
+        "verify: network_mode is not none"
+      ]
+    },
+    {
+      "name": "network with a way out",
+      "find": "  back:\n    internal: true",
+      "replace": "  back:",
+      "errors": [
+        "network back: not internal"
+      ]
+    }
+  ]
+}

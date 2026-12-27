@@ -2453,7 +2453,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/containerized-api/README.md",
             "pt-BR": "projects/containerized-api/README.pt-BR.md",
@@ -2486,7 +2486,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/persistent-stock-data/README.md",
             "pt-BR": "projects/persistent-stock-data/README.pt-BR.md",
@@ -2519,7 +2519,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/dockerfile-repair/README.md",
             "pt-BR": "projects/dockerfile-repair/README.pt-BR.md",
@@ -2552,7 +2552,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/api-and-postgresql-stack/README.md",
             "pt-BR": "projects/api-and-postgresql-stack/README.pt-BR.md",
@@ -2585,7 +2585,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/smaller-images/README.md",
             "pt-BR": "projects/smaller-images/README.pt-BR.md",
@@ -2619,7 +2619,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/development-and-test-environments/README.md",
             "pt-BR": "projects/development-and-test-environments/README.pt-BR.md",
@@ -2652,7 +2652,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/compose-stack-rescue/README.md",
             "pt-BR": "projects/compose-stack-rescue/README.pt-BR.md",
@@ -2686,7 +2686,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "projects/security-and-operation-review/README.md",
             "pt-BR": "projects/security-and-operation-review/README.pt-BR.md",

@@ -1,0 +1,59 @@
+# Read this file. Do not start it.
+name: stock-coop
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: stockyard
+      POSTGRES_DB: stockyard
+      POSTGRES_PASSWORD: not-a-real-password-coop-7
+    ports:
+      - "5432:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    restart: always
+
+  migrate:
+    build: ../../../../stockyard-postgresql
+    image: stock-coop-api:1
+    command: ["python", "-m", "app.migrate"]
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    depends_on:
+      - db
+    # The database was not always ready.
+    restart: always
+
+  api:
+    build: ../../../../stockyard-postgresql
+    image: stock-coop-api:1
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    ports:
+      - "${STOCKYARD_PORT:-8080}:8080"
+    depends_on:
+      - db
+    restart: always
+
+  backup:
+    image: postgres:17-alpine
+    # Root, because the folder refused the file.
+    user: "0:0"
+    command: ["sh", "-c", "while sleep 86400; do pg_dump postgresql://stockyard:not-a-real-password-coop-7@db/stockyard > /backup/last.sql; done"]
+    volumes:
+      - data:/backup
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  data:
+
+secrets:
+  db_password:
+    file: ../../../../stockyard-postgresql/secrets/db_password.txt

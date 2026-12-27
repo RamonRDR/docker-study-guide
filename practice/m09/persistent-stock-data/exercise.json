@@ -1,0 +1,187 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "backup",
+    "restore",
+    "inspect"
+  ],
+  "volumes": [
+    "data",
+    "backups",
+    "trial"
+  ],
+  "mounts": {
+    "api": "/data",
+    "backup": "/backups",
+    "restore": "/backups",
+    "inspect": "/data"
+  },
+  "environment": {
+    "STOCKYARD_DB": "/data/stockyard.db"
+  },
+  "settings": {
+    "backup": {
+      "volumes.0.source": "data",
+      "volumes.0.read_only": "True",
+      "volumes.1.source": "backups"
+    },
+    "restore": {
+      "volumes.0.source": "backups",
+      "volumes.0.read_only": "True",
+      "volumes.1.source": "trial"
+    },
+    "inspect": {
+      "volumes.0.source": "trial"
+    }
+  },
+  "steps": [
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json, urllib.request as u; [u.urlopen('http://127.0.0.1:8080/items', json.dumps({'sku': s, 'quantity': q}).encode()) for s, q in [('BOLT-M8', 12), ('NUT-M8', 30)]]; print(u.urlopen('http://127.0.0.1:8080/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\": \"BOLT-M8\", \"quantity\": 12}, {\"sku\": \"NUT-M8\", \"quantity\": 30}]"
+      ]
+    },
+    {
+      "arguments": [
+        "run",
+        "--rm",
+        "-T",
+        "backup"
+      ],
+      "output": [
+        "saved 2 items"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json, urllib.request as u; [u.urlopen('http://127.0.0.1:8080/items', json.dumps({'sku': s, 'quantity': q}).encode()) for s, q in [('BOLT-M8', 0)]]; print(u.urlopen('http://127.0.0.1:8080/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\": \"BOLT-M8\", \"quantity\": 0}, {\"sku\": \"NUT-M8\", \"quantity\": 30}]"
+      ]
+    },
+    {
+      "arguments": [
+        "up",
+        "--detach",
+        "--wait",
+        "--force-recreate"
+      ]
+    },
+    {
+      "arguments": [
+        "run",
+        "--rm",
+        "-T",
+        "restore"
+      ],
+      "output": [
+        "restored 2 items"
+      ]
+    },
+    {
+      "arguments": [
+        "run",
+        "--rm",
+        "-T",
+        "inspect"
+      ],
+      "output": [
+        "[('BOLT-M8', 12), ('NUT-M8', 30)]"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json, urllib.request as u; [u.urlopen('http://127.0.0.1:8080/items', json.dumps({'sku': s, 'quantity': q}).encode()) for s, q in []]; print(u.urlopen('http://127.0.0.1:8080/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\": \"BOLT-M8\", \"quantity\": 0}, {\"sku\": \"NUT-M8\", \"quantity\": 30}]"
+      ]
+    }
+  ],
+  "startErrors": [
+    "unexpected services: api, backup, restore",
+    "missing backups volume",
+    "missing trial volume",
+    "backup: no volume at /backups",
+    "restore: no volume at /backups",
+    "inspect: no volume at /data",
+    "backup: volumes.0.read_only is not True",
+    "backup: volumes.1.source is not backups",
+    "restore: volumes.0.source is not backups",
+    "restore: volumes.0.read_only is not True",
+    "restore: volumes.1.source is not trial",
+    "inspect: volumes.0.source is not trial",
+    "api: STOCKYARD_DB is not /data/stockyard.db"
+  ],
+  "defects": [
+    {
+      "name": "stock in memory",
+      "find": "STOCKYARD_DB: /data/stockyard.db",
+      "replace": "STOCKYARD_DB: /tmp/stockyard.db",
+      "errors": [
+        "api: STOCKYARD_DB is not /data/stockyard.db"
+      ]
+    },
+    {
+      "name": "backup that can change the stock",
+      "find": "data:/data:ro",
+      "replace": "data:/data",
+      "errors": [
+        "backup: volumes.0.read_only is not True"
+      ]
+    },
+    {
+      "name": "restore over the original",
+      "find": "      - trial:/data\n\n  # The same",
+      "replace": "      - data:/data\n\n  # The same",
+      "errors": [
+        "restore: volumes.1.source is not trial"
+      ]
+    },
+    {
+      "name": "inspection of the original",
+      "find": "      - trial:/data\n    tmpfs",
+      "replace": "      - data:/data\n    tmpfs",
+      "errors": [
+        "inspect: volumes.0.source is not trial"
+      ]
+    },
+    {
+      "name": "copy next to the stock",
+      "find": "      - backups:/backups\n",
+      "replace": "      - data:/backups\n",
+      "errors": [
+        "backup: volumes.1.source is not backups"
+      ]
+    },
+    {
+      "name": "copy that ends with the task",
+      "find": "      - backups:/backups\n",
+      "replace": "    tmpfs:\n      - /backups:uid=10001,gid=10001\n",
+      "errors": [
+        "backup: no volume at /backups",
+        "backup: volumes.1.source is not backups"
+      ]
+    }
+  ]
+}

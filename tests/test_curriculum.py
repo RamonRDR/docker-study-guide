@@ -10,7 +10,16 @@ from scripts.validate_curriculum import (
 
 # Modules whose lessons are all published; extend once per module sprint.
 PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M10")
-PUBLISHED_ENTRIES = ()
+PUBLISHED_ENTRIES = (
+    "m09.containerized-api",
+    "m09.persistent-stock-data",
+    "m09.dockerfile-repair",
+    "m09.api-and-postgresql-stack",
+    "m09.smaller-images",
+    "m09.development-and-test-environments",
+    "m09.compose-stack-rescue",
+    "m09.security-and-operation-review",
+)
 
 class CurriculumTests(unittest.TestCase):
     @classmethod

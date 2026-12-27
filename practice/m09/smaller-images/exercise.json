@@ -1,0 +1,110 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY --from=check /srv/site ./site",
+    "COPY manual.py ./"
+  ],
+  "forbidden": [
+    "RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt",
+    "RUN python build_site.py",
+    "RUN python check_site.py",
+    "RUN rm -r work pages"
+  ],
+  "anywhere": {
+    "required": [
+      "FROM build AS check",
+      "RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt",
+      "RUN python build_site.py",
+      "RUN python check_site.py"
+    ],
+    "order": [
+      [
+        "RUN python build_site.py",
+        "FROM build AS check"
+      ],
+      [
+        "FROM build AS check",
+        "RUN python check_site.py"
+      ]
+    ]
+  },
+  "arguments": [
+    "python",
+    "-c",
+    "import os, threading, urllib.request as u; from importlib.util import find_spec; import manual; s = manual.make_server(0); threading.Thread(target=s.serve_forever, daemon=True).start(); print([u.urlopen('http://127.0.0.1:%d/%s' % (s.server_port, name)).status for name in ('index.html', 'seal.html', 'seal.png')]); print(sorted(os.listdir('.'))); print(find_spec('markdown'), find_spec('pygments'))"
+  ],
+  "output": [
+    "[200, 200, 200]",
+    "['manual.py', 'site']",
+    "None None"
+  ],
+  "startErrors": [
+    "missing instruction: COPY --from=check /srv/site ./site",
+    "remove this instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt",
+    "remove this instruction: RUN python build_site.py",
+    "remove this instruction: RUN python check_site.py",
+    "remove this instruction: RUN rm -r work pages",
+    "missing instruction: FROM build AS check"
+  ],
+  "defects": [
+    {
+      "name": "check that the final image does not need",
+      "find": "--from=check",
+      "replace": "--from=build",
+      "errors": [
+        "missing instruction: COPY --from=check /srv/site ./site"
+      ]
+    },
+    {
+      "name": "check stage from the wrong place",
+      "find": "FROM build AS check",
+      "replace": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS check",
+      "errors": [
+        "missing instruction: FROM build AS check"
+      ]
+    },
+    {
+      "name": "site built on the machine",
+      "find": "COPY --from=check /srv/site ./site",
+      "replace": "COPY site ./site",
+      "errors": [
+        "missing instruction: COPY --from=check /srv/site ./site"
+      ]
+    },
+    {
+      "name": "whole work folder copied",
+      "find": "COPY --from=check /srv/site ./site",
+      "replace": "COPY --from=check /srv ./",
+      "errors": [
+        "missing instruction: COPY --from=check /srv/site ./site"
+      ]
+    },
+    {
+      "name": "build tools in the final image",
+      "find": "COPY manual.py ./\n",
+      "replace": "COPY manual.py requirements-build.txt ./\nRUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt\n",
+      "errors": [
+        "missing instruction: COPY manual.py ./",
+        "remove this instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt"
+      ]
+    },
+    {
+      "name": "final stage without a regular user",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    },
+    {
+      "name": "links never checked",
+      "find": "RUN python check_site.py\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN python check_site.py"
+      ]
+    }
+  ]
+}

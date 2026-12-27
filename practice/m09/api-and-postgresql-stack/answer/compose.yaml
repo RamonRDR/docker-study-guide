@@ -1,0 +1,92 @@
+name: branch-stock
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+# The migration and the API are the same program for the database, so they share one block.
+x-database-access: &database-access
+  DB_HOST: db
+  DB_NAME: branch_stock
+  DB_USER: branch_app
+  DB_PASSWORD_FILE: /run/secrets/branch_password
+
+services:
+  db:
+    <<: *hardening
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_DB: branch_stock
+      POSTGRES_USER: branch_app
+      POSTGRES_PASSWORD_FILE: /run/secrets/branch_password
+    secrets:
+      - branch_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    tmpfs:
+      - /tmp
+      - /run/postgresql:uid=70,gid=70
+    networks:
+      - storage
+    healthcheck:
+      # Over TCP: the temporary server of the first start answers only on the socket.
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "branch_app", "--dbname", "branch_stock"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 256m
+    # A database needs time to write what it has in memory.
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  migrate:
+    <<: *hardening
+    build: ../../../../stockyard-postgresql
+    image: branch-stock-api:1
+    command: ["python", "-m", "app.migrate"]
+    environment: *database-access
+    secrets:
+      - branch_password
+    networks:
+      - storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *hardening
+    build: ../../../../stockyard-postgresql
+    image: branch-stock-api:1
+    environment: *database-access
+    secrets:
+      - branch_password
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    tmpfs:
+      - /tmp
+    networks:
+      - counter
+      - storage
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    mem_limit: 128m
+    restart: unless-stopped
+
+networks:
+  counter:
+  storage:
+    internal: true
+
+volumes:
+  pgdata:
+
+secrets:
+  branch_password:
+    file: ../../../../stockyard-postgresql/secrets/db_password.txt

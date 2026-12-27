@@ -1,0 +1,5 @@
+# Refuse everything, let the program in, and take its private file out again.
+*
+!toolshed
+toolshed/members.csv
+**/__pycache__
