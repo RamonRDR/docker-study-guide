@@ -1,0 +1,52 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "buildSecret": {
+    "id": "feed_token",
+    "file": "feed_token.txt"
+  },
+  "required": [
+    "RUN --mount=type=secret,id=feed_token python fetch_prices.py /run/secrets/feed_token"
+  ],
+  "forbidden": [
+    "COPY feed_token.txt ./",
+    "RUN python fetch_prices.py feed_token.txt && rm feed_token.txt",
+    "ARG FEED_TOKEN"
+  ],
+  "output": [
+    "BOLT-M8,0.40",
+    "NUT-M8,0.10"
+  ],
+  "startErrors": [
+    "missing instruction: RUN --mount=type=secret,id=feed_token python fetch_prices.py /run/secrets/feed_token",
+    "remove this instruction: COPY feed_token.txt ./",
+    "remove this instruction: RUN python fetch_prices.py feed_token.txt && rm feed_token.txt"
+  ],
+  "defects": [
+    {
+      "name": "token copied into a layer",
+      "find": "COPY fetch_prices.py ./\n",
+      "replace": "COPY fetch_prices.py ./\nCOPY feed_token.txt ./\n",
+      "errors": [
+        "remove this instruction: COPY feed_token.txt ./"
+      ]
+    },
+    {
+      "name": "token as a build argument",
+      "find": "COPY fetch_prices.py ./\n",
+      "replace": "COPY fetch_prices.py ./\nARG FEED_TOKEN\n",
+      "errors": [
+        "remove this instruction: ARG FEED_TOKEN"
+      ]
+    },
+    {
+      "name": "secret not mounted",
+      "find": "--mount=type=secret,id=feed_token ",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN --mount=type=secret,id=feed_token python fetch_prices.py /run/secrets/feed_token"
+      ]
+    }
+  ]
+}

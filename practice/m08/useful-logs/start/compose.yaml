@@ -1,0 +1,15 @@
+name: useful-logs
+
+services:
+  orders:
+    build: ../orders
+    image: useful-logs-orders:1
+    environment:
+      LOG_FILE: /tmp/orders.log
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

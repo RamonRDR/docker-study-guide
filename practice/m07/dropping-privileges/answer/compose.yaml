@@ -1,0 +1,22 @@
+name: stockyard-privileges
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stockyard-privileges:1
+    # The image already gives /data to this user, so no exception is needed.
+    user: "10001:10001"
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

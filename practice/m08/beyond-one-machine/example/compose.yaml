@@ -1,0 +1,26 @@
+name: beyond
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  api:
+    <<: *hardening
+    build: ../../../../stockyard
+    image: stockyard-practice:m08-beyond
+    tmpfs:
+      - /data:uid=10001,gid=10001
+      - /tmp
+
+  # Calls the API five times per second and prints a line when the answer changes.
+  client:
+    <<: *hardening
+    build: ../client
+    image: beyond-client:1
+    depends_on:
+      api:
+        condition: service_healthy

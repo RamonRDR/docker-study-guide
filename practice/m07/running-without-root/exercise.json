@@ -1,0 +1,48 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY watcher.py ./",
+    "USER 10001:10001"
+  ],
+  "forbidden": [
+    "RUN useradd --system keeper",
+    "COPY --chown=keeper watcher.py ./"
+  ],
+  "startErrors": [
+    "the final stage runs as root",
+    "missing instruction: COPY watcher.py ./",
+    "missing instruction: USER 10001:10001",
+    "remove this instruction: RUN useradd --system keeper",
+    "remove this instruction: COPY --chown=keeper watcher.py ./"
+  ],
+  "defects": [
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root",
+        "missing instruction: USER 10001:10001"
+      ]
+    },
+    {
+      "name": "user without a group",
+      "find": "USER 10001:10001",
+      "replace": "USER 10001",
+      "errors": [
+        "missing instruction: USER 10001:10001"
+      ]
+    },
+    {
+      "name": "code that belongs to the program",
+      "find": "COPY watcher.py ./",
+      "replace": "COPY --chown=keeper watcher.py ./",
+      "errors": [
+        "missing instruction: COPY watcher.py ./",
+        "remove this instruction: COPY --chown=keeper watcher.py ./"
+      ]
+    }
+  ]
+}

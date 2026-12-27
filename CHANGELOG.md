@@ -8,3 +8,4 @@
 - Sprint 2: M00 with seven lessons and answers, two exercises, and the checker for broken images and Compose files.
 - Sprint 3: M01, M02 and M03 with 24 lessons and answers, 14 exercises, and a checker that also covers programs of the exercise, `.dockerignore`, scripts, `tmpfs` and variables.
 - Sprint 4: M04, M05 and M06 with 23 lessons and answers, 11 exercises, Stockyard 0.2.0 with FastAPI and PostgreSQL, a smoke for it, and a checker that also covers projects with several services.
+- Sprint 5: M07 and M08 with 14 lessons and answers, nine exercises, the Docker Reference (M10) with 100 entries in 12 categories, and a checker that also covers build stages, build secrets and service settings.

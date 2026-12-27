@@ -1,0 +1,62 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY --from=build /srv/locale ./locale",
+    "COPY label.py ./"
+  ],
+  "forbidden": [
+    "RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt",
+    "RUN pybabel compile --directory locale"
+  ],
+  "anywhere": {
+    "required": [
+      "RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt",
+      "RUN pybabel compile --directory locale"
+    ]
+  },
+  "output": [
+    "bolt = perno",
+    "washer = arandela"
+  ],
+  "startErrors": [
+    "missing instruction: COPY --from=build /srv/locale ./locale",
+    "remove this instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements-build.txt",
+    "remove this instruction: RUN pybabel compile --directory locale"
+  ],
+  "defects": [
+    {
+      "name": "result not copied from the build stage",
+      "find": "COPY --from=build /srv/locale ./locale\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: COPY --from=build /srv/locale ./locale"
+      ]
+    },
+    {
+      "name": "translations copied from the machine, not compiled",
+      "find": "COPY --from=build /srv/locale ./locale",
+      "replace": "COPY locale ./locale",
+      "errors": [
+        "missing instruction: COPY --from=build /srv/locale ./locale"
+      ]
+    },
+    {
+      "name": "compilation removed from the build stage",
+      "find": "RUN pybabel compile --directory locale\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN pybabel compile --directory locale"
+      ]
+    },
+    {
+      "name": "final stage without a regular user",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    }
+  ]
+}

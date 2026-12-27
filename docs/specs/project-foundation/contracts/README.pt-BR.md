@@ -15,7 +15,7 @@ O [manifesto](../../../../curriculum/manifest.json) é o inventário planejado, 
 
 ## Referência
 
-Doze categorias, com 100 registros no total. Os campos de cada registro são definidos no Sprint 5.
+Doze categorias, com 100 registros no total. O número de registros de cada categoria é `targetEntries` no manifesto. Cada categoria é um arquivo em `reference`, e cada registro tem um título único e estes campos, nesta ordem: o que faz, sintaxe, exemplo, observação e links para a aula e para a documentação oficial. O código é o mesmo nos três idiomas. [`tests/test_reference.py`](../../../../tests/test_reference.py) prova este contrato.
 
 ## Stockyard
 
@@ -25,7 +25,7 @@ O [Stockyard](../../../../stockyard-postgresql/app/main.py) 0.2.0 oferece as mes
 
 ## Prática
 
-Cada exercício é uma pasta `practice/mNN/slug-da-aula` com `start`, `answer` e `exercise.json`: o tipo de arquivo (`dockerfile`, `compose` ou `lines`, para arquivos como `.dockerignore`), os problemas esperados no início e os defeitos plantados, cada um com os problemas exatos que deve causar. [`practice/check.py`](../../../../practice/check.py) confere o arquivo do aluno, e [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova o verificador no CI. Campos opcionais dizem quais linhas são obrigatórias, proibidas ou ordenadas, se o build usa a pasta do exercício e qual saída, `tmpfs` ou variáveis são esperados. Para o Compose, outros campos descrevem vários serviços: `services`, `volumes`, `published`, `mounts`, `networks`, `internal`, `depends`, `healthchecks`, `secrets` e `noVariables`. `files` lista os arquivos a combinar, `password` cria a senha local, e `probes` são comandos executados dentro de um serviço, com a saída exata.
+Cada exercício é uma pasta `practice/mNN/slug-da-aula` com `start`, `answer` e `exercise.json`: o tipo de arquivo (`dockerfile`, `compose` ou `lines`, para arquivos como `.dockerignore`), os problemas esperados no início e os defeitos plantados, cada um com os problemas exatos que deve causar. [`practice/check.py`](../../../../practice/check.py) confere o arquivo do aluno, e [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova o verificador no CI. Campos opcionais dizem quais linhas são obrigatórias, proibidas ou ordenadas, se o build usa a pasta do exercício e qual saída, `tmpfs` ou variáveis são esperados. Para o Compose, outros campos descrevem vários serviços: `services`, `volumes`, `published`, `mounts`, `networks`, `internal`, `depends`, `healthchecks`, `secrets` e `noVariables`. `files` lista os arquivos a combinar, `password` cria a senha local, e `probes` são comandos executados dentro de um serviço, com a saída exata. `settings` compara qualquer configuração de um serviço, como `restart` ou `logging.options.max-size`. Em um Dockerfile com várias etapas, `anywhere` diz o que é obrigatório, proibido ou ordenado no arquivo inteiro, e `buildSecret` entrega um segredo ao build e confere que ele não está no histórico da imagem.
 
 ## Learning Hub
 

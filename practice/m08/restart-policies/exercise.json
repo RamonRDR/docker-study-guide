@@ -1,0 +1,60 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "prepare"
+  ],
+  "mounts": {
+    "api": "/data",
+    "prepare": "/data"
+  },
+  "environment": {
+    "STOCKYARD_PORT": "8080"
+  },
+  "depends": {
+    "api": {
+      "prepare": "service_completed_successfully"
+    }
+  },
+  "settings": {
+    "prepare": {
+      "restart": "on-failure:3"
+    },
+    "api": {
+      "restart": "unless-stopped"
+    }
+  },
+  "startErrors": [
+    "api: does not wait for prepare (service_completed_successfully)",
+    "prepare: restart is not on-failure:3",
+    "api: restart is not unless-stopped",
+    "api: STOCKYARD_PORT is not 8080"
+  ],
+  "defects": [
+    {
+      "name": "task that starts again forever",
+      "find": "restart: on-failure:3",
+      "replace": "restart: always",
+      "errors": [
+        "prepare: restart is not on-failure:3"
+      ]
+    },
+    {
+      "name": "service that does not come back",
+      "find": "    restart: unless-stopped\n",
+      "replace": "",
+      "errors": [
+        "api: restart is not unless-stopped"
+      ]
+    },
+    {
+      "name": "port that the program cannot read",
+      "find": "STOCKYARD_PORT: \"8080\"",
+      "replace": "STOCKYARD_PORT: \"8080/tcp\"",
+      "errors": [
+        "api: STOCKYARD_PORT is not 8080"
+      ]
+    }
+  ]
+}

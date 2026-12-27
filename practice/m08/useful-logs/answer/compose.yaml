@@ -1,0 +1,19 @@
+name: useful-logs
+
+services:
+  orders:
+    build: ../orders
+    image: useful-logs-orders:1
+    logging:
+      driver: json-file
+      options:
+        # At most 3 files of 1 MB: the oldest one is deleted.
+        max-size: "1m"
+        max-file: "3"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

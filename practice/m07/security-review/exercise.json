@@ -1,0 +1,67 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "volumes": [],
+  "mounts": {},
+  "secrets": {
+    "api": [
+      "admin_token"
+    ]
+  },
+  "noVariables": {
+    "api": [
+      "ADMIN_TOKEN"
+    ]
+  },
+  "probes": [
+    {
+      "service": "api",
+      "command": ["python", "-c", "import os; print(os.getuid(), os.path.exists('compose.yaml'))"],
+      "output": ["10001 False"]
+    },
+    {
+      "service": "api",
+      "command": ["python", "-c", "import http.client as h; c = h.HTTPConnection('127.0.0.1', 8080); c.request('GET', '/debug'); print(c.getresponse().status)"],
+      "output": ["404"]
+    }
+  ],
+  "startErrors": [
+    "api: port published beyond this machine",
+    "api: writable root filesystem",
+    "api: privilege escalation allowed",
+    "api: no secret admin_token",
+    "api: remove the variable ADMIN_TOKEN"
+  ],
+  "defects": [
+    {
+      "name": "port open to the network",
+      "find": "127.0.0.1:${STOCKYARD_PORT:-8080}:8080",
+      "replace": "${STOCKYARD_PORT:-8080}:8080",
+      "errors": ["api: port published beyond this machine"]
+    },
+    {
+      "name": "token in a variable",
+      "find": "ADMIN_TOKEN_FILE: /run/secrets/admin_token",
+      "replace": "ADMIN_TOKEN: not-a-real-token-notes-8",
+      "errors": ["api: remove the variable ADMIN_TOKEN"]
+    },
+    {
+      "name": "writable files",
+      "find": "    read_only: true\n",
+      "replace": "",
+      "errors": ["api: writable root filesystem"]
+    },
+    {
+      "name": "escalation allowed",
+      "find": "    security_opt:\n      - no-new-privileges:true\n",
+      "replace": "",
+      "errors": ["api: privilege escalation allowed"]
+    },
+    {
+      "name": "secret not given to the service",
+      "find": "    secrets:\n      - admin_token\n",
+      "replace": "",
+      "errors": ["api: no secret admin_token"]
+    }
+  ]
+}

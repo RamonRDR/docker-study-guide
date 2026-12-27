@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "bolt"
+msgstr "perno"
+
+msgid "washer"
+msgstr "arandela"

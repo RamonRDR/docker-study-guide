@@ -45,6 +45,17 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-04.03 · The checker accepts each answer and rejects the start and every planted defect
 - [x] AC-04.04 · With `--run`, the checker builds and starts the answers, and leaves nothing behind
 - [x] AC-04.05 · Stockyard 0.2.0 starts with one command, passes its integration tests with a disposable database and keeps the password out of the configuration and the logs
-- [ ] AC-04.06 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-04.07 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-04.08 · Authorized squash and check of main after the merge
+- [x] AC-04.06 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-04.07 · Codex Review and separate audit on the exact HEAD
+- [x] AC-04.08 · Authorized squash and check of main after the merge
+
+## Sprint 5
+
+- [x] AC-05.01 · 14 lessons of M07 and M08 in three languages, with the same code, answers and navigation
+- [x] AC-05.02 · Commands and outputs of the lessons observed in real containers on Linux
+- [x] AC-05.03 · The checker accepts each answer, with and without `--run`, and rejects the start and every planted defect
+- [x] AC-05.04 · 100 reference entries in 12 categories, with the same code in three languages and a link to a published lesson and to the official documentation
+- [x] AC-05.05 · Tests fail when an entry loses a field, or when an example opens a port to other machines or uses privileged mode
+- [ ] AC-05.06 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-05.07 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-05.08 · Authorized squash and check of main after the merge

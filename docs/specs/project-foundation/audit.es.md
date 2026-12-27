@@ -51,3 +51,18 @@ Verificado localmente el 27/12/2026 en Linux, con Docker Engine 29.10.2 y Compos
 - Un puerto publicado por un contenedor que está solo en una red interna no se publica, y la engine no avisa. Esto se observó, no se encontró en la documentación, y una actividad de M04 depende de ello.
 
 No verificado: Docker Desktop, WSL, macOS, IPv6 ni Windows PowerShell 5.1. Las observaciones sobre ellos en las lecciones vienen de la documentación.
+
+## Sprint 5
+
+Sprint 4 cerrado el 27/12/2026: PR 4 con squash en `b460257`, con los cuatro checks obligatorios aprobados en `main`.
+
+Verificado localmente el 27/12/2026 en Linux, con Docker Engine 29.10.2 y Compose 5.8.1:
+
+- Los comandos de M07 y M08 se ejecutaron en el proyecto integrado, y las salidas mostradas vienen de ejecuciones como esas. Un script hizo los pasos en que el estudiante edita un archivo o responde a una pregunta.
+- El verificador acepta las nueve respuestas nuevas y rechaza los nueve inicios y los 30 defectos plantados.
+- PowerShell 7 leyó los comandos de las lecciones y de la referencia sin error de sintaxis. Esto no los ejecuta.
+- `prune` aparece solo con un filtro por label, y nunca como un comando para ejecutar sin él.
+- Los tokens en `practice/m07` son ficticios y están en Git a propósito, porque los ejercicios tratan de encontrarlos.
+- El código de salida 0 junto con `OOMKilled` como `true`, en M08, se observó en este equipo, y la lección lo dice.
+
+No verificado: Docker Desktop, WSL, macOS, modo rootless, namespaces de usuario, equipos con swap ni Windows PowerShell 5.1. Las observaciones sobre ellos vienen de la documentación.

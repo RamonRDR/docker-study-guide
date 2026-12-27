@@ -8,3 +8,4 @@
 - Sprint 2: M00 com sete aulas e respostas, dois exercícios e o verificador de imagens e arquivos Compose com defeito.
 - Sprint 3: M01, M02 e M03 com 24 aulas e respostas, 14 exercícios e um verificador que também cobre programas do exercício, `.dockerignore`, scripts, `tmpfs` e variáveis.
 - Sprint 4: M04, M05 e M06 com 23 aulas e respostas, 11 exercícios, Stockyard 0.2.0 com FastAPI e PostgreSQL, um smoke para ele e um verificador que também cobre projetos com vários serviços.
+- Sprint 5: M07 e M08 com 14 aulas e respostas, nove exercícios, a referência do Docker (M10) com 100 registros em 12 categorias e um verificador que também cobre etapas de build, segredos de build e configurações de serviços.

@@ -1,0 +1,67 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "db",
+    "migrate"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "internal": [
+    "back"
+  ],
+  "networks": {
+    "api": [
+      "front",
+      "back"
+    ],
+    "db": [
+      "back"
+    ]
+  },
+  "password": true,
+  "settings": {
+    "migrate": {
+      "environment.DB_NAME": "stockyard"
+    },
+    "api": {
+      "mem_limit": "134217728"
+    }
+  },
+  "startErrors": [
+    "api: container port 8080 is not published",
+    "migrate: environment.DB_NAME is not stockyard",
+    "api: mem_limit is not 134217728"
+  ],
+  "defects": [
+    {
+      "name": "migration in another database",
+      "find": "DB_NAME: stockyard",
+      "replace": "DB_NAME: stock",
+      "errors": [
+        "migrate: environment.DB_NAME is not stockyard"
+      ]
+    },
+    {
+      "name": "memory limit too low for the API",
+      "find": "mem_limit: 128m",
+      "replace": "mem_limit: 24m",
+      "errors": [
+        "api: mem_limit is not 134217728"
+      ]
+    },
+    {
+      "name": "port where nobody listens",
+      "find": "\"127.0.0.1:${STOCKYARD_PORT:-8080}:8080\"",
+      "replace": "\"127.0.0.1:${STOCKYARD_PORT:-8080}:8000\"",
+      "errors": [
+        "api: container port 8080 is not published"
+      ]
+    }
+  ]
+}

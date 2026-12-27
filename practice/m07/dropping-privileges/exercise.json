@@ -1,0 +1,43 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "tmpfs": [
+    "/tmp"
+  ],
+  "settings": {
+    "api": {
+      "user": "10001:10001"
+    }
+  },
+  "startErrors": [
+    "api: Linux capabilities not dropped",
+    "api: privilege escalation allowed",
+    "api: user is not 10001:10001"
+  ],
+  "defects": [
+    {
+      "name": "one capability given back",
+      "find": "    cap_drop:\n      - ALL\n",
+      "replace": "    cap_drop:\n      - ALL\n    cap_add:\n      - NET_BIND_SERVICE\n",
+      "errors": [
+        "api: Linux capabilities not dropped"
+      ]
+    },
+    {
+      "name": "escalation allowed",
+      "find": "    security_opt:\n      - no-new-privileges:true\n",
+      "replace": "",
+      "errors": [
+        "api: privilege escalation allowed"
+      ]
+    },
+    {
+      "name": "root in the Compose file",
+      "find": "user: \"10001:10001\"",
+      "replace": "user: \"0:0\"",
+      "errors": [
+        "api: user is not 10001:10001"
+      ]
+    }
+  ]
+}

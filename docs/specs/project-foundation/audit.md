@@ -51,3 +51,18 @@ Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5
 - A port published by a container that is only on an internal network is not published, and the engine gives no warning. This was observed, not found in the documentation, and an activity of M04 depends on it.
 
 Not verified: Docker Desktop, WSL, macOS, IPv6 and Windows PowerShell 5.1. The notes about them in the lessons come from the documentation.
+
+## Sprint 5
+
+Sprint 4 closed on 2026-12-27: PR 4 squashed as `b460257`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5.8.1:
+
+- The commands of M07 and M08 were run in the integrated project, and the outputs shown come from runs like these. A script did the steps in which the learner edits a file or answers a question.
+- The checker accepts the nine new answers, and rejects the nine starts and the 30 planted defects.
+- PowerShell 7 read the commands of the lessons and of the reference without a syntax error. This does not run them.
+- `prune` appears only with a filter by label, and never as a command to run without one.
+- The tokens in `practice/m07` are fictional and are in Git on purpose, because the exercises are about finding them.
+- Exit code 0 together with `OOMKilled` as `true`, in M08, was observed on this machine, and the lesson says so.
+
+Not verified: Docker Desktop, WSL, macOS, rootless mode, user namespaces, machines with swap and Windows PowerShell 5.1. The notes about them come from the documentation.
