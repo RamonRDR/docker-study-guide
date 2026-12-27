@@ -66,7 +66,8 @@ class LessonTests(unittest.TestCase):
                     self.assertIn("\n## %s\n" % title, read(self.answers(entry, locale)))
 
     def test_lessons_show_the_real_problems_of_each_exercise(self):
-        for name in names():
+        # Projects (m09) and challenges (m11) have pages of their own, with other rules.
+        for name in [name for name in names() if name < "m09"]:
             for locale in LOCALES:
                 content = read("modules/%s/README%s.md" % (name, SUFFIX[locale]))
                 for error in read_exercise(name)["startErrors"]:
