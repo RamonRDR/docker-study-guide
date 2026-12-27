@@ -15,7 +15,7 @@ The [manifest](../../../../curriculum/manifest.json) is the planned inventory, c
 
 ## Reference
 
-Twelve categories with 100 entries in total. The fields of each entry are defined in Sprint 5.
+Twelve categories with 100 entries in total. The number of entries of each category is `targetEntries` in the manifest. Each category is one file in `reference`, and each entry has a unique heading and these fields, in this order: what it does, syntax, example, note, and links to the lesson and to the official documentation. The code is the same in the three languages. [`tests/test_reference.py`](../../../../tests/test_reference.py) proves this contract.
 
 ## Stockyard
 
@@ -25,7 +25,7 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 ## Practice
 
-Each exercise is a folder `practice/mNN/lesson-slug` with `start`, `answer` and `exercise.json`: the kind of file (`dockerfile`, `compose` or `lines`, for files such as `.dockerignore`), the problems expected in the start and the planted defects, each with the exact problems it must cause. [`practice/check.py`](../../../../practice/check.py) checks the learner's file, and [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves the checker in CI. Optional fields say which lines are required, forbidden or ordered, if the build uses the folder of the exercise, and which output, `tmpfs` or variables are expected. For Compose, other fields describe several services: `services`, `volumes`, `published`, `mounts`, `networks`, `internal`, `depends`, `healthchecks`, `secrets` and `noVariables`. `files` lists the files to join, `password` creates the local password, and `probes` are commands run inside a service, with the exact output.
+Each exercise is a folder `practice/mNN/lesson-slug` with `start`, `answer` and `exercise.json`: the kind of file (`dockerfile`, `compose` or `lines`, for files such as `.dockerignore`), the problems expected in the start and the planted defects, each with the exact problems it must cause. [`practice/check.py`](../../../../practice/check.py) checks the learner's file, and [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves the checker in CI. Optional fields say which lines are required, forbidden or ordered, if the build uses the folder of the exercise, and which output, `tmpfs` or variables are expected. For Compose, other fields describe several services: `services`, `volumes`, `published`, `mounts`, `networks`, `internal`, `depends`, `healthchecks`, `secrets` and `noVariables`. `files` lists the files to join, `password` creates the local password, and `probes` are commands run inside a service, with the exact output. `settings` compares any setting of a service, such as `restart` or `logging.options.max-size`. For a Dockerfile with several stages, `anywhere` says what is required, forbidden or ordered in the whole file, and `buildSecret` gives the build a secret and checks that it is not in the image history.
 
 ## Learning Hub
 

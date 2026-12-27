@@ -45,6 +45,17 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-04.03 · O verificador aceita cada resposta e recusa o início e todos os defeitos plantados
 - [x] AC-04.04 · Com `--run`, o verificador constrói e inicia as respostas, e não deixa nada para trás
 - [x] AC-04.05 · O Stockyard 0.2.0 inicia com um comando, passa nos testes de integração com um banco descartável e mantém a senha fora da configuração e dos logs
-- [ ] AC-04.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-04.07 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-04.08 · Squash autorizado e conferência da main depois do merge
+- [x] AC-04.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-04.07 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-04.08 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 5
+
+- [x] AC-05.01 · 14 aulas do M07 e M08 nos três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-05.02 · Comandos e saídas das aulas observados em containers de verdade no Linux
+- [x] AC-05.03 · O verificador aceita cada resposta, com e sem `--run`, e recusa o início e todos os defeitos plantados
+- [x] AC-05.04 · 100 registros de referência em 12 categorias, com o mesmo código nos três idiomas e um link para uma aula publicada e para a documentação oficial
+- [x] AC-05.05 · Os testes falham quando um registro perde um campo, ou quando um exemplo abre uma porta para outras máquinas ou usa o modo privilegiado
+- [ ] AC-05.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-05.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-05.08 · Squash autorizado e conferência da main depois do merge
