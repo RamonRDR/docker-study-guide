@@ -67,6 +67,17 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-06.03 · O verificador aceita a resposta de cada projeto e desafio, com e sem `--run`, e recusa o início e todos os defeitos plantados
 - [x] AC-06.04 · As páginas das avaliações são iguais aos dados, e os quizzes sobre a saída do Docker são provados com containers de verdade
 - [x] AC-06.05 · Os testes falham quando falta uma contagem, um idioma, uma resposta ou um link para uma aula
-- [ ] AC-06.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-06.07 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-06.08 · Squash autorizado e conferência da main depois do merge
+- [x] AC-06.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-06.07 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-06.08 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 7
+
+- [x] AC-07.01 · As aulas, as respostas e a referência foram lidas por inteiro em português, as avaliações e os projetos foram lidos por inteiro em inglês, e as páginas em espanhol foram lidas por amostra
+- [x] AC-07.02 · Os três idiomas têm o mesmo código, os mesmos títulos, listas, tabelas e links em todas as páginas publicadas
+- [x] AC-07.03 · O contrato, o lock externo e os caminhos congelados estão definidos, e a página de handoff existe nos três idiomas
+- [x] AC-07.04 · O consumidor de referência recusa versões flutuantes, links, submódulos, caminhos inseguros, arquivos alterados, ausentes ou a mais, e conteúdo inválido
+- [x] AC-07.05 · O consumidor não executa nada do snapshot, e a volta ao snapshot anterior é testada
+- [ ] AC-07.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-07.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-07.08 · Squash autorizado e conferência da main depois do merge

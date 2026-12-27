@@ -81,3 +81,17 @@ Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5
 - The start of `security-and-operation-review` is for reading only, and the page says so.
 
 Not verified: the projects followed from start to end by another person, Docker Desktop, WSL, macOS and Windows PowerShell 5.1. The model answers of the interviews are examples, and no external person reviewed them.
+
+## Sprint 7
+
+Sprint 6 closed on 2026-12-27: PR 6 squashed as `9c6511b`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux:
+
+- Read in full, in Portuguese: the lessons and answers of M00 to M08 and the reference. Read in full, in English: the quizzes, challenges, questions, mock interviews and projects. Read as samples: five lessons in Spanish, five lessons in English, and assessments and two projects in the other languages.
+- A comparison of the 142 pages of content found the same code, headings, lists, tables and links in the three languages.
+- Corrected: `docker stop --time` is now `--timeout`, the name that the help of Docker 29.10.2 shows, and the Portuguese pages use one word, "etapa", for a build stage.
+- The 54 links to other study guides answered with 200.
+- The reference consumer accepts the frozen files of this version and refuses each invalid case in the tests. It reads the content and never executes it.
+
+What the checks do not prove: that a site shows the content correctly, because no site uses it yet, or that the Spanish pages that were not read have no mistakes. Not verified: a person who follows the guide from start to end, Docker Desktop, WSL, macOS and Windows PowerShell 5.1.

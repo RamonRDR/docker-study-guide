@@ -81,3 +81,17 @@ Verificado localmente el 27/12/2026 en Linux, con Docker Engine 29.10.2 y Compos
 - El inicio de `security-and-operation-review` es solo para leer, y la página lo dice.
 
 No verificado: los proyectos hechos de principio a fin por otra persona, Docker Desktop, WSL, macOS ni Windows PowerShell 5.1. Las respuestas modelo de las entrevistas son ejemplos, y ninguna persona externa las revisó.
+
+## Sprint 7
+
+Sprint 6 cerrado el 27/12/2026: PR 6 con squash en `9c6511b`, con los cuatro checks obligatorios aprobados en `main`.
+
+Verificado localmente el 27/12/2026 en Linux:
+
+- Leídos completos, en portugués: las lecciones y respuestas de M00 a M08 y la referencia. Leídos completos, en inglés: los quizzes, los desafíos, las preguntas, las entrevistas simuladas y los proyectos. Leídos por muestra: cinco lecciones en español, cinco lecciones en inglés, y evaluaciones y dos proyectos en los otros idiomas.
+- Una comparación de las 142 páginas de contenido encontró el mismo código, los mismos títulos, listas, tablas y enlaces en los tres idiomas.
+- Corregido: `docker stop --time` ahora es `--timeout`, el nombre que muestra la ayuda de Docker 29.10.2, y las páginas en portugués usan una sola palabra, "etapa", para una parte del build.
+- Los 54 enlaces a otras guías de estudio respondieron con 200.
+- El consumidor de referencia acepta los archivos congelados de esta versión y rechaza cada caso inválido de las pruebas. Lee el contenido y nunca lo ejecuta.
+
+Lo que las comprobaciones no demuestran: que un sitio muestre bien el contenido, porque ningún sitio lo usa todavía, ni que las páginas en español que no se leyeron estén sin errores. No verificado: una persona que siga la guía de principio a fin, Docker Desktop, WSL, macOS ni Windows PowerShell 5.1.
