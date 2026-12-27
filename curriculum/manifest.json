@@ -1162,7 +1162,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/publishing-ports/README.md",
             "pt-BR": "modules/m04/publishing-ports/README.pt-BR.md",
@@ -1195,7 +1195,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/localhost-in-containers/README.md",
             "pt-BR": "modules/m04/localhost-in-containers/README.pt-BR.md",
@@ -1228,7 +1228,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/user-defined-networks/README.md",
             "pt-BR": "modules/m04/user-defined-networks/README.pt-BR.md",
@@ -1261,7 +1261,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/service-names-and-dns/README.md",
             "pt-BR": "modules/m04/service-names-and-dns/README.pt-BR.md",
@@ -1294,7 +1294,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/isolating-services/README.md",
             "pt-BR": "modules/m04/isolating-services/README.pt-BR.md",
@@ -1327,7 +1327,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/reaching-the-host/README.md",
             "pt-BR": "modules/m04/reaching-the-host/README.pt-BR.md",
@@ -1360,7 +1360,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/network-diagnosis/README.md",
             "pt-BR": "modules/m04/network-diagnosis/README.pt-BR.md",

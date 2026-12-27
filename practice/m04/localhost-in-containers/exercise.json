@@ -1,0 +1,68 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "ENV LISTEN_HOST=0.0.0.0",
+    "EXPOSE 9100",
+    "CMD [\"python\", \"prices.py\"]"
+  ],
+  "forbidden": [
+    "ENV LISTEN_HOST=127.0.0.1"
+  ],
+  "startErrors": [
+    "missing instruction: ENV LISTEN_HOST=0.0.0.0",
+    "remove this instruction: ENV LISTEN_HOST=127.0.0.1"
+  ],
+  "defects": [
+    {
+      "name": "listens only inside the container",
+      "find": "ENV LISTEN_HOST=0.0.0.0",
+      "replace": "ENV LISTEN_HOST=127.0.0.1",
+      "errors": [
+        "missing instruction: ENV LISTEN_HOST=0.0.0.0",
+        "remove this instruction: ENV LISTEN_HOST=127.0.0.1"
+      ]
+    },
+    {
+      "name": "address of one container written in the image",
+      "find": "ENV LISTEN_HOST=0.0.0.0",
+      "replace": "ENV LISTEN_HOST=172.17.0.2",
+      "errors": [
+        "missing instruction: ENV LISTEN_HOST=0.0.0.0"
+      ]
+    },
+    {
+      "name": "variable that the program does not read",
+      "find": "ENV LISTEN_HOST=0.0.0.0",
+      "replace": "ENV HOST=0.0.0.0",
+      "errors": [
+        "missing instruction: ENV LISTEN_HOST=0.0.0.0"
+      ]
+    },
+    {
+      "name": "documented port is not the one in use",
+      "find": "EXPOSE 9100",
+      "replace": "EXPOSE 8080",
+      "errors": [
+        "missing instruction: EXPOSE 9100"
+      ]
+    },
+    {
+      "name": "another command in place of the service",
+      "find": "[\"python\", \"prices.py\"]",
+      "replace": "[\"python\", \"--version\"]",
+      "errors": [
+        "missing instruction: CMD [\"python\", \"prices.py\"]"
+      ]
+    },
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    }
+  ]
+}
