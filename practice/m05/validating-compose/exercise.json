@@ -1,0 +1,49 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "tmpfs": [
+    "/tmp"
+  ],
+  "startErrors": [
+    "api: port published beyond this machine",
+    "api: writable root filesystem",
+    "api: Linux capabilities not dropped",
+    "api: only named volumes are allowed",
+    "missing data volume"
+  ],
+  "defects": [
+    {
+      "name": "address from a variable",
+      "find": "\"127.0.0.1:${STOCKYARD_PORT",
+      "replace": "\"${STOCKYARD_ADDRESS:-0.0.0.0}:${STOCKYARD_PORT",
+      "errors": [
+        "api: port published beyond this machine"
+      ]
+    },
+    {
+      "name": "read-only from a variable",
+      "find": "read_only: true",
+      "replace": "read_only: ${STOCKYARD_READ_ONLY:-false}",
+      "errors": [
+        "api: writable root filesystem"
+      ]
+    },
+    {
+      "name": "shared list replaced",
+      "find": "    tmpfs:\n",
+      "replace": "    cap_drop:\n      - NET_RAW\n    tmpfs:\n",
+      "errors": [
+        "api: Linux capabilities not dropped"
+      ]
+    },
+    {
+      "name": "folder instead of volume",
+      "find": "- data:/data",
+      "replace": "- ./data:/data",
+      "errors": [
+        "api: only named volumes are allowed",
+        "missing data volume"
+      ]
+    }
+  ]
+}

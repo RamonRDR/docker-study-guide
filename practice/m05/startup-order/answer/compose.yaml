@@ -1,0 +1,67 @@
+name: stock-order
+
+x-client: &client
+  PGHOST: db
+  PGUSER: practice
+  PGDATABASE: practice
+  PGPASSWORD: fake-password
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_USER: practice
+      POSTGRES_DB: practice
+      # A fake password for a database without a published port.
+      POSTGRES_PASSWORD: fake-password
+    read_only: true
+    tmpfs:
+      # In memory: every start is a first start.
+      - /var/lib/postgresql/data:uid=70,gid=70
+      - /run/postgresql:uid=70,gid=70
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "practice"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  prepare:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment: *client
+    command: ["psql", "--command", "CREATE TABLE items AS SELECT 'BOLT-M8' AS sku, 12 AS quantity"]
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/lib/postgresql/data:uid=70,gid=70
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  report:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment: *client
+    init: true
+    command: ["sh", "-c", "psql --command 'TABLE items' && exec sleep 3600"]
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/lib/postgresql/data:uid=70,gid=70
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

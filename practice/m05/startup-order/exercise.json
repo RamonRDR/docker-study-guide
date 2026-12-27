@@ -1,0 +1,69 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "db",
+    "prepare",
+    "report"
+  ],
+  "volumes": [],
+  "published": {},
+  "mounts": {},
+  "depends": {
+    "prepare": {
+      "db": "service_healthy"
+    },
+    "report": {
+      "prepare": "service_completed_successfully"
+    }
+  },
+  "healthchecks": [
+    "db"
+  ],
+  "probes": [
+    {
+      "service": "report",
+      "command": [
+        "psql",
+        "--tuples-only",
+        "--no-align",
+        "--command",
+        "TABLE items"
+      ],
+      "output": [
+        "BOLT-M8|12"
+      ]
+    }
+  ],
+  "startErrors": [
+    "prepare: does not wait for db (service_healthy)",
+    "report: does not wait for prepare (service_completed_successfully)",
+    "db: no health check"
+  ],
+  "defects": [
+    {
+      "name": "database only started",
+      "find": "condition: service_healthy",
+      "replace": "condition: service_started",
+      "errors": [
+        "prepare: does not wait for db (service_healthy)"
+      ]
+    },
+    {
+      "name": "report does not wait for the end",
+      "find": "condition: service_completed_successfully",
+      "replace": "condition: service_started",
+      "errors": [
+        "report: does not wait for prepare (service_completed_successfully)"
+      ]
+    },
+    {
+      "name": "health check disabled",
+      "find": "test: [\"CMD\", \"pg_isready\", \"--host\", \"127.0.0.1\", \"--username\", \"practice\"]",
+      "replace": "disable: true",
+      "errors": [
+        "db: no health check"
+      ]
+    }
+  ]
+}

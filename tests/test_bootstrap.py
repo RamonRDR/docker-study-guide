@@ -120,7 +120,8 @@ class BootstrapTests(unittest.TestCase):
                          "scripts/validate_curriculum.py", "scripts/practice_contract.py", "practice/check.py",
                          "tests/test_curriculum.py", "tests/test_practice.py", "tests/test_lessons.py",
                          "tests/test_bootstrap.py", "tests/test_compose_contract.py",
-                         "stockyard/app/server.py", "stockyard/tests/test_server.py"):
+                         "stockyard/app/server.py", "stockyard/tests/test_server.py",
+                         "scripts/stack_smoke.py", "stockyard-postgresql/start.py"):
             tree = ast.parse((ROOT / relative).read_text(encoding="utf-8"))
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import):

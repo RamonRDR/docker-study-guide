@@ -19,11 +19,13 @@ Doze categorias, com 100 registros no total. Os campos de cada registro são def
 
 ## Stockyard
 
-O [Stockyard](../../../../stockyard/app/server.py) 0.1.0 escuta na porta 8080 e oferece `GET /health`, `GET /items` e `POST /items`. Um `POST` com o mesmo `sku` substitui a quantidade. Itens inválidos devolvem 422, caminhos desconhecidos, 404, e corpos acima de 4096 bytes, 413. `STOCKYARD_HOST`, `STOCKYARD_PORT` e `STOCKYARD_DB` configuram o processo. No Compose, `STOCKYARD_PORT` escolhe só a porta na máquina local. Os próximos sprints ampliam este contrato por versão.
+O [Stockyard](../../../../stockyard/app/server.py) 0.1.0 escuta na porta 8080 e oferece `GET /health`, `GET /items` e `POST /items`. Um `POST` com o mesmo `sku` substitui a quantidade. Itens inválidos devolvem 422, caminhos desconhecidos, 404, e corpos acima de 4096 bytes, 413. `STOCKYARD_HOST`, `STOCKYARD_PORT` e `STOCKYARD_DB` configuram o processo. No Compose, `STOCKYARD_PORT` escolhe só a porta na máquina local.
+
+O [Stockyard](../../../../stockyard-postgresql/app/main.py) 0.2.0 oferece as mesmas três rotas com FastAPI e PostgreSQL, e é um projeto próprio em `stockyard-postgresql`. Um item inválido devolve 422, e 503 significa que o banco não responde. `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD_FILE` configuram a conexão. O serviço `migrate` aplica cada arquivo de `migrations` uma vez, e `python stockyard-postgresql/start.py` inicia tudo. Os próximos sprints ampliam este contrato por versão.
 
 ## Prática
 
-Cada exercício é uma pasta `practice/mNN/slug-da-aula` com `start`, `answer` e `exercise.json`: o tipo de arquivo (`dockerfile`, `compose` ou `lines`, para arquivos como `.dockerignore`), os problemas esperados no início e os defeitos plantados, cada um com os problemas exatos que deve causar. [`practice/check.py`](../../../../practice/check.py) confere o arquivo do aluno, e [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova o verificador no CI. Campos opcionais dizem quais linhas são obrigatórias, proibidas ou ordenadas, se o build usa a pasta do exercício e qual saída, `tmpfs` ou variáveis são esperados.
+Cada exercício é uma pasta `practice/mNN/slug-da-aula` com `start`, `answer` e `exercise.json`: o tipo de arquivo (`dockerfile`, `compose` ou `lines`, para arquivos como `.dockerignore`), os problemas esperados no início e os defeitos plantados, cada um com os problemas exatos que deve causar. [`practice/check.py`](../../../../practice/check.py) confere o arquivo do aluno, e [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) prova o verificador no CI. Campos opcionais dizem quais linhas são obrigatórias, proibidas ou ordenadas, se o build usa a pasta do exercício e qual saída, `tmpfs` ou variáveis são esperados. Para o Compose, outros campos descrevem vários serviços: `services`, `volumes`, `published`, `mounts`, `networks`, `internal`, `depends`, `healthchecks`, `secrets` e `noVariables`. `files` lista os arquivos a combinar, `password` cria a senha local, e `probes` são comandos executados dentro de um serviço, com a saída exata.
 
 ## Learning Hub
 

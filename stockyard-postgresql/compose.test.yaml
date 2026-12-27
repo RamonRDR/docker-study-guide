@@ -1,0 +1,24 @@
+# Use it after compose.yaml and with another project name: the tests get a database of their own.
+services:
+  tests:
+    image: stockyard-api:0.2.0
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - type: bind
+        source: ./tests
+        target: /srv/tests
+        read_only: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - back
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

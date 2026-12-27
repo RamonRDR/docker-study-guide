@@ -1,0 +1,72 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "db",
+    "migrate"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "internal": [
+    "back"
+  ],
+  "password": true,
+  "secrets": {
+    "db": [
+      "db_password"
+    ],
+    "migrate": [
+      "db_password"
+    ],
+    "api": [
+      "db_password"
+    ]
+  },
+  "noVariables": {
+    "db": [
+      "POSTGRES_PASSWORD"
+    ],
+    "api": [
+      "DB_PASSWORD"
+    ]
+  },
+  "startErrors": [
+    "db: no secret db_password",
+    "api: no secret db_password",
+    "db: remove the variable POSTGRES_PASSWORD",
+    "api: remove the variable DB_PASSWORD"
+  ],
+  "defects": [
+    {
+      "name": "database password in a variable",
+      "find": "      POSTGRES_PASSWORD_FILE: /run/secrets/db_password\n    secrets:\n      - db_password\n",
+      "replace": "      POSTGRES_PASSWORD: not-a-real-password\n",
+      "errors": [
+        "db: no secret db_password",
+        "db: remove the variable POSTGRES_PASSWORD"
+      ]
+    },
+    {
+      "name": "API password in a variable",
+      "find": "      DB_PASSWORD_FILE: /run/secrets/db_password\n    secrets:\n      - db_password\n    ports:",
+      "replace": "      DB_PASSWORD: not-a-real-password\n    ports:",
+      "errors": [
+        "api: no secret db_password",
+        "api: remove the variable DB_PASSWORD"
+      ]
+    },
+    {
+      "name": "secret not given to the API",
+      "find": "      DB_PASSWORD_FILE: /run/secrets/db_password\n    secrets:\n      - db_password\n    ports:",
+      "replace": "      DB_PASSWORD_FILE: /run/secrets/db_password\n    ports:",
+      "errors": [
+        "api: no secret db_password"
+      ]
+    }
+  ]
+}

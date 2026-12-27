@@ -1,0 +1,65 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "db"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "published": {},
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "healthchecks": [
+    "db"
+  ],
+  "probes": [
+    {
+      "service": "db",
+      "command": [
+        "psql",
+        "--username",
+        "stockyard",
+        "--tuples-only",
+        "--no-align",
+        "--command",
+        "SELECT 1"
+      ],
+      "output": [
+        "1"
+      ]
+    }
+  ],
+  "startErrors": [
+    "db: this service must not publish a port",
+    "db: no volume at /var/lib/postgresql/data",
+    "db: no health check"
+  ],
+  "defects": [
+    {
+      "name": "port open on the machine",
+      "find": "    volumes:\n",
+      "replace": "    ports:\n      - \"127.0.0.1:5432:5432\"\n    volumes:\n",
+      "errors": [
+        "db: this service must not publish a port"
+      ]
+    },
+    {
+      "name": "volume beside the data",
+      "find": "data:/var/lib/postgresql/data",
+      "replace": "data:/var/lib/postgresql",
+      "errors": [
+        "db: no volume at /var/lib/postgresql/data"
+      ]
+    },
+    {
+      "name": "no health check",
+      "find": "    healthcheck:\n      # Over TCP: during the first start, a temporary server answers only on the socket.\n      test: [\"CMD\", \"pg_isready\", \"--host\", \"127.0.0.1\", \"--username\", \"stockyard\"]\n      interval: 2s\n      timeout: 3s\n      retries: 30\n",
+      "replace": "",
+      "errors": [
+        "db: no health check"
+      ]
+    }
+  ]
+}

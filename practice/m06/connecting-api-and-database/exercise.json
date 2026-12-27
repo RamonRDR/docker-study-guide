@@ -1,0 +1,61 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "db",
+    "migrate"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "internal": [
+    "back"
+  ],
+  "password": true,
+  "environment": {
+    "DB_HOST": "db"
+  },
+  "networks": {
+    "api": [
+      "front",
+      "back"
+    ],
+    "db": [
+      "back"
+    ]
+  },
+  "startErrors": [
+    "api: networks are front, not back, front",
+    "api: DB_HOST is not db"
+  ],
+  "defects": [
+    {
+      "name": "no common network",
+      "find": "    networks:\n      - front\n      - back\n",
+      "replace": "    networks:\n      - front\n",
+      "errors": [
+        "api: networks are front, not back, front"
+      ]
+    },
+    {
+      "name": "localhost as the database",
+      "find": "DB_HOST: db",
+      "replace": "DB_HOST: localhost",
+      "errors": [
+        "api: DB_HOST is not db"
+      ]
+    },
+    {
+      "name": "database network open to the outside",
+      "find": "  back:\n    internal: true",
+      "replace": "  back:",
+      "errors": [
+        "network back: not internal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "db",
+    "migrate"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "internal": [
+    "back"
+  ],
+  "password": true,
+  "depends": {
+    "migrate": {
+      "db": "service_healthy"
+    },
+    "api": {
+      "db": "service_healthy",
+      "migrate": "service_completed_successfully"
+    }
+  },
+  "startErrors": [
+    "migrate: does not wait for db (service_healthy)",
+    "api: does not wait for migrate (service_completed_successfully)"
+  ],
+  "defects": [
+    {
+      "name": "migration before the database is ready",
+      "find": "    networks:\n      - back\n    depends_on:\n      db:\n        condition: service_healthy\n",
+      "replace": "    networks:\n      - back\n    depends_on:\n      db:\n        condition: service_started\n",
+      "errors": [
+        "migrate: does not wait for db (service_healthy)"
+      ]
+    },
+    {
+      "name": "API before the end of the migration",
+      "find": "condition: service_completed_successfully",
+      "replace": "condition: service_started",
+      "errors": [
+        "api: does not wait for migrate (service_completed_successfully)"
+      ]
+    },
+    {
+      "name": "API does not wait for the migration",
+      "find": "      migrate:\n        condition: service_completed_successfully\n",
+      "replace": "",
+      "errors": [
+        "api: does not wait for migrate (service_completed_successfully)"
+      ]
+    }
+  ]
+}

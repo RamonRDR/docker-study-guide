@@ -1,0 +1,6 @@
+# Tests: no published port and a temporary database.
+services:
+  api:
+    environment:
+      STOCKYARD_DATABASE: /tmp/test.db
+    ports: []

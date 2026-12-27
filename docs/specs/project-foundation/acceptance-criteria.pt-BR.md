@@ -34,6 +34,17 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-03.02 · Comandos e saídas das aulas observados em containers de verdade no Linux
 - [x] AC-03.03 · O verificador aceita cada resposta e recusa o início e todos os defeitos plantados
 - [x] AC-03.04 · Com `--run`, o verificador constrói e inicia as respostas, e não deixa nada para trás
-- [ ] AC-03.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-03.06 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-03.07 · Squash autorizado e conferência da main depois do merge
+- [x] AC-03.05 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-03.06 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-03.07 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 4
+
+- [x] AC-04.01 · 23 aulas do M04, M05 e M06 nos três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-04.02 · Comandos e saídas das aulas observados em containers de verdade no Linux
+- [x] AC-04.03 · O verificador aceita cada resposta e recusa o início e todos os defeitos plantados
+- [x] AC-04.04 · Com `--run`, o verificador constrói e inicia as respostas, e não deixa nada para trás
+- [x] AC-04.05 · O Stockyard 0.2.0 inicia com um comando, passa nos testes de integração com um banco descartável e mantém a senha fora da configuração e dos logs
+- [ ] AC-04.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-04.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-04.08 · Squash autorizado e conferência da main depois do merge

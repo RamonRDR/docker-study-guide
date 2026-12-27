@@ -21,5 +21,6 @@ Estas precisam do Docker com o Compose:
 ```bash
 python -m scripts.compose_contract
 python -m scripts.container_smoke
+python -m scripts.stack_smoke
 python -m scripts.practice_contract --run
 ```

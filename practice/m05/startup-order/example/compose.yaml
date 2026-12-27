@@ -1,0 +1,43 @@
+name: stock-race
+
+x-client: &client
+  PGHOST: db
+  PGUSER: practice
+  PGDATABASE: practice
+  PGPASSWORD: fake-password
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_USER: practice
+      POSTGRES_DB: practice
+      # A fake password for a database without a published port.
+      POSTGRES_PASSWORD: fake-password
+    read_only: true
+    tmpfs:
+      # In memory: every start is a first start.
+      - /var/lib/postgresql/data:uid=70,gid=70
+      - /run/postgresql:uid=70,gid=70
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  question:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment: *client
+    command: ["psql", "--command", "SELECT 1 AS answer"]
+    depends_on:
+      - db
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/lib/postgresql/data:uid=70,gid=70
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

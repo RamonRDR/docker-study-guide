@@ -37,3 +37,17 @@ Verificado localmente el 27/12/2026 en Linux, con Docker Engine 29.10.2 y Compos
 - `docker cp --archive` se probó con copias de los usuarios 0 y 1000 del equipo. En los dos casos, el archivo en el contenedor quedó con el usuario del contenedor, lo que difiere de la documentación. La lección lo avisa.
 
 No verificado: Docker Desktop, WSL, macOS ni Windows PowerShell 5.1. Las observaciones sobre ellos en las lecciones vienen de la documentación.
+
+## Sprint 4
+
+Sprint 3 cerrado el 27/12/2026: PR 3 con squash en `2b5c6c3`, con los cuatro checks obligatorios aprobados en `main`.
+
+Verificado localmente el 27/12/2026 en Linux, con Docker Engine 29.10.2 y Compose 5.8.1:
+
+- Los comandos de M04, M05 y M06 se ejecutaron en el proyecto integrado, y las salidas mostradas vienen de ejecuciones como esas. Los pasos en que el estudiante edita un archivo, usa dos terminales o pulsa Ctrl+C los hizo un script.
+- El verificador acepta las 11 respuestas nuevas y rechaza los 11 inicios y los 39 defectos plantados.
+- El smoke de Stockyard 0.2.0 cubre el inicio con un comando, un segundo inicio, los datos, los usuarios, la contraseña, los puertos publicados, la respuesta sin la base de datos y las pruebas de integración.
+- Los builds que instalan desde PyPI usaron una imagen base con el certificado del equipo de prueba. La forma normal se ejecuta en CI.
+- Un puerto publicado por un contenedor que está solo en una red interna no se publica, y la engine no avisa. Esto se observó, no se encontró en la documentación, y una actividad de M04 depende de ello.
+
+No verificado: Docker Desktop, WSL, macOS, IPv6 ni Windows PowerShell 5.1. Las observaciones sobre ellos en las lecciones vienen de la documentación.

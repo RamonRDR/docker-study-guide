@@ -1,0 +1,63 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "report"
+  ],
+  "mounts": {
+    "api": "/data"
+  },
+  "networks": {
+    "api": [
+      "stock"
+    ],
+    "report": [
+      "stock"
+    ]
+  },
+  "probes": [
+    {
+      "service": "report",
+      "command": [
+        "python",
+        "-c",
+        "import urllib.request as u; print(u.urlopen('http://api:8080/health').read().decode())"
+      ],
+      "output": [
+        "{\"status\": \"ok\"}"
+      ]
+    }
+  ],
+  "startErrors": [
+    "report: this service must not publish a port",
+    "api: no volume at /data",
+    "report: networks are office, not stock"
+  ],
+  "defects": [
+    {
+      "name": "report without a shared network",
+      "find": "    build: ../report\n    image: stock-report-report:1\n    networks:\n      - stock\n",
+      "replace": "    build: ../report\n    image: stock-report-report:1\n",
+      "errors": [
+        "report: networks are default, not stock"
+      ]
+    },
+    {
+      "name": "volume in another folder",
+      "find": "- data:/data",
+      "replace": "- data:/srv/data",
+      "errors": [
+        "api: no volume at /data"
+      ]
+    },
+    {
+      "name": "useless port",
+      "find": "    image: stock-report-report:1\n",
+      "replace": "    image: stock-report-report:1\n    ports:\n      - \"127.0.0.1:9000:9000\"\n",
+      "errors": [
+        "report: this service must not publish a port"
+      ]
+    }
+  ]
+}

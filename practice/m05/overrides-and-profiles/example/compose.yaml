@@ -1,0 +1,32 @@
+name: stock-modes
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stock-modes:1
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  sample:
+    image: stock-modes:1
+    profiles:
+      - demo
+    command: ["python", "-c", "import urllib.request as u; print(u.urlopen('http://api:8080/items', b'{\"sku\": \"BOLT-M8\", \"quantity\": 12}').status)"]
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

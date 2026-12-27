@@ -1162,7 +1162,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/publishing-ports/README.md",
             "pt-BR": "modules/m04/publishing-ports/README.pt-BR.md",
@@ -1195,7 +1195,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/localhost-in-containers/README.md",
             "pt-BR": "modules/m04/localhost-in-containers/README.pt-BR.md",
@@ -1228,7 +1228,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/user-defined-networks/README.md",
             "pt-BR": "modules/m04/user-defined-networks/README.pt-BR.md",
@@ -1261,7 +1261,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/service-names-and-dns/README.md",
             "pt-BR": "modules/m04/service-names-and-dns/README.pt-BR.md",
@@ -1294,7 +1294,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/isolating-services/README.md",
             "pt-BR": "modules/m04/isolating-services/README.pt-BR.md",
@@ -1327,7 +1327,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/reaching-the-host/README.md",
             "pt-BR": "modules/m04/reaching-the-host/README.pt-BR.md",
@@ -1360,7 +1360,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/network-diagnosis/README.md",
             "pt-BR": "modules/m04/network-diagnosis/README.pt-BR.md",
@@ -1407,7 +1407,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/first-compose-file/README.md",
             "pt-BR": "modules/m05/first-compose-file/README.pt-BR.md",
@@ -1440,7 +1440,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/compose-commands/README.md",
             "pt-BR": "modules/m05/compose-commands/README.pt-BR.md",
@@ -1473,7 +1473,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/services-and-networks/README.md",
             "pt-BR": "modules/m05/services-and-networks/README.pt-BR.md",
@@ -1506,7 +1506,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/startup-order/README.md",
             "pt-BR": "modules/m05/startup-order/README.pt-BR.md",
@@ -1539,7 +1539,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/variables-and-env-files/README.md",
             "pt-BR": "modules/m05/variables-and-env-files/README.pt-BR.md",
@@ -1572,7 +1572,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/overrides-and-profiles/README.md",
             "pt-BR": "modules/m05/overrides-and-profiles/README.pt-BR.md",
@@ -1605,7 +1605,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/rebuild-and-watch/README.md",
             "pt-BR": "modules/m05/rebuild-and-watch/README.pt-BR.md",
@@ -1638,7 +1638,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/validating-compose/README.md",
             "pt-BR": "modules/m05/validating-compose/README.pt-BR.md",
@@ -1685,7 +1685,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/from-sqlite-to-postgresql/README.md",
             "pt-BR": "modules/m06/from-sqlite-to-postgresql/README.pt-BR.md",
@@ -1718,7 +1718,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/postgresql-container/README.md",
             "pt-BR": "modules/m06/postgresql-container/README.pt-BR.md",
@@ -1751,7 +1751,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/fastapi-image/README.md",
             "pt-BR": "modules/m06/fastapi-image/README.pt-BR.md",
@@ -1784,7 +1784,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/connecting-api-and-database/README.md",
             "pt-BR": "modules/m06/connecting-api-and-database/README.pt-BR.md",
@@ -1817,7 +1817,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/migrations-and-seed-data/README.md",
             "pt-BR": "modules/m06/migrations-and-seed-data/README.pt-BR.md",
@@ -1850,7 +1850,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/database-credentials/README.md",
             "pt-BR": "modules/m06/database-credentials/README.pt-BR.md",
@@ -1883,7 +1883,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/testing-with-containers/README.md",
             "pt-BR": "modules/m06/testing-with-containers/README.pt-BR.md",
@@ -1916,7 +1916,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/reproducible-environment/README.md",
             "pt-BR": "modules/m06/reproducible-environment/README.pt-BR.md",

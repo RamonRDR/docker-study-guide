@@ -37,3 +37,17 @@ Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5
 - `docker cp --archive` was tested with copies owned by users 0 and 1000 of the machine. In both cases, the file in the container belonged to the user of the container, which differs from the documentation. The lesson says so.
 
 Not verified: Docker Desktop, WSL, macOS and Windows PowerShell 5.1. The notes about them in the lessons come from the documentation.
+
+## Sprint 4
+
+Sprint 3 closed on 2026-12-27: PR 3 squashed as `2b5c6c3`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5.8.1:
+
+- The commands of M04, M05 and M06 were run in the integrated project, and the outputs shown come from runs like these. The steps in which the learner edits a file, uses two terminals or presses Ctrl+C were done by a script.
+- The checker accepts the 11 new answers, and rejects the 11 starts and the 39 planted defects.
+- The smoke of Stockyard 0.2.0 covers the start with one command, a second start, the data, the users, the password, the published ports, the answer without the database and the integration tests.
+- The builds that install from PyPI used a base image with the certificate of the test machine. The normal form runs in CI.
+- A port published by a container that is only on an internal network is not published, and the engine gives no warning. This was observed, not found in the documentation, and an activity of M04 depends on it.
+
+Not verified: Docker Desktop, WSL, macOS, IPv6 and Windows PowerShell 5.1. The notes about them in the lessons come from the documentation.

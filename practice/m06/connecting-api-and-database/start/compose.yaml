@@ -1,0 +1,82 @@
+name: stockyard-practice
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    <<: *hardening
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_USER: stockyard
+      POSTGRES_DB: stockyard
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - data:/var/lib/postgresql/data
+    tmpfs:
+      - /tmp
+      - /run/postgresql:uid=70,gid=70
+    networks:
+      - back
+    healthcheck:
+      # Over TCP: during the first start, a temporary server answers only on the socket.
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "stockyard", "--dbname", "stockyard"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *hardening
+    build: ../../../../stockyard-postgresql
+    image: stockyard-practice:m06-connecting
+    command: ["python", "-m", "app.migrate"]
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    networks:
+      - back
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *hardening
+    build: ../../../../stockyard-postgresql
+    image: stockyard-practice:m06-connecting
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      DB_HOST: localhost
+    secrets:
+      - db_password
+    ports:
+      # Only this machine can reach the API. The database has no port here.
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    tmpfs:
+      - /tmp
+    networks:
+      - front
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  data:
+
+secrets:
+  db_password:
+    file: ../../../../stockyard-postgresql/secrets/db_password.txt

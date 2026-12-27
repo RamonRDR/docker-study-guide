@@ -1,0 +1,4 @@
+# Direct dependencies. requirements.txt is the lock that the image installs.
+fastapi==0.168.5
+uvicorn==0.58.0
+psycopg[binary]==3.3.11

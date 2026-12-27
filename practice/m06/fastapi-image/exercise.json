@@ -1,0 +1,75 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "stockyard-postgresql",
+  "required": [
+    "COPY requirements.txt ./",
+    "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+    "COPY migrations ./migrations",
+    "COPY app ./app",
+    "CMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]"
+  ],
+  "forbidden": [
+    "COPY requirements.in ./",
+    "RUN pip install --no-cache-dir --requirement requirements.in"
+  ],
+  "order": [
+    [
+      "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "COPY app ./app"
+    ]
+  ],
+  "arguments": [
+    "python",
+    "-c",
+    "import os; from app.main import app; print(app.title, app.version, sorted(os.listdir('migrations')))"
+  ],
+  "output": [
+    "Stockyard 0.2.0 ['001_items.sql', '002_seed.sql']"
+  ],
+  "startErrors": [
+    "missing instruction: COPY requirements.txt ./",
+    "missing instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+    "missing instruction: COPY migrations ./migrations",
+    "missing instruction: CMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]",
+    "remove this instruction: COPY requirements.in ./",
+    "remove this instruction: RUN pip install --no-cache-dir --requirement requirements.in"
+  ],
+  "defects": [
+    {
+      "name": "direct dependencies instead of the lock",
+      "find": "COPY requirements.txt ./\nRUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "replace": "COPY requirements.in ./\nRUN pip install --no-cache-dir --requirement requirements.in",
+      "errors": [
+        "missing instruction: COPY requirements.txt ./",
+        "missing instruction: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+        "remove this instruction: COPY requirements.in ./",
+        "remove this instruction: RUN pip install --no-cache-dir --requirement requirements.in"
+      ]
+    },
+    {
+      "name": "server only inside the container",
+      "find": "CMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]",
+      "replace": "CMD [\"uvicorn\", \"app.main:app\", \"--port\", \"8080\"]",
+      "errors": [
+        "missing instruction: CMD [\"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]"
+      ]
+    },
+    {
+      "name": "no SQL files for the migration",
+      "find": "COPY migrations ./migrations\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: COPY migrations ./migrations"
+      ]
+    },
+    {
+      "name": "packages installed after the code",
+      "find": "RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt\nCOPY migrations ./migrations\nCOPY app ./app",
+      "replace": "COPY migrations ./migrations\nCOPY app ./app\nRUN pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "errors": [
+        "wrong order: RUN pip install --no-cache-dir --require-hashes --requirement requirements.txt must come before COPY app ./app"
+      ]
+    }
+  ]
+}
