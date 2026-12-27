@@ -120,7 +120,7 @@ ConnectionRefusedError: [Errno 111] Connection refused
 
 La cuarta no es un problema de nombre. "Connection refused" viene de la dirección de `stock`: el nombre funcionó, y nadie escucha en el puerto 9999.
 
-Estos comandos demuestran las otras. Del registro, aparece solo la última línea:
+Estos comandos demuestran las otras. Del log, aparece solo la última línea:
 
 ```bash
 docker inspect --format "{{range .NetworkSettings.Networks}}{{.DNSNames}}{{end}}" names-v2
@@ -138,7 +138,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/srv/orders.csv'
 
 1. `stok` está mal escrito. El primer comando lista todos los nombres que tiene el contenedor: su propio nombre, el alias y el ID corto.
 2. El contenedor temporal se inició sin `--network`, así que estaba en la `bridge` predeterminada, que no tiene nombres. La prueba es su propio comando. Agregar `--network names-net` lo corrige.
-3. El nombre y la red son correctos, pero `names-orders` está `exited`. El registro da la causa: el archivo que lee no existe. La corrección está en ese programa, no en la red.
+3. El nombre y la red son correctos, pero `names-orders` está `exited`. El log da la causa: el archivo que lee no existe. La corrección está en ese programa, no en la red.
 
 Para limpiar:
 
@@ -230,13 +230,13 @@ urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
 stockyard listening on 127.0.0.1:9300
 ```
 
-2. **Puerto.** Ahora la conexión es rechazada, así que el nombre y la red son correctos. El registro dice 9300, y el cliente llama al 8080. Antes de crear el contenedor de nuevo, prueba el puerto 9300 para ver si el puerto es la única causa:
+2. **Puerto.** Ahora la conexión es rechazada, así que el nombre y la red son correctos. El log dice 9300, y el cliente llama al 8080. Antes de crear el contenedor de nuevo, prueba el puerto 9300 para ver si el puerto es la única causa:
 
 ```bash
 docker exec trace-client python -c "import socket; socket.create_connection(('trace-stock', 9300), 3); print('open')"
 ```
 
-3. **Dirección.** También es rechazada. La misma línea del registro lo explica: la API escucha en `127.0.0.1`, solo para su propio contenedor. La imagen ya tiene el puerto y la dirección correctos, así que la corrección es quitar las dos variables. Se definen al crear el contenedor, así que reemplázalo, ahora en la red correcta:
+3. **Dirección.** También es rechazada. La misma línea del log lo explica: la API escucha en `127.0.0.1`, solo para su propio contenedor. La imagen ya tiene el puerto y la dirección correctos, así que la corrección es quitar las dos variables. Se definen al crear el contenedor, así que reemplázalo, ahora en la red correcta:
 
 ```bash
 docker rm --force trace-stock
@@ -251,7 +251,7 @@ http.client.RemoteDisconnected: Remote end closed connection without response
 sqlite3.OperationalError: unable to open database file
 ```
 
-4. **Proceso.** La conexión se abre, y el servidor la cierra sin respuesta. Esto ya no es un problema de red. El registro dice que la API no puede abrir su base de datos: la carpeta `/stock` no existe en la imagen. Sin esa variable, la API usa su valor predeterminado, `/data/stockyard.db`:
+4. **Proceso.** La conexión se abre, y el servidor la cierra sin respuesta. Esto ya no es un problema de red. El log dice que la API no puede abrir su base de datos: la carpeta `/stock` no existe en la imagen. Sin esa variable, la API usa su valor predeterminado, `/data/stockyard.db`:
 
 ```bash
 docker rm --force trace-stock

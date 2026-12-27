@@ -34,6 +34,17 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-03.02 · Comandos y salidas de las lecciones observados en contenedores reales en Linux
 - [x] AC-03.03 · El verificador acepta cada respuesta y rechaza el inicio y todos los defectos plantados
 - [x] AC-03.04 · Con `--run`, el verificador construye e inicia las respuestas, y no deja nada atrás
-- [ ] AC-03.05 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-03.06 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-03.07 · Squash autorizado y verificación de main después del merge
+- [x] AC-03.05 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-03.06 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-03.07 · Squash autorizado y verificación de main después del merge
+
+## Sprint 4
+
+- [x] AC-04.01 · 23 lecciones de M04, M05 y M06 en los tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-04.02 · Comandos y salidas de las lecciones observados en contenedores reales en Linux
+- [x] AC-04.03 · El verificador acepta cada respuesta y rechaza el inicio y todos los defectos plantados
+- [x] AC-04.04 · Con `--run`, el verificador construye e inicia las respuestas, y no deja nada atrás
+- [x] AC-04.05 · Stockyard 0.2.0 se inicia con un comando, pasa sus pruebas de integración con una base desechable y mantiene la contraseña fuera de la configuración y de los logs
+- [ ] AC-04.06 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-04.07 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-04.08 · Squash autorizado y verificación de main después del merge

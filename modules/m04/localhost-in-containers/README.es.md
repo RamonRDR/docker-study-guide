@@ -43,7 +43,7 @@ docker run --rm --user 10001 --cap-drop ALL practice-python:3.12 python -c "impo
 
 ## Resultados esperados
 
-El contenedor está sano, su puerto está publicado, y el registro explica lo que sigue:
+El contenedor está sano, su puerto está publicado, y el log explica lo que sigue:
 
 ```text
 Up 4 seconds (healthy) 127.0.0.1:9100->9100/tcp
@@ -62,7 +62,7 @@ La llamada del equipo llegó al contenedor, pero por una dirección en la que el
 
 ## Errores comunes
 
-Confiar en `healthy`: la comprobación se ejecuta dentro, donde `127.0.0.1` funciona. Cambiar el puerto publicado una y otra vez cuando el registro dice `127.0.0.1`. Usar `localhost` como dirección de una base de datos que está en otro contenedor: usa su nombre, tema de las próximas lecciones.
+Confiar en `healthy`: la comprobación se ejecuta dentro, donde `127.0.0.1` funciona. Cambiar el puerto publicado una y otra vez cuando el log dice `127.0.0.1`. Usar `localhost` como dirección de una base de datos que está en otro contenedor: usa su nombre, tema de las próximas lecciones.
 
 ## Seguridad
 

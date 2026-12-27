@@ -19,8 +19,8 @@ Seguir una conexión fallida por nombre, red, puerto, dirección y proceso
 | 1. Nombre | ¿Quien llama puede resolverlo? | `gethostbyname` dentro de quien llama |
 | 2. Red | ¿Están los dos en la misma red? | `docker ps --all` con `{{.Networks}}` |
 | 3. Puerto | ¿Es el puerto en el que escucha el servicio? | `docker logs` del servicio |
-| 4. Dirección | ¿Escucha en `0.0.0.0` o solo en `127.0.0.1`? | El mismo registro |
-| 5. Proceso | ¿Está vivo y responde bien? | Estado y errores en el registro |
+| 4. Dirección | ¿Escucha en `0.0.0.0` o solo en `127.0.0.1`? | El mismo log |
+| 5. Proceso | ¿Está vivo y responde bien? | Estado y errores en el log |
 
 El mensaje de error ya dice por dónde empezar:
 
@@ -53,7 +53,7 @@ docker exec trace-client python -c "import urllib.request as u; print(u.urlopen(
 
 ## Resultados esperados
 
-El nombre da una dirección, los dos están en `trace-front`, el registro muestra la dirección y el puerto, el puerto se abre y el proceso responde. Tu dirección IP puede ser otra, y el registro también puede mostrar llamadas de la comprobación de salud:
+El nombre da una dirección, los dos están en `trace-front`, el log muestra la dirección y el puerto, el puerto se abre y el proceso responde. Tu dirección IP puede ser otra, y el log también puede mostrar llamadas de la comprobación de salud:
 
 ```text
 172.18.0.3
