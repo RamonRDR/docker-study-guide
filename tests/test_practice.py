@@ -109,6 +109,26 @@ class RelationTests(unittest.TestCase):
         self.assertEqual(compose_errors(config, self.exercise), ["network back: not internal"])
 
 
+class SettingTests(unittest.TestCase):
+    def test_nested_settings_are_compared_as_text(self):
+        config = copy.deepcopy(VALID)
+        exercise = {"settings": {"api": {"restart": "on-failure:3", "logging.options.max-size": "1m", "cpus": 0.5}}}
+        config["services"]["api"].update(restart="on-failure:3", cpus=0.5, logging={"options": {"max-size": "1m"}})
+        self.assertEqual(compose_errors(config, exercise), [])
+        config["services"]["api"].update(restart="always", logging=None)
+        self.assertEqual(compose_errors(config, exercise), [
+            "api: restart is not on-failure:3", "api: logging.options.max-size is not 1m"])
+
+
+class StageTests(unittest.TestCase):
+    def test_build_stages_are_checked_apart_from_the_final_one(self):
+        base = "python:3.12-slim@sha256:" + "a" * 64
+        text = 'FROM %s AS build\nRUN make\nFROM %s\nUSER 10001\nCMD ["python"]\n' % (base, base)
+        self.assertEqual(dockerfile_errors(text, {"forbidden": ["RUN make"], "anywhere": {"required": ["RUN make"]}}), [])
+        self.assertEqual(dockerfile_errors(text, {"anywhere": {"forbidden": ["RUN make"]}}),
+                         ["remove this instruction: RUN make"])
+
+
 class StartTests(unittest.TestCase):
     def test_the_password_is_created_once(self):
         scope = runpy.run_path(str(ROOT / "stockyard-postgresql" / "start.py"))

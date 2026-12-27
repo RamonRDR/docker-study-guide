@@ -83,7 +83,10 @@ def dockerfile_errors(text, exercise=None):
         command = None
     if not isinstance(command, list) or not command or not all(isinstance(word, str) for word in command):
         errors.append("the final CMD is not in exec form")
-    return errors + line_errors(stage["lines"], exercise or {})
+    exercise = exercise or {}
+    # The other fields look only at the final stage; "anywhere" also covers the build stages.
+    complete = [(name + " " + arguments).strip() for name, arguments in instructions(text)]
+    return errors + line_errors(stage["lines"], exercise) + line_errors(complete, exercise.get("anywhere", {}))
 
 
 def compose_errors(config, exercise=None):
@@ -134,7 +137,17 @@ def relation_errors(config, exercise):
     for name, forbidden in exercise.get("noVariables", {}).items():
         environment = services.get(name, {}).get("environment") or {}
         errors.extend("%s: remove the variable %s" % (name, key) for key in forbidden if key in environment)
+    for name, wanted in exercise.get("settings", {}).items():
+        errors.extend("%s: %s is not %s" % (name, key, value) for key, value in wanted.items()
+                      if setting(services.get(name, {}), key) != str(value))
     return errors
+
+
+def setting(service, key):
+    """Read a key of the resolved service, such as restart or logging.options.max-size, as text."""
+    for part in key.split("."):
+        service = service.get(part) if isinstance(service, dict) else None
+    return str(service)
 
 
 def read_exercise(name):
@@ -177,7 +190,13 @@ def run_image(exercise, path):
     isolated = ("--network", "none", "--cap-drop", "ALL")
     errors = []
     try:
-        docker("build", "--quiet", "--tag", name, "--file", str(dockerfile), str(context))
+        secret = exercise.get("buildSecret")
+        extra = ("--secret", "id=%s,src=%s" % (secret["id"], path.parent / secret["file"])) if secret else ()
+        docker("build", "--quiet", *extra, "--tag", name, "--file", str(dockerfile), str(context))
+        if secret:
+            value = (path.parent / secret["file"]).read_text(encoding="utf-8").strip()
+            if value in docker("history", "--no-trunc", name):
+                errors.append("the secret is in the history of the image")
         user = docker("run", "--rm", *isolated, "--entrypoint", "python", name, "-c", "import os; print(os.getuid())")
         if not user.isdigit() or user == "0":
             errors.append("the container runs as root")
