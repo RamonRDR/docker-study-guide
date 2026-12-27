@@ -3,7 +3,7 @@
     python practice/check.py m00/the-stockyard-project
     python practice/check.py m00/running-stockyard --run
 
-Without --run, the file is only read. With --run, it is also built and started with Docker, and
+Without --run, the file is only read. With --answer, the published answer is checked instead of yours. With --run, it is also built and started with Docker, and
 everything the checker creates is removed at the end. Passing does not prove that an image is secure.
 """
 import argparse
@@ -140,13 +140,18 @@ def relation_errors(config, exercise):
     for name, wanted in exercise.get("settings", {}).items():
         errors.extend("%s: %s is not %s" % (name, key, value) for key, value in wanted.items()
                       if setting(services.get(name, {}), key) != str(value))
+    errors.extend("%s is not %s" % (key, value) for key, value in exercise.get("config", {}).items()
+                  if setting(config, key) != str(value))
     return errors
 
 
 def setting(service, key):
-    """Read a key of the resolved service, such as restart or logging.options.max-size, as text."""
+    """Read a key of the resolved configuration, such as restart or ports.0.target, as text."""
     for part in key.split("."):
-        service = service.get(part) if isinstance(service, dict) else None
+        if isinstance(service, list) and part.isdigit():
+            service = service[int(part)] if int(part) < len(service) else None
+        else:
+            service = service.get(part) if isinstance(service, dict) else None
     return str(service)
 
 
@@ -160,15 +165,32 @@ def compose_files(exercise, path):
     return [path.parent / name for name in exercise.get("files", [exercise["file"]])]
 
 
+def variants(exercise):
+    """Other environments of the same exercise, such as tests: each one has its own files and expectations."""
+    return {name: dict(variant, kind="compose", file=exercise["file"])
+            for name, variant in exercise.get("variants", {}).items()}
+
+
 def file_errors(exercise, path):
     if exercise["kind"] == "compose":
         # "files" lists every Compose file in order; the learner may edit only one of them.
-        return compose_errors(load(*compose_files(exercise, path)), exercise)
-    text = path.read_text(encoding="utf-8")
+        errors = compose_errors(load(*compose_files(exercise, path)), exercise)
+        for name, variant in variants(exercise).items():
+            errors.extend("[%s] %s" % (name, error) for error in file_errors(variant, path))
+        return errors
     if exercise["kind"] == "dockerfile":
-        return dockerfile_errors(text, exercise)
-    lines = [line.strip() for line in text.splitlines()]
-    return line_errors([line for line in lines if line and not line.startswith("#")], exercise)
+        errors = dockerfile_errors(path.read_text(encoding="utf-8"), exercise)
+    else:
+        errors = line_errors(plain_lines(path), exercise)
+    # "also" covers a second file that the learner edits, such as .dockerignore.
+    for name, expected in exercise.get("also", {}).items():
+        errors.extend("%s: %s" % (name, error) for error in line_errors(plain_lines(path.parent / name), expected))
+    return errors
+
+
+def plain_lines(path):
+    lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()] if path.is_file() else []
+    return [line for line in lines if line and not line.startswith("#")]
 
 
 def docker(*args, check=True, environment=None):
@@ -247,7 +269,8 @@ def local_password():
 def run_compose(exercise, path):
     """Start the project under a name of its own, check it and remove it.
 
-    Without probes, the check calls the API from this machine. Each probe runs a command in a service.
+    Without probes and steps, the check calls the API from this machine. Each probe runs a command in a
+    service. Each step is a command of Compose, in order, such as replacing a container or a backup.
     """
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
@@ -265,7 +288,11 @@ def run_compose(exercise, path):
             output = docker(*project, "exec", "-T", probe["service"], *probe["command"], environment=environment)
             if output.splitlines() != probe["output"]:
                 errors.append("%s: unexpected output: %s" % (probe["service"], output))
-        if exercise.get("probes"):
+        for step in exercise.get("steps", ()):
+            output = docker(*project, *step["arguments"], environment=environment)
+            if "output" in step and output.splitlines() != step["output"]:
+                errors.append("after %s: unexpected output: %s" % (" ".join(step["arguments"]), output))
+        if exercise.get("probes") or exercise.get("steps"):
             return errors
         # Never send this local request through a proxy.
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -283,17 +310,23 @@ def run_compose(exercise, path):
 
 
 def run_errors(exercise, path):
-    return run_compose(exercise, path) if exercise["kind"] == "compose" else run_image(exercise, path)
+    if exercise["kind"] != "compose":
+        return run_image(exercise, path)
+    errors = run_compose(exercise, path)
+    for name, variant in variants(exercise).items():
+        errors.extend("[%s] %s" % (name, error) for error in run_compose(variant, path))
+    return errors
 
 
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Check the file you repaired in an exercise.")
     parser.add_argument("exercise", help="for example: m00/the-stockyard-project")
     parser.add_argument("--run", action="store_true", help="also build and start it with Docker")
+    parser.add_argument("--answer", action="store_true", help="check the published answer instead of your file")
     options = parser.parse_args(arguments)
     try:
         exercise = read_exercise(options.exercise)
-        path = PRACTICE / options.exercise / "start" / exercise["file"]
+        path = PRACTICE / options.exercise / ("answer" if options.answer else "start") / exercise["file"]
         print("Checking " + path.relative_to(ROOT).as_posix())
         errors = file_errors(exercise, path)
         if options.run and not errors:
