@@ -49,6 +49,8 @@ docker cp --archive orders.txt orders-new:/tmp/orders.txt
 docker start --attach orders-new
 ```
 
+This is what Docker 29.10 does, no matter who owns the copy on your machine. The [documentation](https://docs.docker.com/reference/cli/docker/container/cp/) describes the owner in another way, so another version can behave differently. If the last command shows "Permission denied", the file has the wrong owner, a subject of [Users and File Permissions](../file-permissions/README.md).
+
 It prints `orders: 3`: the two old orders and the new one. The command that would make the loss final is `docker rm orders-old`, run too early. Remove the old container only after you check the new one:
 
 ```bash

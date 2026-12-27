@@ -34,5 +34,6 @@ Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5
 - The commands of M01, M02 and M03 were run, and the outputs shown come from them. PowerShell 7 parsed every command without an error, but did not run them.
 - The checker accepts the 14 new answers, and rejects the 14 starts and the 58 planted defects.
 - The two commands that install from PyPI were run with the network and the certificate of the test machine added to the image. The normal form runs in CI.
+- `docker cp --archive` was tested with copies owned by users 0 and 1000 of the machine. In both cases, the file in the container belonged to the user of the container, which differs from the documentation. The lesson says so.
 
 Not verified: Docker Desktop, WSL, macOS and Windows PowerShell 5.1. The notes about them in the lessons come from the documentation.

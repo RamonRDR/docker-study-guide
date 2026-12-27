@@ -34,5 +34,6 @@ Conferido localmente em 27/12/2026 no Linux, com Docker Engine 29.10.2 e Compose
 - Os comandos do M01, M02 e M03 foram executados, e as saídas mostradas vêm deles. O PowerShell 7 analisou todos os comandos sem erro, mas não os executou.
 - O verificador aceita as 14 respostas novas e recusa os 14 inícios e os 58 defeitos plantados.
 - Os dois comandos que instalam do PyPI foram executados com a rede e o certificado da máquina de teste acrescentados à imagem. A forma normal roda no CI.
+- `docker cp --archive` foi testado com cópias dos usuários 0 e 1000 da máquina. Nos dois casos, o arquivo no container ficou com o usuário do container, o que difere da documentação. A aula avisa.
 
 Não verificado: Docker Desktop, WSL, macOS e Windows PowerShell 5.1. As observações sobre eles nas aulas vêm da documentação.
