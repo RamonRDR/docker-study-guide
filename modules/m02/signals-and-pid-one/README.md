@@ -58,7 +58,7 @@ The program knows how to stop, but nobody told it. In a real service, this is an
 
 ## Common errors
 
-Increasing the time with `docker stop --time 60`: if the signal does not arrive, you only wait more. Using the shell form of `CMD`: the shell can become PID 1 without any script in the project. Reading 137 always as "stopped by force after `docker stop`": it means SIGKILL, which also happens when the memory limit is reached.
+Increasing the time with `docker stop --timeout 60`: if the signal does not arrive, you only wait more. Using the shell form of `CMD`: the shell can become PID 1 without any script in the project. Reading 137 always as "stopped by force after `docker stop`": it means SIGKILL, which also happens when the memory limit is reached.
 
 ## Safety
 

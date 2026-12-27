@@ -240,7 +240,7 @@ Alguém propõe trocar a imagem base de `python:3.12-slim` por `python:3.12-alpi
 
 Primeiro pergunto que problema o tamanho causa. A base é uma camada que todas as nossas imagens compartilham, então cada máquina a baixa uma vez. Se nossos pacotes têm 300 MB, economizar uns 25 MB na base muda pouco, e eu olharia os pacotes primeiro.
 
-Depois olho a compatibilidade. O Alpine usa musl, outra biblioteca C, e o Debian usa glibc. Um pacote com código compilado precisa de uma versão pronta para musl. Se não houver, `pip` tenta compilá-lo, e aí precisamos de um compilador, mais tempo de construção e talvez outro estágio. Um projeto só com pacotes em Python puro não notaria isso.
+Depois olho a compatibilidade. O Alpine usa musl, outra biblioteca C, e o Debian usa glibc. Um pacote com código compilado precisa de uma versão pronta para musl. Se não houver, `pip` tenta compilá-lo, e aí precisamos de um compilador, mais tempo de construção e talvez outra etapa. Um projeto só com pacotes em Python puro não notaria isso.
 
 A imagem menor também tem menos pacotes do sistema, e isso significa menos atualizações para acompanhar. É uma vantagem real. Então eu não diria não em geral. Construiria as duas versões do nosso projeto, rodaria os testes de integração em cada uma e compararia o tamanho final, o tempo de construção e o que quebrou. Se a diferença for pequena, fico com a que a equipe sabe diagnosticar.
 
@@ -259,7 +259,7 @@ A imagem de uma pequena API tem 1,2 GB. Como você encontra a causa e a reduz?
 
 Meço antes de mudar qualquer coisa. `docker history` mostra o tamanho de cada camada e a instrução que a criou.
 
-O que faço depende da linha. Se é a base, talvez alguém tenha usado a imagem completa do Python, e `slim` basta. Se é `COPY . .`, listo os arquivos lá dentro: já vi uma pasta de dados e o histórico do Git em uma imagem. A correção aí é o `.dockerignore`. Se é a instalação, procuro o compilador e as ferramentas de teste e os levo para um estágio de construção, para só o resultado chegar à imagem final. Se um arquivo é criado em um `RUN` e apagado no seguinte, os bytes dele continuam lá, e os dois passos precisam estar na mesma instrução.
+O que faço depende da linha. Se é a base, talvez alguém tenha usado a imagem completa do Python, e `slim` basta. Se é `COPY . .`, listo os arquivos lá dentro: já vi uma pasta de dados e o histórico do Git em uma imagem. A correção aí é o `.dockerignore`. Se é a instalação, procuro o compilador e as ferramentas de teste e os levo para uma etapa de construção, para só o resultado chegar à imagem final. Se um arquivo é criado em um `RUN` e apagado no seguinte, os bytes dele continuam lá, e os dois passos precisam estar na mesma instrução.
 
 Depois de cada mudança, construo, comparo o tamanho e rodo os testes, porque uma imagem pequena que não funciona não é uma melhoria. Paro quando o resto é mesmo necessário. Se os pacotes da API têm 400 MB, essa é uma decisão sobre as dependências, não sobre o Docker.
 
@@ -299,7 +299,7 @@ O risco é testar uma coisa e entregar outra. Os dois arquivos começam iguais, 
 
 Eu proporia uma só imagem, construída uma vez, que recebe de fora o que muda: o endereço do banco, o nível do log, as senhas. A imagem que passou nos testes é a que segue adiante, com o mesmo digest. No Compose, a parte comum fica em `compose.yaml`, e um segundo arquivo pequeno tem só o que o desenvolvimento precisa, como um bind mount com o código e a recarga automática.
 
-Quem desenvolve pode precisar de ferramentas de teste que não quero em produção. Para isso, eu usaria um só Dockerfile com dois estágios da mesma base e com o mesmo lock de pacotes. Os testes da entrega ainda rodam no estágio final. Eu também olharia a configuração resolvida com `docker compose config`, porque uma configuração de desenvolvimento esquecida passa a ser o acidente mais provável.
+Quem desenvolve pode precisar de ferramentas de teste que não quero em produção. Para isso, eu usaria um só Dockerfile com duas etapas da mesma base e com o mesmo lock de pacotes. Os testes da entrega ainda rodam na etapa final. Eu também olharia a configuração resolvida com `docker compose config`, porque uma configuração de desenvolvimento esquecida passa a ser o acidente mais provável.
 
 **Rubrica.** Dê a cada linha 0 (ausente), 1 (em parte) ou 2 (clara, com um motivo ou um exemplo).
 

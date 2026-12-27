@@ -48,7 +48,7 @@ As linhas que faltam são `COPY app ./app` e `USER 10001:10001`. A solução com
 - Sem `COPY`, a imagem é construída, mas não tem o programa. O container pararia na hora com "No module named 'app'".
 - Sem `USER`, a imagem é construída e `docker run` inicia a API normalmente, e esse é o perigo: o programa roda como root, e nada avisa você.
 
-`USER` vem depois de `RUN mkdir`, porque criar uma pasta na raiz do sistema exige root. O verificador aceita `COPY` em qualquer posição do estágio final; a solução mostra a ordem usual.
+`USER` vem depois de `RUN mkdir`, porque criar uma pasta na raiz do sistema exige root. O verificador aceita `COPY` em qualquer posição da etapa final; a solução mostra a ordem usual.
 
 [Voltar para a aula](../the-stockyard-project/README.pt-BR.md)
 
