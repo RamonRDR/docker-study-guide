@@ -31,7 +31,8 @@ def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
     answers = ["modules/m%02d/answers/README" % number for number in range(9)]
-    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff"] + answers + [
+    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff", "docs/curriculum",
+                 "docs/assets/learning-hub/README"] + answers + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:
@@ -45,6 +46,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "schemas/curriculum-manifest.schema.json",
                   "practice/check.py", "scripts/practice_contract.py",
                   "integration/contract.json", "scripts/consumer.py",
+                  "scripts/presentation.py", "scripts/validate_assets.py",
+                  "docs/assets/provenance.json",
                   "stockyard/Dockerfile", "stockyard/.dockerignore",
                   "stockyard/compose.yaml", "stockyard/app/server.py")
 # ADR-0003: base images are always pinned by tag and digest.
