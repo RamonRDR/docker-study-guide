@@ -1,0 +1,108 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "shop",
+    "quotes",
+    "ledger"
+  ],
+  "volumes": [],
+  "mounts": {},
+  "published": {
+    "shop": 8080
+  },
+  "internal": [
+    "pricing",
+    "books"
+  ],
+  "networks": {
+    "shop": [
+      "street",
+      "pricing"
+    ],
+    "quotes": [
+      "pricing",
+      "books"
+    ],
+    "ledger": [
+      "books"
+    ]
+  },
+  "probes": [
+    {
+      "service": "shop",
+      "command": [
+        "python",
+        "-c",
+        "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8080').read().decode())"
+      ],
+      "output": [
+        "shop > quotes > ledger"
+      ]
+    },
+    {
+      "service": "shop",
+      "command": [
+        "python",
+        "-c",
+        "import socket\ntry:\n    socket.gethostbyname('ledger')\n    print('found')\nexcept OSError:\n    print('unknown')"
+      ],
+      "output": [
+        "unknown"
+      ]
+    },
+    {
+      "service": "ledger",
+      "command": [
+        "python",
+        "-c",
+        "import socket\ntry:\n    socket.gethostbyname('shop')\n    print('found')\nexcept OSError:\n    print('unknown')"
+      ],
+      "output": [
+        "unknown"
+      ]
+    }
+  ],
+  "startErrors": [
+    "ledger: this service must not publish a port",
+    "network pricing: not internal",
+    "network books: not internal",
+    "shop: networks are default, not pricing, street",
+    "quotes: networks are default, not books, pricing",
+    "ledger: networks are default, not books"
+  ],
+  "defects": [
+    {
+      "name": "shop in the network of the ledger",
+      "find": "      - street\n      - pricing\n",
+      "replace": "      - street\n      - pricing\n      - books\n",
+      "errors": [
+        "shop: networks are books, pricing, street, not pricing, street"
+      ]
+    },
+    {
+      "name": "ledger beside the shop",
+      "find": "      ROLE: ledger\n    networks:\n      - books\n",
+      "replace": "      ROLE: ledger\n    networks:\n      - pricing\n",
+      "errors": [
+        "ledger: networks are pricing, not books"
+      ]
+    },
+    {
+      "name": "network of the books open to the outside",
+      "find": "  books:\n    internal: true\n",
+      "replace": "  books:\n",
+      "errors": [
+        "network books: not internal"
+      ]
+    },
+    {
+      "name": "ledger with a port on the machine",
+      "find": "      ROLE: ledger\n",
+      "replace": "      ROLE: ledger\n    ports:\n      - \"127.0.0.1:9100:8080\"\n",
+      "errors": [
+        "ledger: this service must not publish a port"
+      ]
+    }
+  ]
+}

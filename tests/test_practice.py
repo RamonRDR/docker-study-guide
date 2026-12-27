@@ -5,8 +5,10 @@ import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
-from practice.check import ROOT, compose_errors, dockerfile_errors, instructions, line_errors, main, read_exercise
+from practice.check import (ROOT, compose_errors, dockerfile_errors, file_errors, instructions, line_errors, main,
+                            read_exercise, relation_errors, run_errors)
 from scripts.practice_contract import contract_errors, names
 from tests.test_compose_contract import VALID
 
@@ -152,6 +154,40 @@ class CommandTests(unittest.TestCase):
         with redirect_stdout(output):
             self.assertTrue(main(["m00/the-stockyard-project"]))
         self.assertIn("Result: 2 problem(s).", output.getvalue())
+
+
+class ProjectOptionTests(unittest.TestCase):
+    def test_config_and_lists(self):
+        config = copy.deepcopy(VALID)
+        config["name"] = "shop"
+        config["services"]["api"]["ports"] = [{"target": 8080, "host_ip": "127.0.0.1"}]
+        self.assertEqual(relation_errors(config, {"config": {"name": "shop", "services.api.ports.0.target": "8080"}}), [])
+        self.assertEqual(relation_errors(config, {"config": {"name": "tests", "services.api.ports.5": "1"}}),
+                         ["name is not tests", "services.api.ports.5 is not 1"])
+
+    def test_a_second_file_is_checked(self):
+        exercise = {"kind": "dockerfile", "file": "Dockerfile", "also": {".dockerignore": {"required": [".env"]}}}
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "Dockerfile"
+            path.write_text(GOOD, encoding="utf-8")
+            self.assertEqual(file_errors(exercise, path), [".dockerignore: missing instruction: .env"])
+            (Path(folder) / ".dockerignore").write_text("# private\n.env\n", encoding="utf-8")
+            self.assertEqual(file_errors(exercise, path), [])
+
+    def test_each_variant_has_its_own_expectations(self):
+        exercise = {"kind": "compose", "file": "compose.yaml", "files": ["compose.yaml"],
+                    "variants": {"test": {"files": ["compose.yaml", "test.yaml"], "published": {}}}}
+        with mock.patch("practice.check.load", return_value=copy.deepcopy(VALID)):
+            self.assertEqual(file_errors(exercise, Path("compose.yaml")),
+                             ["[test] api: this service must not publish a port"])
+
+    def test_steps_run_in_order_and_compare_the_output(self):
+        exercise = {"kind": "compose", "file": "compose.yaml", "steps": [
+            {"arguments": ["up", "--force-recreate"]}, {"arguments": ["exec", "api", "id"], "output": ["10001"]}]}
+        with mock.patch("practice.check.load", return_value={"services": {}}), \
+                mock.patch("practice.check.docker", return_value="0") as docker:
+            self.assertEqual(run_errors(exercise, Path("compose.yaml")), ["after exec api id: unexpected output: 0"])
+        self.assertEqual([call[0][5:7] for call in docker.call_args_list][1:3], [("up", "--force-recreate"), ("exec", "api")])
 
 
 if __name__ == "__main__":

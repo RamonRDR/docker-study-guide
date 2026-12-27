@@ -1,0 +1,6 @@
+# Unfinished pages stay out at any depth; this example is published on purpose.
+**/*.draft
+!site/example.draft
+# Private folders and exported orders, wherever they are.
+**/private
+**/*.csv

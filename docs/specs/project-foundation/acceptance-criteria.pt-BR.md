@@ -56,6 +56,17 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-05.03 · O verificador aceita cada resposta, com e sem `--run`, e recusa o início e todos os defeitos plantados
 - [x] AC-05.04 · 100 registros de referência em 12 categorias, com o mesmo código nos três idiomas e um link para uma aula publicada e para a documentação oficial
 - [x] AC-05.05 · Os testes falham quando um registro perde um campo, ou quando um exemplo abre uma porta para outras máquinas ou usa o modo privilegiado
-- [ ] AC-05.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-05.07 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-05.08 · Squash autorizado e conferência da main depois do merge
+- [x] AC-05.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-05.07 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-05.08 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Oito projetos com soluções nos três idiomas: três Junior, três Mid-level e dois Senior
+- [x] AC-06.02 · 36 quizzes, 12 desafios, 24 perguntas e três entrevistas simuladas de 30, 45 e 60 minutos, cada um com a sua resposta
+- [x] AC-06.03 · O verificador aceita a resposta de cada projeto e desafio, com e sem `--run`, e recusa o início e todos os defeitos plantados
+- [x] AC-06.04 · As páginas das avaliações são iguais aos dados, e os quizzes sobre a saída do Docker são provados com containers de verdade
+- [x] AC-06.05 · Os testes falham quando falta uma contagem, um idioma, uma resposta ou um link para uma aula
+- [ ] AC-06.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-06.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-06.08 · Squash autorizado e conferência da main depois do merge

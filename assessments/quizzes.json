@@ -1,0 +1,1689 @@
+{
+  "schemaVersion": 1,
+  "quizzes": [
+    {
+      "id": "quiz-junior-01",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m00.why-containers"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A program needs a function that exists only in recent Linux kernels. The server has an old kernel, so a colleague builds an image from a newer Linux distribution and runs it there. What happens?",
+        "pt-BR": "Um programa precisa de uma função que só existe em kernels Linux recentes. O servidor tem um kernel antigo, então um colega cria uma imagem a partir de uma distribuição Linux mais nova e a executa ali. O que acontece?",
+        "es": "Un programa necesita una función que solo existe en kernels de Linux recientes. El servidor tiene un kernel antiguo, así que un colega crea una imagen a partir de una distribución de Linux más nueva y la ejecuta allí. ¿Qué ocurre?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It works, because the image brings the kernel of its own distribution",
+            "pt-BR": "Funciona, porque a imagem traz o kernel da própria distribuição",
+            "es": "Funciona, porque la imagen trae el kernel de su propia distribución"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It still fails, because the container uses the kernel of the server",
+            "pt-BR": "Continua falhando, porque o container usa o kernel do servidor",
+            "es": "Sigue fallando, porque el contenedor usa el kernel del servidor"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It works, because the engine updates the kernel when it pulls the image",
+            "pt-BR": "Funciona, porque a engine atualiza o kernel quando baixa a imagem",
+            "es": "Funciona, porque la engine actualiza el kernel al descargar la imagen"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It fails until the container receives permission to load its own kernel",
+            "pt-BR": "Falha até o container receber permissão para carregar o próprio kernel",
+            "es": "Falla hasta que el contenedor recibe permiso para cargar su propio kernel"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "It still fails. The image brings the files of the distribution, and the container uses the kernel of the server. The function would need another machine or virtual machine with a newer kernel. It is not a question of permissions: a container without limits would still find the same old kernel.",
+        "pt-BR": "Continua falhando. A imagem traz os arquivos da distribuição, e o container usa o kernel do servidor. A função pediria outra máquina, ou uma máquina virtual, com um kernel mais novo. Não é uma questão de permissões: um container sem limites encontraria o mesmo kernel antigo.",
+        "es": "Sigue fallando. La imagen trae los archivos de la distribución, y el contenedor usa el kernel del servidor. La función pediría otro equipo, o una máquina virtual, con un kernel más nuevo. No es cuestión de permisos: un contenedor sin límites encontraría el mismo kernel antiguo."
+      }
+    },
+    {
+      "id": "quiz-junior-02",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m01.image-and-container",
+        "m01.layers"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "An image takes 200 MB on the disk. You create three containers from it, and each one writes a new file of 5 MB in its own `/tmp`, with no mount. About how much disk do the image and the three containers use together?",
+        "pt-BR": "Uma imagem ocupa 200 MB no disco. Você cria três containers a partir dela, e cada um grava um arquivo novo de 5 MB no próprio `/tmp`, sem nenhuma montagem. Quanto disco a imagem e os três containers usam juntos, aproximadamente?",
+        "es": "Una imagen ocupa 200 MB en el disco. Creas tres contenedores a partir de ella, y cada uno escribe un archivo nuevo de 5 MB en su propio `/tmp`, sin ningún montaje. ¿Cuánto disco usan juntos la imagen y los tres contenedores, aproximadamente?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "200 MB, because the new files replace free space of the image",
+            "pt-BR": "200 MB, porque os arquivos novos ocupam espaço livre da imagem",
+            "es": "200 MB, porque los archivos nuevos ocupan espacio libre de la imagen"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "205 MB, because the three containers share one writable layer",
+            "pt-BR": "205 MB, porque os três containers dividem uma camada gravável",
+            "es": "205 MB, porque los tres contenedores comparten una capa de escritura"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "215 MB, because only the writable layers are separate",
+            "pt-BR": "215 MB, porque só as camadas graváveis são separadas",
+            "es": "215 MB, porque solo las capas de escritura son separadas"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "615 MB, because each container has a copy of the image",
+            "pt-BR": "615 MB, porque cada container tem uma cópia da imagem",
+            "es": "615 MB, porque cada contenedor tiene una copia de la imagen"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "The three containers read the same 200 MB of the image, which exists once. Only the writable layers are separate, so you add 5 MB for each one: 215 MB. A container is not a full copy of the image, so 615 MB is too much. The files do not go into the image or into a common layer either, so the three files all count.",
+        "pt-BR": "Os três containers leem os mesmos 200 MB da imagem, que existe uma vez só. Apenas as camadas graváveis são separadas, então você soma 5 MB para cada uma: 215 MB. Um container não é uma cópia completa da imagem, por isso 615 MB é demais. Os arquivos também não vão para a imagem nem para uma camada comum, então os três contam.",
+        "es": "Los tres contenedores leen los mismos 200 MB de la imagen, que existe una sola vez. Solo las capas de escritura son separadas, así que sumas 5 MB por cada una: 215 MB. Un contenedor no es una copia completa de la imagen, por eso 615 MB es demasiado. Los archivos tampoco van a la imagen ni a una capa común, así que los tres cuentan."
+      }
+    },
+    {
+      "id": "quiz-junior-03",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m03.ephemeral-data",
+        "m01.container-lifecycle"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "A container has no mounts and writes `/tmp/report.csv`. You run `docker stop` and later `docker start` on this same container. The file is still there.",
+        "pt-BR": "Um container não tem montagens e grava `/tmp/report.csv`. Você executa `docker stop` e, mais tarde, `docker start` nesse mesmo container. O arquivo continua lá.",
+        "es": "Un contenedor no tiene montajes y escribe `/tmp/report.csv`. Ejecutas `docker stop` y, más tarde, `docker start` en ese mismo contenedor. El archivo sigue ahí."
+      },
+      "answer": true,
+      "explanation": {
+        "en": "The file is in the writable layer, which lives as long as the container. Stopping ends the process and removes nothing. What deletes the file is `docker rm`, and a new container from the same image would not have it. The answer would be different with a `tmpfs` at `/tmp`, which is emptied at each stop.",
+        "pt-BR": "O arquivo está na camada gravável, que vive enquanto o container existir. Parar encerra o processo e não remove nada. Quem apaga o arquivo é `docker rm`, e um container novo da mesma imagem não o teria. A resposta seria outra com um `tmpfs` em `/tmp`, que é esvaziado a cada parada.",
+        "es": "El archivo está en la capa de escritura, que vive mientras exista el contenedor. Detener termina el proceso y no elimina nada. Lo que borra el archivo es `docker rm`, y un contenedor nuevo de la misma imagen no lo tendría. La respuesta sería otra con un `tmpfs` en `/tmp`, que se vacía en cada parada."
+      }
+    },
+    {
+      "id": "quiz-junior-04",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.cmd-and-entrypoint"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "This image is built with the tag `order-note:1`. What does `docker run --rm --cap-drop ALL order-note:1 shipped today` print?",
+        "pt-BR": "Esta imagem é construída com a tag `order-note:1`. O que `docker run --rm --cap-drop ALL order-note:1 shipped today` mostra?",
+        "es": "Esta imagen se construye con la etiqueta `order-note:1`. ¿Qué muestra `docker run --rm --cap-drop ALL order-note:1 shipped today`?"
+      },
+      "code": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nUSER 10001:10001\nENTRYPOINT [\"echo\", \"order\"]\nCMD [\"pending\"]",
+      "language": "dockerfile",
+      "answer": "order shipped today",
+      "explanation": {
+        "en": "What comes after the image name replaces `CMD` and is added to `ENTRYPOINT`. So `pending` disappears, and the container runs `echo order shipped today`. Without arguments, it would print `order pending`.",
+        "pt-BR": "O que vem depois do nome da imagem substitui o `CMD` e é somado ao `ENTRYPOINT`. Assim, `pending` desaparece, e o container executa `echo order shipped today`. Sem argumentos, ele mostraria `order pending`.",
+        "es": "Lo que va después del nombre de la imagen reemplaza el `CMD` y se añade al `ENTRYPOINT`. Así, `pending` desaparece, y el contenedor ejecuta `echo order shipped today`. Sin argumentos, mostraría `order pending`."
+      },
+      "check": {
+        "dockerfile": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nUSER 10001:10001\nENTRYPOINT [\"echo\", \"order\"]\nCMD [\"pending\"]\n",
+        "arguments": [
+          "shipped",
+          "today"
+        ],
+        "output": "order shipped today"
+      }
+    },
+    {
+      "id": "quiz-junior-05",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.first-dockerfile"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "You build this image on Monday. On Tuesday and on Wednesday, you start a new container from it, without building again. What do the two containers print?",
+        "pt-BR": "Você constrói esta imagem na segunda-feira. Na terça e na quarta, inicia um container novo a partir dela, sem construir de novo. O que os dois containers mostram?",
+        "es": "Construyes esta imagen el lunes. El martes y el miércoles inicias un contenedor nuevo a partir de ella, sin volver a construir. ¿Qué muestran los dos contenedores?"
+      },
+      "code": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nRUN date +%A > /srv/day.txt\nUSER 10001:10001\nCMD [\"cat\", \"/srv/day.txt\"]",
+      "language": "dockerfile",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Both print Monday, the day when the image was built",
+            "pt-BR": "Os dois mostram segunda-feira, o dia do build da imagem",
+            "es": "Los dos muestran el lunes, el día en que se construyó la imagen"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One prints Tuesday and the other one prints Wednesday",
+            "pt-BR": "Um mostra terça-feira, e o outro mostra quarta-feira",
+            "es": "Uno muestra el martes y el otro muestra el miércoles"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both print Tuesday, the day when the first container started",
+            "pt-BR": "Os dois mostram terça-feira, o dia do início do primeiro container",
+            "es": "Los dos muestran el martes, el día en que se inició el primer contenedor"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing, because the file of `RUN` is deleted after the build",
+            "pt-BR": "Nada, porque o arquivo do `RUN` é apagado depois do build",
+            "es": "Nada, porque el archivo de `RUN` se borra después del build"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "`RUN` works once, during the build, and its result is saved in the image. `CMD` works at each start, but here it only shows the saved file, so both containers print Monday. To see the current day, `date` itself would have to be the command of the container.",
+        "pt-BR": "`RUN` age uma vez, durante o build, e o resultado fica guardado na imagem. `CMD` age a cada início, mas aqui só mostra o arquivo guardado, então os dois containers mostram segunda-feira. Para ver o dia atual, o próprio `date` teria de ser o comando do container.",
+        "es": "`RUN` actúa una vez, durante el build, y su resultado queda guardado en la imagen. `CMD` actúa en cada inicio, pero aquí solo muestra el archivo guardado, así que los dos contenedores muestran el lunes. Para ver el día actual, el propio `date` tendría que ser el comando del contenedor."
+      }
+    },
+    {
+      "id": "quiz-junior-06",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m04.publishing-ports",
+        "m00.running-stockyard"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The program in this service listens on `0.0.0.0:5000` inside the container. Which address do you open in the browser of the same machine?",
+        "pt-BR": "O programa deste serviço escuta em `0.0.0.0:5000` dentro do container. Qual endereço você abre no navegador da mesma máquina?",
+        "es": "El programa de este servicio escucha en `0.0.0.0:5000` dentro del contenedor. ¿Qué dirección abres en el navegador del mismo equipo?"
+      },
+      "code": "services:\n  desk:\n    image: returns-desk:1\n    ports:\n      - \"127.0.0.1:9000:5000\"",
+      "language": "yaml",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`http://127.0.0.1:5000`",
+            "pt-BR": "`http://127.0.0.1:5000`",
+            "es": "`http://127.0.0.1:5000`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`http://desk:5000`",
+            "pt-BR": "`http://desk:5000`",
+            "es": "`http://desk:5000`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`http://desk:9000`",
+            "pt-BR": "`http://desk:9000`",
+            "es": "`http://desk:9000`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`http://127.0.0.1:9000`",
+            "pt-BR": "`http://127.0.0.1:9000`",
+            "es": "`http://127.0.0.1:9000`"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "In `127.0.0.1:9000:5000`, the parts are the address of the machine, the port of the machine and the port of the container. The browser is on the machine, so it uses 9000. Port 5000 exists only inside the container. The name `desk` works for other containers of the project, not for the browser.",
+        "pt-BR": "Em `127.0.0.1:9000:5000`, as partes são o endereço da máquina, a porta da máquina e a porta do container. O navegador está na máquina, então usa 9000. A porta 5000 só existe dentro do container. O nome `desk` funciona para outros containers do projeto, não para o navegador.",
+        "es": "En `127.0.0.1:9000:5000`, las partes son la dirección del equipo, el puerto del equipo y el puerto del contenedor. El navegador está en el equipo, así que usa 9000. El puerto 5000 solo existe dentro del contenedor. El nombre `desk` funciona para otros contenedores del proyecto, no para el navegador."
+      },
+      "check": {
+        "compose": "services:\n  desk:\n    image: returns-desk:1\n    ports:\n      - \"127.0.0.1:9000:5000\"\n",
+        "key": "services.desk.ports.0.published",
+        "output": "9000"
+      }
+    },
+    {
+      "id": "quiz-junior-07",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m05.compose-commands",
+        "m00.daily-cleanup"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "You finished the work of the week. You want to remove the containers and the network of one Compose project, and keep its images and the data in its named volume. Which command do you use in the folder of the project?",
+        "pt-BR": "Você terminou o trabalho da semana. Quer remover os containers e a rede de um projeto do Compose, e manter as imagens e os dados do volume nomeado. Qual comando você usa na pasta do projeto?",
+        "es": "Terminaste el trabajo de la semana. Quieres eliminar los contenedores y la red de un proyecto de Compose, y conservar sus imágenes y los datos de su volumen con nombre. ¿Qué comando usas en la carpeta del proyecto?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`docker compose stop`",
+            "pt-BR": "`docker compose stop`",
+            "es": "`docker compose stop`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`docker compose down`",
+            "pt-BR": "`docker compose down`",
+            "es": "`docker compose down`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`docker compose down --volumes`",
+            "pt-BR": "`docker compose down --volumes`",
+            "es": "`docker compose down --volumes`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`docker system prune`",
+            "pt-BR": "`docker system prune`",
+            "es": "`docker system prune`"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "`docker compose down` removes the containers and networks of this project and keeps the images and the named volumes. `docker compose stop` ends the processes but removes nothing. With `--volumes`, the data would be deleted too. `docker system prune` would reach the stopped containers of every other project on the machine.",
+        "pt-BR": "`docker compose down` remove os containers e as redes deste projeto e mantém as imagens e os volumes nomeados. `docker compose stop` encerra os processos, mas não remove nada. Com `--volumes`, os dados também seriam apagados. `docker system prune` atingiria os containers parados de todos os outros projetos da máquina.",
+        "es": "`docker compose down` elimina los contenedores y las redes de este proyecto y conserva las imágenes y los volúmenes con nombre. `docker compose stop` termina los procesos, pero no elimina nada. Con `--volumes`, también se borrarían los datos. `docker system prune` alcanzaría los contenedores detenidos de todos los demás proyectos del equipo."
+      }
+    },
+    {
+      "id": "quiz-junior-08",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.first-compose-file",
+        "m03.named-volumes"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "You start this project for the first time. Which name does `docker volume ls` show for its volume?",
+        "pt-BR": "Você inicia este projeto pela primeira vez. Qual nome `docker volume ls` mostra para o volume dele?",
+        "es": "Inicias este proyecto por primera vez. ¿Qué nombre muestra `docker volume ls` para su volumen?"
+      },
+      "code": "name: depot\n\nservices:\n  counter:\n    image: depot-counter:1\n    volumes:\n      - stock:/data\n\nvolumes:\n  stock:",
+      "language": "yaml",
+      "answer": "depot_stock",
+      "explanation": {
+        "en": "Compose joins the name of the project, `depot`, and the name of the volume in the file, `stock`, with an underscore. This keeps the data of two projects apart, even when both call their volume `stock`. The name of the service does not take part.",
+        "pt-BR": "O Compose junta o nome do projeto, `depot`, e o nome do volume no arquivo, `stock`, com um sublinhado. Isso mantém separados os dados de dois projetos, mesmo quando os dois chamam o volume de `stock`. O nome do serviço não participa.",
+        "es": "Compose une el nombre del proyecto, `depot`, y el nombre del volumen en el archivo, `stock`, con un guion bajo. Esto mantiene separados los datos de dos proyectos, aunque los dos llamen `stock` a su volumen. El nombre del servicio no participa."
+      },
+      "check": {
+        "compose": "name: depot\n\nservices:\n  counter:\n    image: depot-counter:1\n    volumes:\n      - stock:/data\n\nvolumes:\n  stock:\n",
+        "key": "volumes.stock.name",
+        "output": "depot_stock"
+      }
+    },
+    {
+      "id": "quiz-junior-09",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.named-volumes"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Two containers are running, and both mount the named volume `labels` at `/labels`, with the same user. The first one writes `/labels/today.txt`. What does the second one find at that path?",
+        "pt-BR": "Dois containers estão em execução, e os dois montam o volume nomeado `labels` em `/labels`, com o mesmo usuário. O primeiro grava `/labels/today.txt`. O que o segundo encontra nesse caminho?",
+        "es": "Hay dos contenedores en ejecución, y los dos montan el volumen con nombre `labels` en `/labels`, con el mismo usuario. El primero escribe `/labels/today.txt`. ¿Qué encuentra el segundo en esa ruta?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nothing, because each container has its own copy of the volume",
+            "pt-BR": "Nada, porque cada container tem a própria cópia do volume",
+            "es": "Nada, porque cada contenedor tiene su propia copia del volumen"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing until it restarts, because mounts are read at the start",
+            "pt-BR": "Nada até reiniciar, porque as montagens são lidas no início",
+            "es": "Nada hasta que se reinicia, porque los montajes se leen al inicio"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An error, because the first container has reserved the volume",
+            "pt-BR": "Um erro, porque o primeiro container reservou o volume",
+            "es": "Un error, porque el primer contenedor reservó el volumen"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The new file, because both containers see the same folder",
+            "pt-BR": "O arquivo novo, porque os dois containers veem a mesma pasta",
+            "es": "El archivo nuevo, porque los dos contenedores ven la misma carpeta"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "A named volume is one folder kept by the engine, and both containers see that same folder. The file appears at once, without a restart. Containers do not receive their own copy: only the writable layer is private. The engine does not reserve the volume for one container either, so the programs must agree on who writes what.",
+        "pt-BR": "Um volume nomeado é uma única pasta mantida pela engine, e os dois containers veem essa mesma pasta. O arquivo aparece na hora, sem reiniciar. Os containers não recebem uma cópia própria: só a camada gravável é privada. A engine também não reserva o volume para um container, então os programas precisam combinar quem grava o quê.",
+        "es": "Un volumen con nombre es una sola carpeta que mantiene la engine, y los dos contenedores ven esa misma carpeta. El archivo aparece de inmediato, sin reiniciar. Los contenedores no reciben una copia propia: solo la capa de escritura es privada. La engine tampoco reserva el volumen para un contenedor, así que los programas deben acordar quién escribe qué."
+      }
+    },
+    {
+      "id": "quiz-junior-10",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m00.client-and-engine"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "The engine is stopped on your machine. `docker image ls` still lists your images, because the client keeps that list.",
+        "pt-BR": "A engine está parada na sua máquina. `docker image ls` ainda lista as suas imagens, porque o cliente guarda essa lista.",
+        "es": "La engine está detenida en tu equipo. `docker image ls` todavía lista tus imágenes, porque el cliente guarda esa lista."
+      },
+      "answer": false,
+      "explanation": {
+        "en": "The client only sends requests and shows answers. The images, containers, networks and volumes belong to the engine, so the command fails with \"Cannot connect to the Docker daemon\". The images are not lost: they appear again when the engine starts. A command such as `docker --version` works without the engine, because it asks only the client.",
+        "pt-BR": "O cliente só envia pedidos e mostra respostas. As imagens, os containers, as redes e os volumes pertencem à engine, então o comando falha com \"Cannot connect to the Docker daemon\". As imagens não se perderam: elas voltam a aparecer quando a engine inicia. Um comando como `docker --version` funciona sem a engine, porque pergunta só ao cliente.",
+        "es": "El cliente solo envía peticiones y muestra respuestas. Las imágenes, los contenedores, las redes y los volúmenes pertenecen a la engine, así que el comando falla con \"Cannot connect to the Docker daemon\". Las imágenes no se perdieron: vuelven a aparecer cuando la engine se inicia. Un comando como `docker --version` funciona sin la engine, porque solo pregunta al cliente."
+      }
+    },
+    {
+      "id": "quiz-junior-11",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.exit-codes-and-states",
+        "m01.foreground-and-detached"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Two tasks run every night. This is the output of `docker ps --all` in the morning, without some columns. What do you do first?",
+        "pt-BR": "Duas tarefas são executadas toda noite. Esta é a saída de `docker ps --all` pela manhã, sem algumas colunas. O que você faz primeiro?",
+        "es": "Cada noche se ejecutan dos tareas. Esta es la salida de `docker ps --all` por la mañana, sin algunas columnas. ¿Qué haces primero?"
+      },
+      "code": "STATUS                   NAMES\nExited (0) 5 hours ago   night-import\nExited (1) 5 hours ago   night-labels",
+      "language": "text",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Run `docker logs night-labels`, because this task reported an error",
+            "pt-BR": "Executar `docker logs night-labels`, porque essa tarefa informou um erro",
+            "es": "Ejecutar `docker logs night-labels`, porque esa tarea informó de un error"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Run `docker logs night-import`, because a stopped container has failed",
+            "pt-BR": "Executar `docker logs night-import`, porque um container parado falhou",
+            "es": "Ejecutar `docker logs night-import`, porque un contenedor detenido falló"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Run `docker exec night-labels ls`, to look at the files of the failed task",
+            "pt-BR": "Executar `docker exec night-labels ls`, para ver os arquivos da tarefa que falhou",
+            "es": "Ejecutar `docker exec night-labels ls`, para ver los archivos de la tarea que falló"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Run `docker rm night-labels`, so that the next night starts without the error",
+            "pt-BR": "Executar `docker rm night-labels`, para a próxima noite começar sem o erro",
+            "es": "Ejecutar `docker rm night-labels`, para que la próxima noche empiece sin el error"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Code 1 says that the program of `night-labels` reported an error, and its message is in the log, which stays while the container exists. `night-import` ended with 0, so being stopped is its normal end. `docker exec` needs a running container. Removing the container would delete the log before you read it.",
+        "pt-BR": "O código 1 diz que o programa de `night-labels` informou um erro, e a mensagem está no log, que fica enquanto o container existir. `night-import` terminou com 0, então estar parado é o fim normal dele. `docker exec` precisa de um container em execução. Remover o container apagaria o log antes de você ler.",
+        "es": "El código 1 dice que el programa de `night-labels` informó de un error, y su mensaje está en el log, que se conserva mientras exista el contenedor. `night-import` terminó con 0, así que estar detenido es su final normal. `docker exec` necesita un contenedor en ejecución. Eliminar el contenedor borraría el log antes de que lo leas."
+      }
+    },
+    {
+      "id": "quiz-junior-12",
+      "seniority": "junior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.what-containers-isolate",
+        "m07.running-without-root"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "An image has no `USER`. A colleague says: \"the program is root only inside the container, so it is not the root of the machine\". Which answer is correct for Docker Engine on Linux with its default settings?",
+        "pt-BR": "Uma imagem não tem `USER`. Um colega diz: \"o programa é root só dentro do container, então não é o root da máquina\". Qual resposta é correta para a Docker Engine no Linux, com a configuração padrão?",
+        "es": "Una imagen no tiene `USER`. Un colega dice: \"el programa es root solo dentro del contenedor, así que no es el root del equipo\". ¿Qué respuesta es correcta para Docker Engine en Linux, con la configuración por defecto?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Correct: Docker gives another number to root in each container",
+            "pt-BR": "Certo: o Docker dá outro número ao root em cada container",
+            "es": "Correcto: Docker da otro número a root en cada contenedor"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Correct: without `USER`, Docker chooses a regular user",
+            "pt-BR": "Certo: sem `USER`, o Docker escolhe um usuário comum",
+            "es": "Correcto: sin `USER`, Docker elige un usuario normal"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wrong: it is user 0 on both sides, with a limited view",
+            "pt-BR": "Errado: é o usuário 0 nos dois lados, com uma visão limitada",
+            "es": "Incorrecto: es el usuario 0 en los dos lados, con una vista limitada"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Wrong: it can already read every file of the machine",
+            "pt-BR": "Errado: ele já consegue ler todos os arquivos da máquina",
+            "es": "Incorrecto: ya puede leer todos los archivos del equipo"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "The numbers of the users are shared with the machine, and root is number 0 in both. The container limits what this user sees and can ask for, so it does not control the machine from the start. But if the isolation fails, the program arrives with number 0. A regular user, such as `USER 10001:10001`, reduces what the same flaw can do.",
+        "pt-BR": "Os números dos usuários são os mesmos da máquina, e root é o número 0 nos dois lados. O container limita o que esse usuário vê e pode pedir, então ele não controla a máquina desde o início. Mas, se o isolamento falhar, o programa chega com o número 0. Um usuário comum, como `USER 10001:10001`, reduz o que a mesma falha pode fazer.",
+        "es": "Los números de los usuarios son los mismos del equipo, y root es el número 0 en los dos lados. El contenedor limita lo que ese usuario ve y puede pedir, así que no controla el equipo desde el inicio. Pero, si el aislamiento falla, el programa llega con el número 0. Un usuario normal, como `USER 10001:10001`, reduce lo que puede hacer el mismo fallo."
+      }
+    },
+    {
+      "id": "quiz-mid-01",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.layer-cache",
+        "m02.build-context"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This image was built once. The project also has a `tests` folder, and nothing refuses it in `.dockerignore`. You change only one file in `tests` and build again on the same machine. Which steps run again?",
+        "pt-BR": "Esta imagem foi construída uma vez. O projeto também tem uma pasta `tests`, e nada a recusa no `.dockerignore`. Você muda só um arquivo em `tests` e constrói de novo na mesma máquina. Quais etapas são executadas de novo?",
+        "es": "Esta imagen se construyó una vez. El proyecto también tiene una carpeta `tests`, y nada la rechaza en `.dockerignore`. Cambias solo un archivo de `tests` y construyes de nuevo en el mismo equipo. ¿Qué pasos se ejecutan otra vez?"
+      },
+      "code": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nWORKDIR /srv\nCOPY requirements.txt ./\nRUN pip install --no-cache-dir --require-hashes --requirement requirements.txt\nCOPY app ./app\nRUN python -m compileall -q app\nUSER 10001:10001\nCMD [\"python\", \"-m\", \"app.main\"]",
+      "language": "dockerfile",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "All of them, because the build context has changed",
+            "pt-BR": "Todas, porque o contexto do build mudou",
+            "es": "Todos, porque el contexto de build cambió"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "None, because no instruction copies the file that changed",
+            "pt-BR": "Nenhuma, porque nenhuma instrução copia o arquivo que mudou",
+            "es": "Ninguno, porque ninguna instrucción copia el archivo que cambió"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The two `RUN` steps, because a `RUN` is never reused",
+            "pt-BR": "As duas etapas `RUN`, porque um `RUN` nunca é reaproveitado",
+            "es": "Los dos pasos `RUN`, porque un `RUN` nunca se reutiliza"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "From `COPY app ./app` on, because the code of the project changed",
+            "pt-BR": "A partir de `COPY app ./app`, porque o código do projeto mudou",
+            "es": "Desde `COPY app ./app`, porque cambió el código del proyecto"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "The cache looks at the files that each `COPY` takes, not at the whole context. `tests` is in the context, but no instruction copies it, so every step is reused. With `COPY . .`, the same change would repeat that step and all the ones after it. The digest in `FROM` also stays the same, so the base does not change.",
+        "pt-BR": "O cache olha os arquivos que cada `COPY` leva, e não o contexto inteiro. `tests` está no contexto, mas nenhuma instrução a copia, então todas as etapas são reaproveitadas. Com `COPY . .`, a mesma mudança repetiria essa etapa e todas as seguintes. O digest no `FROM` também continua igual, então a base não muda.",
+        "es": "La caché mira los archivos que toma cada `COPY`, no el contexto completo. `tests` está en el contexto, pero ninguna instrucción la copia, así que se reutilizan todos los pasos. Con `COPY . .`, el mismo cambio repetiría ese paso y todos los siguientes. El digest de `FROM` también sigue igual, así que la base no cambia."
+      }
+    },
+    {
+      "id": "quiz-mid-02",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.cmd-and-entrypoint"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "A colleague wrote `ENTRYPOINT` in the shell form. The image has the tag `picking:1`. What does `docker run --rm --cap-drop ALL picking:1 urgent` print?",
+        "pt-BR": "Um colega escreveu o `ENTRYPOINT` na forma shell. A imagem tem a tag `picking:1`. O que `docker run --rm --cap-drop ALL picking:1 urgent` mostra?",
+        "es": "Un colega escribió el `ENTRYPOINT` en la forma shell. La imagen tiene la etiqueta `picking:1`. ¿Qué muestra `docker run --rm --cap-drop ALL picking:1 urgent`?"
+      },
+      "code": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nUSER 10001:10001\nENTRYPOINT echo picking list\nCMD [\"for\", \"today\"]",
+      "language": "dockerfile",
+      "answer": "picking list",
+      "explanation": {
+        "en": "In the shell form, Docker runs `/bin/sh -c \"echo picking list\"`. The word `urgent` replaces `CMD`, but it goes to the shell, which does not pass it to `echo`. So neither `for today` nor `urgent` appears. With `ENTRYPOINT [\"echo\", \"picking\", \"list\"]`, the output would be `picking list urgent`.",
+        "pt-BR": "Na forma shell, o Docker executa `/bin/sh -c \"echo picking list\"`. A palavra `urgent` substitui o `CMD`, mas vai para o shell, que não a repassa ao `echo`. Por isso, nem `for today` nem `urgent` aparecem. Com `ENTRYPOINT [\"echo\", \"picking\", \"list\"]`, a saída seria `picking list urgent`.",
+        "es": "En la forma shell, Docker ejecuta `/bin/sh -c \"echo picking list\"`. La palabra `urgent` reemplaza el `CMD`, pero va al shell, que no la pasa a `echo`. Por eso no aparecen ni `for today` ni `urgent`. Con `ENTRYPOINT [\"echo\", \"picking\", \"list\"]`, la salida sería `picking list urgent`."
+      },
+      "check": {
+        "dockerfile": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nUSER 10001:10001\nENTRYPOINT echo picking list\nCMD [\"for\", \"today\"]\n",
+        "arguments": [
+          "urgent"
+        ],
+        "output": "picking list"
+      }
+    },
+    {
+      "id": "quiz-mid-03",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.file-permissions",
+        "m03.bind-mounts"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "On a Linux machine, a container started with `--user 10001 --cap-drop ALL` has the folder `prices` as a read-only bind mount. It stops with \"Permission denied\" when it reads `prices.csv`. This is the output of `ls -ln prices` on the machine. What is the cause?",
+        "pt-BR": "Em uma máquina Linux, um container iniciado com `--user 10001 --cap-drop ALL` tem a pasta `prices` como bind mount somente leitura. Ele para com \"Permission denied\" ao ler `prices.csv`. Esta é a saída de `ls -ln prices` na máquina. Qual é a causa?",
+        "es": "En un equipo Linux, un contenedor iniciado con `--user 10001 --cap-drop ALL` tiene la carpeta `prices` como bind mount de solo lectura. Se detiene con \"Permission denied\" al leer `prices.csv`. Esta es la salida de `ls -ln prices` en el equipo. ¿Cuál es la causa?"
+      },
+      "code": "total 4\n-rw------- 1 1000 1000 412 Dec 20 09:14 prices.csv",
+      "language": "text",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A read-only bind mount hides the content of private files",
+            "pt-BR": "Um bind mount somente leitura esconde o conteúdo de arquivos privados",
+            "es": "Un bind mount de solo lectura oculta el contenido de los archivos privados"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "User 1000 has no account in the image, so the file has no owner there",
+            "pt-BR": "O usuário 1000 não tem conta na imagem, então o arquivo fica sem dono ali",
+            "es": "El usuario 1000 no tiene cuenta en la imagen, así que el archivo queda sin dueño allí"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only user 1000 may read the file, and the process is user 10001",
+            "pt-BR": "Só o usuário 1000 pode ler o arquivo, e o processo é o usuário 10001",
+            "es": "Solo el usuario 1000 puede leer el archivo, y el proceso es el usuario 10001"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Without capabilities, a process cannot read files of the machine",
+            "pt-BR": "Sem capabilities, um processo não consegue ler arquivos da máquina",
+            "es": "Sin capabilities, un proceso no puede leer archivos del equipo"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "The mode `-rw-------` lets only the owner, number 1000, read the file. The process has number 10001, and the kernel compares numbers, also in a bind mount. A read-only mount forbids writing, not reading. User 1000 needs no account in the image. And the lost capabilities do not matter here: a regular user has none in effect, with or without `--cap-drop ALL`.",
+        "pt-BR": "O modo `-rw-------` deixa só o dono, o número 1000, ler o arquivo. O processo tem o número 10001, e o kernel compara números, também em um bind mount. Uma montagem somente leitura proíbe gravar, não ler. O usuário 1000 não precisa de uma conta na imagem. E as capabilities retiradas não importam aqui: um usuário comum não tem nenhuma em vigor, com ou sem `--cap-drop ALL`.",
+        "es": "El modo `-rw-------` deja que solo el dueño, el número 1000, lea el archivo. El proceso tiene el número 10001, y el kernel compara números, también en un bind mount. Un montaje de solo lectura prohíbe escribir, no leer. El usuario 1000 no necesita una cuenta en la imagen. Y las capabilities retiradas no importan aquí: un usuario normal no tiene ninguna en vigor, con o sin `--cap-drop ALL`."
+      }
+    },
+    {
+      "id": "quiz-mid-04",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.services-and-networks",
+        "m04.network-diagnosis"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Your browser opens `http://127.0.0.1:9000`, and the service `orders` answers. The service `shop` calls `http://orders:9000` and receives \"Connection refused\". What do you change?",
+        "pt-BR": "Seu navegador abre `http://127.0.0.1:9000`, e o serviço `orders` responde. O serviço `shop` chama `http://orders:9000` e recebe \"Connection refused\". O que você muda?",
+        "es": "Tu navegador abre `http://127.0.0.1:9000`, y el servicio `orders` responde. El servicio `shop` llama a `http://orders:9000` y recibe \"Connection refused\". ¿Qué cambias?"
+      },
+      "code": "services:\n  shop:\n    image: shop-page:1\n  orders:\n    image: shop-orders:1\n    ports:\n      - \"127.0.0.1:9000:5000\"",
+      "language": "yaml",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The address in `shop`, to `http://orders:5000`",
+            "pt-BR": "O endereço em `shop`, para `http://orders:5000`",
+            "es": "La dirección en `shop`, a `http://orders:5000`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The address in `shop`, to `http://127.0.0.1:9000`",
+            "pt-BR": "O endereço em `shop`, para `http://127.0.0.1:9000`",
+            "es": "La dirección en `shop`, a `http://127.0.0.1:9000`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The port of `orders`, to `\"9000:5000\"`, without an address",
+            "pt-BR": "A porta de `orders`, para `\"9000:5000\"`, sem um endereço",
+            "es": "El puerto de `orders`, a `\"9000:5000\"`, sin una dirección"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The networks: add one that `shop` and `orders` share",
+            "pt-BR": "As redes: criar uma em comum para `shop` e `orders`",
+            "es": "Las redes: añadir una que compartan `shop` y `orders`"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Port 9000 belongs to the machine. Between services, the call goes straight to the container, which listens on 5000. \"Connection refused\" also shows that the name was found, so the network is right. Inside `shop`, `127.0.0.1` is `shop` itself. Publishing on every address would expose the service and would not change this call.",
+        "pt-BR": "A porta 9000 pertence à máquina. Entre serviços, a chamada vai direto ao container, que escuta em 5000. \"Connection refused\" também mostra que o nome foi encontrado, então a rede está certa. Dentro de `shop`, `127.0.0.1` é o próprio `shop`. Publicar em todos os endereços exporia o serviço e não mudaria esta chamada.",
+        "es": "El puerto 9000 pertenece al equipo. Entre servicios, la llamada va directo al contenedor, que escucha en 5000. \"Connection refused\" también muestra que el nombre se encontró, así que la red está bien. Dentro de `shop`, `127.0.0.1` es el propio `shop`. Publicar en todas las direcciones expondría el servicio y no cambiaría esta llamada."
+      },
+      "check": {
+        "compose": "services:\n  shop:\n    image: shop-page:1\n  orders:\n    image: shop-orders:1\n    ports:\n      - \"127.0.0.1:9000:5000\"\n",
+        "key": "services.orders.ports.0.target",
+        "output": "5000"
+      }
+    },
+    {
+      "id": "quiz-mid-05",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.startup-order",
+        "m06.connecting-api-and-database"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "`api` has `depends_on` with `condition: service_healthy` for `db`, and the project is running. An hour later, the database fails and returns after 20 seconds. During this time, the program in `api` must deal with the failure by itself.",
+        "pt-BR": "`api` tem `depends_on` com `condition: service_healthy` para `db`, e o projeto está em execução. Uma hora depois, o banco falha e volta após 20 segundos. Nesse intervalo, o programa em `api` precisa lidar sozinho com a falha.",
+        "es": "`api` tiene `depends_on` con `condition: service_healthy` para `db`, y el proyecto está en ejecución. Una hora después, la base de datos falla y vuelve tras 20 segundos. En ese intervalo, el programa de `api` debe ocuparse por sí solo del fallo."
+      },
+      "answer": true,
+      "explanation": {
+        "en": "`depends_on` acts when Compose starts the services. After that, nobody pauses or restarts `api` because `db` failed. The program needs a time limit for the connection, a clear answer to its clients and a new attempt later.",
+        "pt-BR": "`depends_on` age quando o Compose inicia os serviços. Depois disso, ninguém pausa nem reinicia `api` porque `db` falhou. O programa precisa de um limite de tempo para a conexão, de uma resposta clara para os clientes e de uma nova tentativa mais tarde.",
+        "es": "`depends_on` actúa cuando Compose inicia los servicios. Después, nadie pausa ni reinicia `api` porque `db` falló. El programa necesita un límite de tiempo para la conexión, una respuesta clara para sus clientes y un nuevo intento más tarde."
+      }
+    },
+    {
+      "id": "quiz-mid-06",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.multi-stage-builds"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "This Dockerfile builds without errors. What does a container of the final image print?",
+        "pt-BR": "Este Dockerfile é construído sem erros. O que um container da imagem final mostra?",
+        "es": "Este Dockerfile se construye sin errores. ¿Qué muestra un contenedor de la imagen final?"
+      },
+      "code": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS build\nENV PRICE_LIST=winter\nRUN mkdir /out && echo ready > /out/state.txt\n\nFROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nCOPY --from=build /out/state.txt /srv/state.txt\nUSER 10001:10001\nCMD [\"python\", \"-c\", \"import os; print(open('/srv/state.txt').read().strip(), os.environ.get('PRICE_LIST', 'none'))\"]",
+      "language": "dockerfile",
+      "answer": "ready none",
+      "explanation": {
+        "en": "Each `FROM` starts from zero. The final stage receives only what `COPY --from=build` brings, which is the file with `ready`. The `ENV` of the first stage stays there, so the program does not find `PRICE_LIST` and prints `none`. A variable that the program needs must be written in the last stage.",
+        "pt-BR": "Cada `FROM` começa do zero. A etapa final recebe só o que `COPY --from=build` traz, que é o arquivo com `ready`. O `ENV` da primeira etapa fica lá, então o programa não encontra `PRICE_LIST` e mostra `none`. Uma variável de que o programa precisa deve ser escrita na última etapa.",
+        "es": "Cada `FROM` empieza de cero. La etapa final recibe solo lo que trae `COPY --from=build`, que es el archivo con `ready`. El `ENV` de la primera etapa se queda allí, así que el programa no encuentra `PRICE_LIST` y muestra `none`. Una variable que el programa necesita debe escribirse en la última etapa."
+      },
+      "check": {
+        "dockerfile": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS build\nENV PRICE_LIST=winter\nRUN mkdir /out && echo ready > /out/state.txt\n\nFROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nCOPY --from=build /out/state.txt /srv/state.txt\nUSER 10001:10001\nCMD [\"python\", \"-c\", \"import os; print(open('/srv/state.txt').read().strip(), os.environ.get('PRICE_LIST', 'none'))\"]\n",
+        "arguments": [],
+        "output": "ready none"
+      }
+    },
+    {
+      "id": "quiz-mid-07",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.rebuild-and-watch",
+        "m08.resource-limits"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A service is running. You add `mem_limit: 96m` to it in `compose.yaml` and run `docker compose restart`. `docker inspect` still shows no memory limit. Why?",
+        "pt-BR": "Um serviço está em execução. Você acrescenta `mem_limit: 96m` a ele no `compose.yaml` e executa `docker compose restart`. `docker inspect` ainda não mostra nenhum limite de memória. Por quê?",
+        "es": "Un servicio está en ejecución. Le añades `mem_limit: 96m` en `compose.yaml` y ejecutas `docker compose restart`. `docker inspect` sigue sin mostrar un límite de memoria. ¿Por qué?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The limit appears only after the program uses more than 96 MB",
+            "pt-BR": "O limite só aparece depois que o programa usa mais de 96 MB",
+            "es": "El límite solo aparece después de que el programa usa más de 96 MB"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The limit is part of the image, so it needs `docker compose build`",
+            "pt-BR": "O limite faz parte da imagem, então precisa de `docker compose build`",
+            "es": "El límite es parte de la imagen, así que necesita `docker compose build`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Compose reads the limits only with `docker compose down` before",
+            "pt-BR": "O Compose só lê os limites com `docker compose down` antes",
+            "es": "Compose solo lee los límites con `docker compose down` antes"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The same container started again, so it needs `docker compose up --detach`",
+            "pt-BR": "O mesmo container foi iniciado de novo; é preciso `docker compose up --detach`",
+            "es": "Se inició de nuevo el mismo contenedor; hace falta `docker compose up --detach`"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "`docker compose restart` stops and starts the container that exists, with the settings that it received when it was created. `docker compose up --detach` compares the container with the file and creates a new one. No build is needed, because the image did not change. The limit is a setting of the container and appears there even when the program uses little memory.",
+        "pt-BR": "`docker compose restart` para e inicia o container que já existe, com as configurações que ele recebeu na criação. `docker compose up --detach` compara o container com o arquivo e cria um novo. Não é preciso construir, porque a imagem não mudou. O limite é uma configuração do container e aparece ali mesmo quando o programa usa pouca memória.",
+        "es": "`docker compose restart` detiene e inicia el contenedor que ya existe, con la configuración que recibió al crearse. `docker compose up --detach` compara el contenedor con el archivo y crea uno nuevo. No hace falta construir, porque la imagen no cambió. El límite es una configuración del contenedor y aparece allí aunque el programa use poca memoria."
+      }
+    },
+    {
+      "id": "quiz-mid-08",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m06.postgresql-container"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A PostgreSQL service has used the same named volume for a month. You change `POSTGRES_DB` from `depot` to `returns` in the Compose file and run `docker compose up --detach`. The API now receives `database \"returns\" does not exist`. Why?",
+        "pt-BR": "Um serviço PostgreSQL usa o mesmo volume nomeado há um mês. Você muda `POSTGRES_DB` de `depot` para `returns` no arquivo do Compose e executa `docker compose up --detach`. A API agora recebe `database \"returns\" does not exist`. Por quê?",
+        "es": "Un servicio PostgreSQL usa el mismo volumen con nombre desde hace un mes. Cambias `POSTGRES_DB` de `depot` a `returns` en el archivo de Compose y ejecutas `docker compose up --detach`. La API ahora recibe `database \"returns\" does not exist`. ¿Por qué?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The variable has an effect only when the data folder is empty",
+            "pt-BR": "A variável só tem efeito quando a pasta de dados está vazia",
+            "es": "La variable solo tiene efecto cuando la carpeta de datos está vacía"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The variable reaches the container only after `docker compose restart`",
+            "pt-BR": "A variável só chega ao container depois de `docker compose restart`",
+            "es": "La variable solo llega al contenedor después de `docker compose restart`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "PostgreSQL renamed the old database and needs a new password",
+            "pt-BR": "O PostgreSQL renomeou o banco antigo e precisa de uma senha nova",
+            "es": "PostgreSQL renombró la base de datos anterior y necesita una contraseña nueva"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The new container uses another volume, named after the new database",
+            "pt-BR": "O container novo usa outro volume, com o nome do banco novo",
+            "es": "El contenedor nuevo usa otro volumen, con el nombre de la base de datos nueva"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The image reads `POSTGRES_DB` only when it prepares an empty data folder. The volume already has files, so the variable is ignored without a warning, and `depot` is still there with its data. The new container did receive the variable. Create the database with SQL, or keep the old name. Deleting the volume would also delete a month of data.",
+        "pt-BR": "A imagem só lê `POSTGRES_DB` quando prepara uma pasta de dados vazia. O volume já tem arquivos, então a variável é ignorada sem aviso, e `depot` continua lá com os dados. O container novo recebeu a variável, sim. Crie o banco com SQL ou mantenha o nome antigo. Apagar o volume também apagaria um mês de dados.",
+        "es": "La imagen solo lee `POSTGRES_DB` cuando prepara una carpeta de datos vacía. El volumen ya tiene archivos, así que la variable se ignora sin aviso, y `depot` sigue allí con sus datos. El contenedor nuevo sí recibió la variable. Crea la base de datos con SQL o conserva el nombre anterior. Borrar el volumen también borraría un mes de datos."
+      }
+    },
+    {
+      "id": "quiz-mid-09",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m06.migrations-and-seed-data"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Stockyard's `migrate` applies the new SQL files and records their names, all in one transaction. The new file `003_shelf.sql` adds a column in its first statement and fails in the second one, because of a typing mistake. You correct the file and run `docker compose run --build --rm migrate`. What happens?",
+        "pt-BR": "O `migrate` do Stockyard aplica os arquivos SQL novos e registra os nomes deles, tudo em uma transação. O arquivo novo `003_shelf.sql` cria uma coluna no primeiro comando e falha no segundo, por um erro de digitação. Você corrige o arquivo e executa `docker compose run --build --rm migrate`. O que acontece?",
+        "es": "El `migrate` de Stockyard aplica los archivos SQL nuevos y anota sus nombres, todo en una transacción. El archivo nuevo `003_shelf.sql` añade una columna en su primera sentencia y falla en la segunda, por un error de escritura. Corriges el archivo y ejecutas `docker compose run --build --rm migrate`. ¿Qué ocurre?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It fails, because the column of the first statement already exists",
+            "pt-BR": "Falha, porque a coluna do primeiro comando já existe",
+            "es": "Falla, porque la columna de la primera sentencia ya existe"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It prints `nothing to apply`, because the file name was recorded",
+            "pt-BR": "Mostra `nothing to apply`, porque o nome do arquivo foi registrado",
+            "es": "Muestra `nothing to apply`, porque el nombre del archivo quedó anotado"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It applies the whole file, because the failure left nothing behind",
+            "pt-BR": "Aplica o arquivo inteiro, porque a falha não deixou nada para trás",
+            "es": "Aplica el archivo completo, porque el fallo no dejó nada atrás"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It applies only the second statement, the one that had failed",
+            "pt-BR": "Aplica só o segundo comando, aquele que tinha falhado",
+            "es": "Aplica solo la segunda sentencia, la que había fallado"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "The failure undid the whole transaction: the column and the record of the file disappeared together. So the corrected file is new for `migrate` and runs from its first statement. The rule against editing a migration is about files that were already applied. The option `--build` matters, because the SQL files travel inside the image.",
+        "pt-BR": "A falha desfez a transação inteira: a coluna e o registro do arquivo sumiram juntos. Assim, o arquivo corrigido é novo para o `migrate` e é executado desde o primeiro comando. A regra de não editar uma migração vale para arquivos que já foram aplicados. A opção `--build` importa, porque os arquivos SQL viajam dentro da imagem.",
+        "es": "El fallo deshizo la transacción completa: la columna y la anotación del archivo desaparecieron juntas. Así, el archivo corregido es nuevo para `migrate` y se ejecuta desde su primera sentencia. La regla de no editar una migración vale para los archivos que ya se aplicaron. La opción `--build` importa, porque los archivos SQL viajan dentro de la imagen."
+      }
+    },
+    {
+      "id": "quiz-mid-10",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.tags-and-digests",
+        "m01.exec-and-inspect"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Two servers, with the same version of Docker and the same kind of processor, run `depot-api:stable`. They behave in different ways. Which evidence shows whether the two running containers have the same content?",
+        "pt-BR": "Dois servidores, com a mesma versão do Docker e o mesmo tipo de processador, executam `depot-api:stable`. Eles se comportam de formas diferentes. Qual evidência mostra se os dois containers em execução têm o mesmo conteúdo?",
+        "es": "Dos servidores, con la misma versión de Docker y el mismo tipo de procesador, ejecutan `depot-api:stable`. Se comportan de formas distintas. ¿Qué evidencia muestra si los dos contenedores en ejecución tienen el mismo contenido?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The same tag in the image column of `docker ps` on both",
+            "pt-BR": "A mesma tag na coluna de imagem de `docker ps` nos dois",
+            "es": "La misma etiqueta en la columna de imagen de `docker ps` en los dos"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The value of `{{.Image}}` in `docker inspect` of each container",
+            "pt-BR": "O valor de `{{.Image}}` no `docker inspect` de cada container",
+            "es": "El valor de `{{.Image}}` en el `docker inspect` de cada contenedor"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The image that `docker image ls` shows for the tag today",
+            "pt-BR": "A imagem que `docker image ls` mostra hoje para a tag",
+            "es": "La imagen que `docker image ls` muestra hoy para la etiqueta"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The size and the creation date that `docker ps` shows",
+            "pt-BR": "O tamanho e a data de criação que `docker ps` mostra",
+            "es": "El tamaño y la fecha de creación que muestra `docker ps`"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "`{{.Image}}` gives the identity of the image with which each container was created, calculated from its content. The tag in `docker ps` is only a name, and it can point to other content on each server. `docker image ls` shows where the tag points now: if it moved after the container was created, the container still uses the old image. Dates and sizes do not identify content.",
+        "pt-BR": "`{{.Image}}` dá a identidade da imagem com que cada container foi criado, calculada a partir do conteúdo. A tag em `docker ps` é só um nome e pode apontar para outro conteúdo em cada servidor. `docker image ls` mostra para onde a tag aponta agora: se ela mudou depois da criação do container, ele ainda usa a imagem antiga. Datas e tamanhos não identificam o conteúdo.",
+        "es": "`{{.Image}}` da la identidad de la imagen con la que se creó cada contenedor, calculada a partir de su contenido. La etiqueta en `docker ps` es solo un nombre y puede apuntar a otro contenido en cada servidor. `docker image ls` muestra adónde apunta la etiqueta ahora: si cambió después de crear el contenedor, este sigue usando la imagen anterior. Las fechas y los tamaños no identifican el contenido."
+      }
+    },
+    {
+      "id": "quiz-mid-11",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.resource-limits"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A report took 10 seconds. After someone added `cpus: 0.25` to the service, it takes about 40. The container is `running`, `OOMKilled` is `false`, and `docker stats` shows about 25% of CPU. What is the best explanation?",
+        "pt-BR": "Um relatório levava 10 segundos. Depois que alguém acrescentou `cpus: 0.25` ao serviço, ele leva cerca de 40. O container está `running`, `OOMKilled` é `false`, e `docker stats` mostra cerca de 25% de CPU. Qual é a melhor explicação?",
+        "es": "Un informe tardaba 10 segundos. Después de que alguien añadió `cpus: 0.25` al servicio, tarda unos 40. El contenedor está `running`, `OOMKilled` es `false`, y `docker stats` muestra cerca de 25% de CPU. ¿Cuál es la mejor explicación?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The kernel kills the program, and Docker starts it again four times",
+            "pt-BR": "O kernel encerra o programa, e o Docker o inicia de novo quatro vezes",
+            "es": "El kernel termina el programa, y Docker lo inicia de nuevo cuatro veces"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The program lacks memory and uses the disk in its place",
+            "pt-BR": "Falta memória ao programa, e ele usa o disco no lugar dela",
+            "es": "Al programa le falta memoria y usa el disco en su lugar"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The program is idle, because it uses only 25% of what it may use",
+            "pt-BR": "O programa está ocioso, porque usa só 25% do que pode usar",
+            "es": "El programa está inactivo, porque usa solo el 25% de lo que puede usar"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The program reached its CPU limit, so it waits for its turn",
+            "pt-BR": "O programa chegou ao limite de CPU, então espera a vez dele",
+            "es": "El programa llegó a su límite de CPU, así que espera su turno"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "With `cpus: 0.25`, the container receives a quarter of a second of processor for each second, so a job that needs 10 seconds of processor takes about four times longer. It waits; nobody kills it. The 25% is the limit itself, not a sign that the program is idle. A lack of memory would show another limit and, in the end, code 137.",
+        "pt-BR": "Com `cpus: 0.25`, o container recebe um quarto de segundo de processador a cada segundo, então um trabalho que precisa de 10 segundos de processador leva cerca de quatro vezes mais. Ele espera; ninguém o encerra. Os 25% são o próprio limite, e não um sinal de que o programa está ocioso. A falta de memória mostraria outro limite e, no fim, o código 137.",
+        "es": "Con `cpus: 0.25`, el contenedor recibe un cuarto de segundo de procesador por cada segundo, así que un trabajo que necesita 10 segundos de procesador tarda unas cuatro veces más. Espera; nadie lo termina. El 25% es el propio límite, no una señal de que el programa esté inactivo. La falta de memoria mostraría otro límite y, al final, el código 137."
+      }
+    },
+    {
+      "id": "quiz-mid-12",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m06.migrations-and-seed-data",
+        "m02.healthcheck"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "The health check of `db` runs `pg_isready`, and `docker compose ps` shows `db` as `healthy`. This also proves that the tables that the API needs exist.",
+        "pt-BR": "A verificação de saúde de `db` executa `pg_isready`, e `docker compose ps` mostra `db` como `healthy`. Isso também prova que as tabelas de que a API precisa existem.",
+        "es": "La comprobación de salud de `db` ejecuta `pg_isready`, y `docker compose ps` muestra `db` como `healthy`. Esto también demuestra que existen las tablas que necesita la API."
+      },
+      "answer": false,
+      "explanation": {
+        "en": "A health check proves only what its command asks. `pg_isready` asks whether the server accepts connections, and an empty server does. The tables come from the migration, so the API waits for that service with `service_completed_successfully`, not only for `db`.",
+        "pt-BR": "Uma verificação de saúde prova só o que o comando dela pergunta. `pg_isready` pergunta se o servidor aceita conexões, e um servidor vazio aceita. As tabelas vêm da migração, então a API espera esse serviço com `service_completed_successfully`, e não só o `db`.",
+        "es": "Una comprobación de salud demuestra solo lo que pregunta su comando. `pg_isready` pregunta si el servidor acepta conexiones, y un servidor vacío las acepta. Las tablas vienen de la migración, así que la API espera a ese servicio con `service_completed_successfully`, y no solo a `db`."
+      }
+    },
+    {
+      "id": "quiz-senior-01",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.choosing-base-images"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "An API uses a compiled library whose author offers ready packages only for glibc. On `python:3.12-slim`, the build takes 40 seconds. A colleague proposes `python:3.12-alpine`, because its download is about 25 MB smaller. In the test, the build needs a compiler and takes 9 minutes. What do you recommend?",
+        "pt-BR": "Uma API usa uma biblioteca compilada cujo autor oferece pacotes prontos só para glibc. Em `python:3.12-slim`, o build leva 40 segundos. Um colega propõe `python:3.12-alpine`, porque o download é cerca de 25 MB menor. No teste, o build precisa de um compilador e leva 9 minutos. O que você recomenda?",
+        "es": "Una API usa una biblioteca compilada cuyo autor ofrece paquetes listos solo para glibc. En `python:3.12-slim`, el build tarda 40 segundos. Un colega propone `python:3.12-alpine`, porque su descarga es unos 25 MB menor. En la prueba, el build necesita un compilador y tarda 9 minutos. ¿Qué recomiendas?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Change to Alpine, because a smaller image is the more secure one",
+            "pt-BR": "Mudar para o Alpine, porque a imagem menor é a mais segura",
+            "es": "Cambiar a Alpine, porque la imagen más pequeña es la más segura"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Change to the full `3.12` image, because it already has a compiler",
+            "pt-BR": "Mudar para a imagem completa `3.12`, porque ela já tem um compilador",
+            "es": "Cambiar a la imagen completa `3.12`, porque ya tiene un compilador"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Keep `slim`, because the ready package saves more than 25 MB cost",
+            "pt-BR": "Manter `slim`, porque o pacote pronto economiza mais do que 25 MB custam",
+            "es": "Mantener `slim`, porque el paquete listo ahorra más de lo que cuestan 25 MB"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Use Alpine, and copy the installed library from the `slim` image",
+            "pt-BR": "Usar o Alpine e copiar a biblioteca instalada da imagem `slim`",
+            "es": "Usar Alpine y copiar la biblioteca instalada desde la imagen `slim`"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "Alpine uses musl, so the ready package does not fit, and the library must be compiled at each build. The team would pay in time, in tools to update and in a combination that the author does not test, to save 25 MB. A binary for glibc copied from a Debian image would not find its C library there. The full `3.12` image has a compiler, but on `slim` nothing needs one. A smaller size is not a proof of security.",
+        "pt-BR": "O Alpine usa musl, então o pacote pronto não serve, e a biblioteca precisa ser compilada a cada build. A equipe pagaria em tempo, em ferramentas para atualizar e em uma combinação que o autor não testa, para economizar 25 MB. Um binário para glibc copiado de uma imagem Debian não encontraria ali a biblioteca C dele. A imagem completa `3.12` tem um compilador, mas em `slim` nada precisa dele. Um tamanho menor não é prova de segurança.",
+        "es": "Alpine usa musl, así que el paquete listo no sirve, y la biblioteca debe compilarse en cada build. El equipo pagaría en tiempo, en herramientas que actualizar y en una combinación que el autor no prueba, para ahorrar 25 MB. Un binario para glibc copiado de una imagen Debian no encontraría allí su biblioteca C. La imagen completa `3.12` tiene un compilador, pero en `slim` nada lo necesita. Un tamaño menor no es una prueba de seguridad."
+      }
+    },
+    {
+      "id": "quiz-senior-02",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m02.healthcheck"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This service blocks right after a check that passed: the process stays alive, but it accepts a connection and never answers. The check waits for an answer. In the worst case, about how long does Docker take to show `unhealthy`?",
+        "pt-BR": "Este serviço trava logo depois de uma verificação que passou: o processo continua vivo, mas aceita a conexão e nunca responde. A verificação espera uma resposta. No pior caso, quanto tempo o Docker leva para mostrar `unhealthy`, aproximadamente?",
+        "es": "Este servicio se bloquea justo después de una comprobación que pasó: el proceso sigue vivo, pero acepta la conexión y nunca responde. La comprobación espera una respuesta. En el peor caso, ¿cuánto tarda Docker en mostrar `unhealthy`, aproximadamente?"
+      },
+      "code": "HEALTHCHECK --interval=10s --timeout=2s --retries=3 CMD [\"python\", \"check.py\"]",
+      "language": "dockerfile",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "36 seconds, for three intervals and three timeouts",
+            "pt-BR": "36 segundos, por três intervalos e três limites de tempo",
+            "es": "36 segundos, por tres intervalos y tres límites de tiempo"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "12 seconds, for one interval and one timeout",
+            "pt-BR": "12 segundos, por um intervalo e um limite de tempo",
+            "es": "12 segundos, por un intervalo y un límite de tiempo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "6 seconds, for three timeouts one after the other",
+            "pt-BR": "6 segundos, por três limites de tempo um depois do outro",
+            "es": "6 segundos, por tres límites de tiempo uno tras otro"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It never does, because the main process is still alive",
+            "pt-BR": "Nunca mostra, porque o processo principal continua vivo",
+            "es": "Nunca lo muestra, porque el proceso principal sigue vivo"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Three failures in a row are needed. Each one costs 10 seconds of waiting, counted from the end of the check before, and 2 seconds until the timeout: 3 x 12 = 36 seconds. One failure alone does not change the state. During this time the service receives requests, and Docker Engine does not restart it afterwards, so these numbers are a decision about how fast you want to know and how many false alarms you accept.",
+        "pt-BR": "São necessárias três falhas seguidas. Cada uma custa 10 segundos de espera, contados do fim da verificação anterior, e 2 segundos até o limite de tempo: 3 x 12 = 36 segundos. Uma falha sozinha não muda o estado. Nesse intervalo o serviço recebe pedidos, e a Docker Engine não o reinicia depois. Por isso, esses números são uma decisão: em quanto tempo você quer saber e quantos alarmes falsos aceita.",
+        "es": "Hacen falta tres fallos seguidos. Cada uno cuesta 10 segundos de espera, contados desde el final de la comprobación anterior, y 2 segundos hasta el límite de tiempo: 3 x 12 = 36 segundos. Un solo fallo no cambia el estado. En ese intervalo el servicio recibe peticiones, y Docker Engine no lo reinicia después. Por eso estos números son una decisión: en cuánto tiempo quieres saberlo y cuántas falsas alarmas aceptas."
+      }
+    },
+    {
+      "id": "quiz-senior-03",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m03.build-args-and-runtime"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "This image is built with `docker build --tag release-note:1 .`, without other options. What does its container print?",
+        "pt-BR": "Esta imagem é construída com `docker build --tag release-note:1 .`, sem outras opções. O que o container dela mostra?",
+        "es": "Esta imagen se construye con `docker build --tag release-note:1 .`, sin otras opciones. ¿Qué muestra su contenedor?"
+      },
+      "code": "ARG RELEASE=7\nFROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nENV RELEASE_NOTE=\"[$RELEASE]\"\nUSER 10001:10001\nCMD [\"printenv\", \"RELEASE_NOTE\"]",
+      "language": "dockerfile",
+      "answer": "[]",
+      "explanation": {
+        "en": "An `ARG` written before `FROM` is outside every stage. It can be used in `FROM`, but the instructions of the stage do not see it, so `$RELEASE` is empty there, and the build does not stop. A line `ARG RELEASE` after `FROM` brings the value 7 into the stage, and the container would print `[7]`. An empty version in a running service often has this cause.",
+        "pt-BR": "Um `ARG` escrito antes do `FROM` fica fora de todas as etapas. Ele pode ser usado no `FROM`, mas as instruções da etapa não o veem, então `$RELEASE` fica vazio ali, e o build não para. Uma linha `ARG RELEASE` depois do `FROM` traz o valor 7 para a etapa, e o container mostraria `[7]`. Uma versão vazia em um serviço em execução muitas vezes tem essa causa.",
+        "es": "Un `ARG` escrito antes de `FROM` queda fuera de todas las etapas. Se puede usar en `FROM`, pero las instrucciones de la etapa no lo ven, así que `$RELEASE` está vacío allí, y el build no se detiene. Una línea `ARG RELEASE` después de `FROM` trae el valor 7 a la etapa, y el contenedor mostraría `[7]`. Una versión vacía en un servicio en ejecución suele tener esta causa."
+      },
+      "check": {
+        "dockerfile": "ARG RELEASE=7\nFROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nENV RELEASE_NOTE=\"[$RELEASE]\"\nUSER 10001:10001\nCMD [\"printenv\", \"RELEASE_NOTE\"]\n",
+        "arguments": [],
+        "output": "[]"
+      }
+    },
+    {
+      "id": "quiz-senior-04",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m04.isolating-services"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "`prices` writes in `db`, and now it must also download a price list from a supplier on the internet. The download fails with \"Network is unreachable\". Which change solves it and keeps `db` without a route to the outside?",
+        "pt-BR": "`prices` grava em `db` e agora também precisa baixar uma lista de preços de um fornecedor na internet. O download falha com \"Network is unreachable\". Qual mudança resolve e mantém `db` sem rota para fora?",
+        "es": "`prices` escribe en `db` y ahora también debe descargar una lista de precios de un proveedor en internet. La descarga falla con \"Network is unreachable\". ¿Qué cambio lo resuelve y mantiene `db` sin ruta hacia fuera?"
+      },
+      "code": "services:\n  prices:\n    image: depot-prices:1\n    networks:\n      - back\n  db:\n    image: depot-db:1\n    networks:\n      - back\n\nnetworks:\n  back:\n    internal: true",
+      "language": "yaml",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Remove `internal: true` from `back`, and publish no port of `db`",
+            "pt-BR": "Retirar `internal: true` de `back` e não publicar nenhuma porta de `db`",
+            "es": "Quitar `internal: true` de `back` y no publicar ningún puerto de `db`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Add `ports` with `127.0.0.1:443:443` to `prices`, so that the answer can return",
+            "pt-BR": "Pôr `ports` com `127.0.0.1:443:443` em `prices`, para a resposta poder voltar",
+            "es": "Añadir `ports` con `127.0.0.1:443:443` a `prices`, para que la respuesta pueda volver"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Create a normal network, and move both services from `back` to it",
+            "pt-BR": "Criar uma rede normal e mover os dois serviços de `back` para ela",
+            "es": "Crear una red normal y mover los dos servicios de `back` a ella"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Create a normal network, and add only `prices` to it, besides `back`",
+            "pt-BR": "Criar uma rede normal e pôr só `prices` nela, além de `back`",
+            "es": "Crear una red normal y añadir solo `prices` a ella, además de `back`"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "`prices` needs two sides, so it joins two networks: `back` for the database and a normal one for the way out. `db` stays only on `back`. A container does not pass traffic between its networks, so `db` gains no route. Removing `internal: true`, or putting `db` on the new network, gives the database a way out. `ports` is for calls that come in, and the engine does not publish a port for a container that is only on an internal network.",
+        "pt-BR": "`prices` precisa dos dois lados, então entra em duas redes: `back` para o banco e uma normal para a saída. `db` fica só em `back`. Um container não passa tráfego entre as redes dele, então `db` não ganha rota. Retirar `internal: true`, ou pôr `db` na rede nova, dá ao banco um caminho para fora. `ports` serve para chamadas que entram, e a engine não publica uma porta de um container que está só em uma rede interna.",
+        "es": "`prices` necesita los dos lados, así que entra en dos redes: `back` para la base de datos y una normal para la salida. `db` se queda solo en `back`. Un contenedor no pasa tráfico entre sus redes, así que `db` no gana ninguna ruta. Quitar `internal: true`, o poner `db` en la red nueva, da a la base de datos un camino hacia fuera. `ports` es para las llamadas que entran, y la engine no publica un puerto de un contenedor que está solo en una red interna."
+      },
+      "check": {
+        "compose": "services:\n  prices:\n    image: depot-prices:1\n    networks:\n      - back\n  db:\n    image: depot-db:1\n    networks:\n      - back\n\nnetworks:\n  back:\n    internal: true\n",
+        "key": "networks.back.internal",
+        "output": "True"
+      }
+    },
+    {
+      "id": "quiz-senior-05",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m05.validating-compose",
+        "m05.overrides-and-profiles"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The team changed the log level of `worker` in this file, and the program began to use the wrong zone. Which of these variables does the container receive from the file?",
+        "pt-BR": "A equipe mudou o nível de log de `worker` neste arquivo, e o programa passou a usar a zona errada. Quais destas variáveis o container recebe do arquivo?",
+        "es": "El equipo cambió el nivel de log de `worker` en este archivo, y el programa empezó a usar la zona incorrecta. ¿Cuáles de estas variables recibe el contenedor desde el archivo?"
+      },
+      "code": "x-app: &app\n  image: depot-worker:1\n  read_only: true\n  environment:\n    LOG_LEVEL: info\n    ZONE: north\n\nservices:\n  worker:\n    <<: *app\n    environment:\n      LOG_LEVEL: debug",
+      "language": "yaml",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`LOG_LEVEL=debug` and `ZONE=north`, because the names are joined",
+            "pt-BR": "`LOG_LEVEL=debug` e `ZONE=north`, porque os nomes são juntados",
+            "es": "`LOG_LEVEL=debug` y `ZONE=north`, porque los nombres se unen"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Only `LOG_LEVEL=debug`, because the service replaces the whole key",
+            "pt-BR": "Só `LOG_LEVEL=debug`, porque o serviço substitui a chave inteira",
+            "es": "Solo `LOG_LEVEL=debug`, porque el servicio reemplaza la clave completa"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`LOG_LEVEL=info` and `ZONE=north`, because the shared block wins",
+            "pt-BR": "`LOG_LEVEL=info` e `ZONE=north`, porque o bloco comum vence",
+            "es": "`LOG_LEVEL=info` y `ZONE=north`, porque gana el bloque común"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "None, because a repeated key makes Compose ignore both",
+            "pt-BR": "Nenhuma, porque uma chave repetida faz o Compose ignorar as duas",
+            "es": "Ninguna, porque una clave repetida hace que Compose ignore las dos"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "`<<: *app` brings the keys of the block, and a key written in the service takes the place of the whole key of the block. `environment` is one key, so its two names are not joined, and `ZONE` disappears without an error. The names would be joined between two files, such as `compose.yaml` and an override. `docker compose config` shows the result. Write `ZONE` again, or give the variables an anchor of their own.",
+        "pt-BR": "`<<: *app` traz as chaves do bloco, e uma chave escrita no serviço toma o lugar da chave inteira do bloco. `environment` é uma chave só, então os nomes não são juntados, e `ZONE` some sem erro. Os nomes seriam juntados entre dois arquivos, como `compose.yaml` e um override. `docker compose config` mostra o resultado. Escreva `ZONE` de novo ou dê às variáveis uma âncora própria.",
+        "es": "`<<: *app` trae las claves del bloque, y una clave escrita en el servicio ocupa el lugar de la clave completa del bloque. `environment` es una sola clave, así que los nombres no se unen, y `ZONE` desaparece sin error. Los nombres sí se unirían entre dos archivos, como `compose.yaml` y un override. `docker compose config` muestra el resultado. Escribe `ZONE` otra vez o da a las variables un ancla propia."
+      },
+      "check": {
+        "compose": "x-app: &app\n  image: depot-worker:1\n  read_only: true\n  environment:\n    LOG_LEVEL: info\n    ZONE: north\n\nservices:\n  worker:\n    <<: *app\n    environment:\n      LOG_LEVEL: debug\n",
+        "key": "services.worker.environment.ZONE",
+        "output": "None"
+      }
+    },
+    {
+      "id": "quiz-senior-06",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.tmpfs-and-read-only",
+        "m03.backup-and-restore"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "A service has `read_only: true`, runs as user 10001 and has a named volume at `/data`, whose files belong to user 10001. An attacker who controls the process can still delete the files in `/data`.",
+        "pt-BR": "Um serviço tem `read_only: true`, é executado como o usuário 10001 e tem um volume nomeado em `/data`, cujos arquivos pertencem ao usuário 10001. Um atacante que controla o processo ainda pode apagar os arquivos de `/data`.",
+        "es": "Un servicio tiene `read_only: true`, se ejecuta como el usuario 10001 y tiene un volumen con nombre en `/data`, cuyos archivos pertenecen al usuario 10001. Un atacante que controla el proceso todavía puede borrar los archivos de `/data`."
+      },
+      "answer": true,
+      "explanation": {
+        "en": "`read_only: true` closes the filesystem of the container, and the volume is mounted over it with writing allowed. The service needs that writing to work, so the attacker has it too. What protects the data is a backup outside the reach of the service, and a restore that you have tested.",
+        "pt-BR": "`read_only: true` fecha o sistema de arquivos do container, e o volume é montado sobre ele com a escrita permitida. O serviço precisa dessa escrita para funcionar, então o atacante também a tem. O que protege os dados é um backup fora do alcance do serviço e uma restauração que você já testou.",
+        "es": "`read_only: true` cierra el sistema de archivos del contenedor, y el volumen se monta sobre él con la escritura permitida. El servicio necesita esa escritura para funcionar, así que el atacante también la tiene. Lo que protege los datos es una copia de seguridad fuera del alcance del servicio y una restauración que ya probaste."
+      }
+    },
+    {
+      "id": "quiz-senior-07",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m06.postgresql-container",
+        "m03.backup-and-restore"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "You change the image of the database from `postgres:16-alpine` to `postgres:17-alpine`, with the same volume. The container stops with \"database files are incompatible with server\". The data matters. What do you do?",
+        "pt-BR": "Você muda a imagem do banco de `postgres:16-alpine` para `postgres:17-alpine`, com o mesmo volume. O container para com \"database files are incompatible with server\". Os dados importam. O que você faz?",
+        "es": "Cambias la imagen de la base de datos de `postgres:16-alpine` a `postgres:17-alpine`, con el mismo volumen. El contenedor se detiene con \"database files are incompatible with server\". Los datos importan. ¿Qué haces?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Set `restart: unless-stopped`, so that the server can finish the conversion",
+            "pt-BR": "Pôr `restart: unless-stopped`, para o servidor terminar a conversão",
+            "es": "Poner `restart: unless-stopped`, para que el servidor termine la conversión"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Delete the volume, and let the migrations create the data again",
+            "pt-BR": "Apagar o volume e deixar as migrações criarem os dados de novo",
+            "es": "Borrar el volumen y dejar que las migraciones creen los datos de nuevo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Change the owner of the files to user 70, the one of the new image",
+            "pt-BR": "Mudar o dono dos arquivos para o usuário 70, o da imagem nova",
+            "es": "Cambiar el dueño de los archivos al usuario 70, el de la imagen nueva"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Return to version 16, export the data and restore it into a new volume",
+            "pt-BR": "Voltar à versão 16, exportar os dados e restaurar em um volume novo",
+            "es": "Volver a la versión 16, exportar los datos y restaurarlos en un volumen nuevo"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "The server refused to start, so the files are still in the format of version 16, and version 16 can read them. Go back to it, export the data with the backup tool of PostgreSQL and restore it into a new volume with version 17. The old volume stays untouched until you have compared the two. The image does not convert the files, so more starts do not help. The migrations rebuild the tables, not the rows. The message is about the format, not about the owner.",
+        "pt-BR": "O servidor se recusou a iniciar, então os arquivos continuam no formato da versão 16, e a versão 16 consegue lê-los. Volte para ela, exporte os dados com a ferramenta de backup do PostgreSQL e restaure em um volume novo com a versão 17. O volume antigo fica intacto até você comparar os dois. A imagem não converte os arquivos, então iniciar mais vezes não ajuda. As migrações recriam as tabelas, não as linhas. A mensagem fala do formato, não do dono.",
+        "es": "El servidor se negó a iniciar, así que los archivos siguen en el formato de la versión 16, y la versión 16 puede leerlos. Vuelve a ella, exporta los datos con la herramienta de copia de seguridad de PostgreSQL y restáuralos en un volumen nuevo con la versión 17. El volumen anterior queda intacto hasta que compares los dos. La imagen no convierte los archivos, así que iniciar más veces no ayuda. Las migraciones recrean las tablas, no las filas. El mensaje habla del formato, no del dueño."
+      }
+    },
+    {
+      "id": "quiz-senior-08",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.disk-usage",
+        "m08.useful-logs"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The disk of a server is full. `docker system df` adds up to 6 GB, and the folder of the engine takes 190 GB. One busy container has run for eight months with the `json-file` driver and no options. What do you check first?",
+        "pt-BR": "O disco de um servidor está cheio. `docker system df` soma 6 GB, e a pasta da engine ocupa 190 GB. Um container movimentado está em execução há oito meses com o driver `json-file`, sem opções. O que você confere primeiro?",
+        "es": "El disco de un servidor está lleno. `docker system df` suma 6 GB, y la carpeta de la engine ocupa 190 GB. Un contenedor con mucha actividad lleva ocho meses en ejecución con el driver `json-file`, sin opciones. ¿Qué revisas primero?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The log file of that container, which this command does not count",
+            "pt-BR": "O arquivo de log desse container, que esse comando não conta",
+            "es": "El archivo de log de ese contenedor, que ese comando no cuenta"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The build cache, which this command shows only with `--all`",
+            "pt-BR": "O cache de build, que esse comando só mostra com `--all`",
+            "es": "La caché de build, que ese comando solo muestra con `--all`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The volumes without a name, which this command leaves out",
+            "pt-BR": "Os volumes sem nome, que esse comando deixa de fora",
+            "es": "Los volúmenes sin nombre, que ese comando deja fuera"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The shared layers, which this command counts only once",
+            "pt-BR": "As camadas compartilhadas, que esse comando conta uma vez só",
+            "es": "Las capas compartidas, que ese comando cuenta una sola vez"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Without `max-size`, `json-file` grows without a limit, and `docker system df` does not count these logs. That explains the difference and also the eight months. The images, the build cache and the volumes, with or without a name, do appear in the command, so they cannot be the missing 184 GB. For the future, set `max-size` and `max-file`, and create the container again, because a restart keeps the old options.",
+        "pt-BR": "Sem `max-size`, o `json-file` cresce sem limite, e `docker system df` não conta esses logs. Isso explica a diferença e também os oito meses. As imagens, o cache de build e os volumes, com ou sem nome, aparecem no comando, então não podem ser os 184 GB que faltam. Para o futuro, defina `max-size` e `max-file` e crie o container de novo, porque reiniciar mantém as opções antigas.",
+        "es": "Sin `max-size`, `json-file` crece sin límite, y `docker system df` no cuenta esos logs. Eso explica la diferencia y también los ocho meses. Las imágenes, la caché de build y los volúmenes, con o sin nombre, aparecen en el comando, así que no pueden ser los 184 GB que faltan. Para el futuro, define `max-size` y `max-file` y crea el contenedor de nuevo, porque reiniciar conserva las opciones anteriores."
+      }
+    },
+    {
+      "id": "quiz-senior-09",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.security-review",
+        "m04.publishing-ports"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This project runs on a server of an office network, and the data is real. All four comments of the review are true. Which one do you repair first?",
+        "pt-BR": "Este projeto está em execução em um servidor da rede de um escritório, e os dados são reais. Os quatro comentários da revisão são verdadeiros. Qual você corrige primeiro?",
+        "es": "Este proyecto se ejecuta en un servidor de la red de una oficina, y los datos son reales. Los cuatro comentarios de la revisión son verdaderos. ¿Cuál corriges primero?"
+      },
+      "code": "services:\n  api:\n    image: depot-api:1\n    ports:\n      - \"127.0.0.1:8080:8080\"\n  db:\n    image: postgres:17-alpine\n    environment:\n      POSTGRES_PASSWORD: depot\n    ports:\n      - \"5432:5432\"",
+      "language": "yaml",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`db` has no memory limit, so it can take the memory of the server",
+            "pt-BR": "`db` não tem limite de memória, então pode tomar a memória do servidor",
+            "es": "`db` no tiene límite de memoria, así que puede tomar la memoria del servidor"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`db` publishes 5432 on every address, with a password easy to guess",
+            "pt-BR": "`db` publica 5432 em todos os endereços, com uma senha fácil de adivinhar",
+            "es": "`db` publica 5432 en todas las direcciones, con una contraseña fácil de adivinar"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`postgres:17-alpine` has no digest, so the next download can change",
+            "pt-BR": "`postgres:17-alpine` não tem digest, então o próximo download pode mudar",
+            "es": "`postgres:17-alpine` no tiene digest, así que la próxima descarga puede cambiar"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`api` has no health check, so a blocked service looks normal",
+            "pt-BR": "`api` não tem verificação de saúde, então um serviço travado parece normal",
+            "es": "`api` no tiene comprobación de salud, así que un servicio bloqueado parece normal"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Ask who can reach it and what they gain. Port 5432 has no address before it, so anyone on the office network can try the database, and the password is easy to guess: this exposes the data now. Remove the `ports` of `db`, and then change the password. A missing digest creates risk with time. The memory limit and the health check are about operation: useful, but nobody gains access through them.",
+        "pt-BR": "Pergunte quem alcança e o que ganha. A porta 5432 não tem um endereço antes dela, então qualquer pessoa na rede do escritório pode tentar o banco, e a senha é fácil de adivinhar: isso expõe os dados agora. Retire os `ports` de `db` e, depois, troque a senha. A falta do digest cria risco com o tempo. O limite de memória e a verificação de saúde são de operação: úteis, mas ninguém ganha acesso por eles.",
+        "es": "Pregunta quién puede llegar y qué gana. El puerto 5432 no tiene una dirección delante, así que cualquier persona de la red de la oficina puede probar la base de datos, y la contraseña es fácil de adivinar: esto expone los datos ahora. Quita los `ports` de `db` y después cambia la contraseña. La falta del digest crea riesgo con el tiempo. El límite de memoria y la comprobación de salud son de operación: útiles, pero nadie gana acceso por ellos."
+      },
+      "check": {
+        "compose": "services:\n  api:\n    image: depot-api:1\n    ports:\n      - \"127.0.0.1:8080:8080\"\n  db:\n    image: postgres:17-alpine\n    environment:\n      POSTGRES_PASSWORD: depot\n    ports:\n      - \"5432:5432\"\n",
+        "key": "services.db.ports.0.host_ip",
+        "output": "None"
+      }
+    },
+    {
+      "id": "quiz-senior-10",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.running-without-root",
+        "m03.file-permissions"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "`os.access` answers whether the process may read (`R_OK`) or write (`W_OK`) a file. What does a container of this image print?",
+        "pt-BR": "`os.access` responde se o processo pode ler (`R_OK`) ou gravar (`W_OK`) em um arquivo. O que um container desta imagem mostra?",
+        "es": "`os.access` responde si el proceso puede leer (`R_OK`) o escribir (`W_OK`) un archivo. ¿Qué muestra un contenedor de esta imagen?"
+      },
+      "code": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nWORKDIR /srv\nRUN echo \"BOLT-M8 0.40\" > prices.txt\nUSER 10001:10001\nCMD [\"python\", \"-c\", \"import os; print(os.access('prices.txt', os.R_OK), os.access('prices.txt', os.W_OK))\"]",
+      "language": "dockerfile",
+      "answer": "True False",
+      "explanation": {
+        "en": "`RUN` comes before `USER`, so root creates the file and owns it. By default, other users can read it and cannot change it. User 10001 runs the program, so it reads the prices and cannot rewrite them. This is the arrangement that you want for code and fixed data. `chown` is only for the folders where the program really writes.",
+        "pt-BR": "O `RUN` vem antes do `USER`, então root cria o arquivo e é o dono dele. Por padrão, os outros usuários podem ler e não podem alterar. O usuário 10001 executa o programa, então lê os preços e não consegue reescrevê-los. É esse o arranjo que você quer para código e dados fixos. `chown` é só para as pastas em que o programa realmente grava.",
+        "es": "`RUN` va antes de `USER`, así que root crea el archivo y es su dueño. Por defecto, los demás usuarios pueden leerlo y no pueden cambiarlo. El usuario 10001 ejecuta el programa, así que lee los precios y no puede reescribirlos. Es la disposición que quieres para el código y los datos fijos. `chown` es solo para las carpetas donde el programa realmente escribe."
+      },
+      "check": {
+        "dockerfile": "FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76\nWORKDIR /srv\nRUN echo \"BOLT-M8 0.40\" > prices.txt\nUSER 10001:10001\nCMD [\"python\", \"-c\", \"import os; print(os.access('prices.txt', os.R_OK), os.access('prices.txt', os.W_OK))\"]\n",
+        "arguments": [],
+        "output": "True False"
+      }
+    },
+    {
+      "id": "quiz-senior-11",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m02.signals-and-pid-one",
+        "m08.exit-codes-and-states"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A Python worker is PID 1 and has no handler for SIGTERM. Each stop takes 10 seconds, ends with 137 and can cut an order in half. A colleague adds `--init` to `docker run`. What changes?",
+        "pt-BR": "Um worker em Python é o PID 1 e não tem um handler para SIGTERM. Cada parada leva 10 segundos, termina com 137 e pode cortar um pedido no meio. Um colega acrescenta `--init` ao `docker run`. O que muda?",
+        "es": "Un worker de Python es el PID 1 y no tiene un handler para SIGTERM. Cada parada tarda 10 segundos, termina con 137 y puede cortar un pedido por la mitad. Un colega añade `--init` a `docker run`. ¿Qué cambia?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The worker finishes the current order and then ends with 0",
+            "pt-BR": "O worker termina o pedido atual e depois encerra com 0",
+            "es": "El worker termina el pedido actual y después finaliza con 0"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Nothing: Python still ignores SIGTERM and ends with 137",
+            "pt-BR": "Nada: o Python ainda ignora o SIGTERM e termina com 137",
+            "es": "Nada: Python sigue ignorando SIGTERM y termina con 137"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The stop is fast, with 143, but the order is still cut",
+            "pt-BR": "A parada fica rápida, com 143, mas o pedido ainda é cortado",
+            "es": "La parada es rápida, con 143, pero el pedido se sigue cortando"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Docker starts the worker again, and the order continues",
+            "pt-BR": "O Docker inicia o worker de novo, e o pedido continua",
+            "es": "Docker inicia el worker de nuevo, y el pedido continúa"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "With `--init`, a small program is PID 1 and passes the signal on. Python is now a normal process, and without a handler SIGTERM ends it at once, with code 143. The stop became fast, but the order is still cut, only sooner. To protect it, the worker needs a handler that finishes or returns the order, and the order should be saved in a transaction, because SIGKILL and a power failure give no warning.",
+        "pt-BR": "Com `--init`, um programa pequeno é o PID 1 e repassa o sinal. O Python agora é um processo normal e, sem um handler, o SIGTERM o encerra na hora, com o código 143. A parada ficou rápida, mas o pedido ainda é cortado, só que mais cedo. Para protegê-lo, o worker precisa de um handler que termine ou devolva o pedido, e o pedido deve ser gravado em uma transação, porque SIGKILL e uma queda de energia não avisam.",
+        "es": "Con `--init`, un programa pequeño es el PID 1 y pasa la señal. Python ahora es un proceso normal y, sin un handler, SIGTERM lo termina de inmediato, con el código 143. La parada se volvió rápida, pero el pedido se sigue cortando, solo que antes. Para protegerlo, el worker necesita un handler que termine o devuelva el pedido, y el pedido debe guardarse en una transacción, porque SIGKILL y un corte de energía no avisan."
+      }
+    },
+    {
+      "id": "quiz-senior-12",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.beyond-one-machine",
+        "m08.restart-policies"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A parts catalog runs with Compose on one server. The busiest hour uses 35% of the machine, and the users accept five minutes without service on Sundays. Last month, the team restored everything on a new server in 40 minutes, and the contract allows 4 hours. Two failures this year were found by a customer. What do you propose first?",
+        "pt-BR": "Um catálogo de peças é executado com o Compose em um servidor. A hora de maior movimento usa 35% da máquina, e os usuários aceitam cinco minutos sem serviço aos domingos. No mês passado, a equipe restaurou tudo em um servidor novo em 40 minutos, e o contrato permite 4 horas. Duas falhas deste ano foram descobertas por um cliente. O que você propõe primeiro?",
+        "es": "Un catálogo de piezas se ejecuta con Compose en un servidor. La hora de más actividad usa el 35% del equipo, y los usuarios aceptan cinco minutos sin servicio los domingos. El mes pasado, el equipo restauró todo en un servidor nuevo en 40 minutos, y el contrato permite 4 horas. Este año, un cliente descubrió dos fallos. ¿Qué propones primero?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Move to an orchestrator, because one server is never acceptable",
+            "pt-BR": "Mudar para um orquestrador, porque um servidor só nunca é aceitável",
+            "es": "Pasar a un orquestador, porque un solo servidor nunca es aceptable"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Run two copies of the API on the server, for high availability",
+            "pt-BR": "Executar duas cópias da API no servidor, para ter alta disponibilidade",
+            "es": "Ejecutar dos copias de la API en el servidor, para tener alta disponibilidad"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Set `restart: always`, so that the failures repair themselves",
+            "pt-BR": "Definir `restart: always`, para as falhas se corrigirem sozinhas",
+            "es": "Definir `restart: always`, para que los fallos se corrijan solos"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Keep Compose, and add metrics with alerts for the team",
+            "pt-BR": "Manter o Compose e acrescentar métricas com alertas para a equipe",
+            "es": "Mantener Compose y añadir métricas con alertas para el equipo"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "Capacity, updates and recovery are inside what the users accept, so one machine is enough today. The need that nobody covers is to know about a failure before the customers do. An orchestrator would bring cost and knowledge to a problem that does not exist yet. Two copies on the same machine share its disk and its power. `restart: always` can start the service again, but it tells nobody and can hide the defect.",
+        "pt-BR": "A capacidade, as atualizações e a recuperação estão dentro do que os usuários aceitam, então uma máquina basta hoje. A necessidade que ninguém atende é saber de uma falha antes dos clientes. Um orquestrador traria custo e conhecimento novo para um problema que ainda não existe. Duas cópias na mesma máquina dividem o disco e a energia dela. `restart: always` pode iniciar o serviço de novo, mas não avisa ninguém e pode esconder o defeito.",
+        "es": "La capacidad, las actualizaciones y la recuperación están dentro de lo que aceptan los usuarios, así que hoy basta un equipo. La necesidad que nadie cubre es enterarse de un fallo antes que los clientes. Un orquestador traería costo y conocimiento nuevo para un problema que todavía no existe. Dos copias en el mismo equipo comparten su disco y su energía. `restart: always` puede iniciar el servicio de nuevo, pero no avisa a nadie y puede ocultar el defecto."
+      }
+    }
+  ]
+}

@@ -31,8 +31,10 @@ def contract_errors(name):
     if not exercise["startErrors"] or not exercise["defects"]:
         problems.append(name + ": the start or the planted defects are missing")
     compare("start", folder / "start" / exercise["file"], exercise["startErrors"])
-    text = answer.read_text(encoding="utf-8")
     for defect in exercise["defects"]:
+        # A defect is in the file that the learner edits, unless it names another one.
+        target = defect.get("file", exercise["file"])
+        text = (answer.parent / target).read_text(encoding="utf-8")
         if text.count(defect["find"]) != 1 or not defect["errors"]:
             problems.append("%s: %s: invalid planted defect" % (name, defect["name"]))
             continue
@@ -40,7 +42,7 @@ def contract_errors(name):
             # Other files of the answer, such as a second Compose file, are part of what is checked.
             shutil.copytree(answer.parent, temporary, dirs_exist_ok=True)
             path = Path(temporary) / exercise["file"]
-            path.write_text(text.replace(defect["find"], defect["replace"]), encoding="utf-8")
+            (Path(temporary) / target).write_text(text.replace(defect["find"], defect["replace"]), encoding="utf-8")
             compare(defect["name"], path, defect["errors"])
     return problems
 

@@ -1,0 +1,43 @@
+name: shared-photos
+
+services:
+  camera:
+    build: ../photos
+    image: shared-photos:1
+    command: ["python", "camera.py"]
+    user: "0:0"
+    volumes:
+      - photos:/photos
+    healthcheck:
+      test: ["CMD", "python", "-c", "open('/photos/harbor.txt')"]
+      interval: 1s
+      timeout: 3s
+      retries: 5
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  gallery:
+    build: ../photos
+    image: shared-photos:1
+    command: ["python", "gallery.py"]
+    user: "10002:10002"
+    volumes:
+      - photos:/photos
+    depends_on:
+      camera:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  photos:

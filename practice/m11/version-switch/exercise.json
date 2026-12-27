@@ -1,0 +1,110 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "stock-blue",
+    "stock-green",
+    "desk"
+  ],
+  "volumes": [],
+  "published": {},
+  "mounts": {},
+  "internal": [
+    "shop"
+  ],
+  "networks": {
+    "stock-blue": [
+      "shop"
+    ],
+    "stock-green": [
+      "shop"
+    ],
+    "desk": [
+      "shop"
+    ]
+  },
+  "depends": {
+    "desk": {
+      "stock-green": "service_healthy"
+    }
+  },
+  "healthchecks": [
+    "stock-blue",
+    "stock-green"
+  ],
+  "settings": {
+    "stock-blue": {
+      "networks.shop.aliases": "None"
+    },
+    "stock-green": {
+      "networks.shop.aliases.0": "stock"
+    },
+    "desk": {
+      "environment.STOCK_URL": "http://stock:9000"
+    }
+  },
+  "probes": [
+    {
+      "service": "desk",
+      "command": [
+        "python",
+        "ask.py",
+        "20"
+      ],
+      "output": [
+        "green 20"
+      ]
+    },
+    {
+      "service": "desk",
+      "command": [
+        "python",
+        "ask.py",
+        "1",
+        "http://stock-blue:9000"
+      ],
+      "output": [
+        "blue 1"
+      ]
+    }
+  ],
+  "startErrors": [
+    "desk: does not wait for stock-green (service_healthy)",
+    "stock-blue: networks.shop.aliases is not None",
+    "desk: environment.STOCK_URL is not http://stock:9000"
+  ],
+  "defects": [
+    {
+      "name": "both versions with the shared name",
+      "find": "without the shared name.\n      shop:\n",
+      "replace": "without the shared name.\n      shop:\n        aliases:\n          - stock\n",
+      "errors": [
+        "stock-blue: networks.shop.aliases is not None"
+      ]
+    },
+    {
+      "name": "new version without the shared name",
+      "find": "      shop:\n        aliases:\n          - stock\n",
+      "replace": "      shop:\n",
+      "errors": [
+        "stock-green: networks.shop.aliases.0 is not stock"
+      ]
+    },
+    {
+      "name": "desk tied to one version",
+      "find": "http://stock:9000",
+      "replace": "http://stock-blue:9000",
+      "errors": [
+        "desk: environment.STOCK_URL is not http://stock:9000"
+      ]
+    },
+    {
+      "name": "desk waits for the old version",
+      "find": "      stock-green:\n        condition",
+      "replace": "      stock-blue:\n        condition",
+      "errors": [
+        "desk: does not wait for stock-green (service_healthy)"
+      ]
+    }
+  ]
+}

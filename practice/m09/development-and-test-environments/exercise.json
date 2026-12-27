@@ -1,0 +1,216 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "files": [
+    "compose.yaml",
+    "compose.dev.yaml"
+  ],
+  "services": [
+    "api",
+    "db",
+    "migrate"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "networks": {
+    "api": [
+      "back",
+      "front"
+    ],
+    "db": [
+      "back"
+    ],
+    "migrate": [
+      "back"
+    ]
+  },
+  "internal": [
+    "back"
+  ],
+  "depends": {
+    "migrate": {
+      "db": "service_healthy"
+    },
+    "api": {
+      "migrate": "service_completed_successfully"
+    }
+  },
+  "healthchecks": [
+    "db"
+  ],
+  "secrets": {
+    "api": [
+      "db_password"
+    ],
+    "db": [
+      "db_password"
+    ],
+    "migrate": [
+      "db_password"
+    ]
+  },
+  "config": {
+    "name": "stock-dev",
+    "services.api.develop.watch.0.action": "rebuild"
+  },
+  "password": true,
+  "variants": {
+    "test": {
+      "files": [
+        "compose.yaml",
+        "compose.test.yaml"
+      ],
+      "services": [
+        "api",
+        "db",
+        "migrate",
+        "tests"
+      ],
+      "volumes": [],
+      "mounts": {},
+      "published": {},
+      "networks": {
+        "api": [
+          "back"
+        ],
+        "db": [
+          "back"
+        ],
+        "migrate": [
+          "back"
+        ],
+        "tests": [
+          "back"
+        ]
+      },
+      "internal": [
+        "back"
+      ],
+      "depends": {
+        "migrate": {
+          "db": "service_healthy"
+        },
+        "api": {
+          "migrate": "service_completed_successfully"
+        },
+        "tests": {
+          "api": "service_healthy"
+        }
+      },
+      "healthchecks": [
+        "db"
+      ],
+      "secrets": {
+        "api": [
+          "db_password"
+        ],
+        "db": [
+          "db_password"
+        ],
+        "migrate": [
+          "db_password"
+        ]
+      },
+      "config": {
+        "name": "stock-test",
+        "services.db.volumes": "None",
+        "services.db.tmpfs.2": "/var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m"
+      },
+      "password": true,
+      "steps": [
+        {
+          "arguments": [
+            "run",
+            "--rm",
+            "-T",
+            "tests"
+          ],
+          "output": [
+            "ok: a new item is stored",
+            "ok: a negative quantity is refused",
+            "ok: the refused item changed nothing"
+          ]
+        }
+      ]
+    }
+  },
+  "startErrors": [
+    "name is not stock-dev",
+    "services.api.develop.watch.0.action is not rebuild",
+    "[test] api: this service must not publish a port",
+    "[test] api: networks are back, front, not back",
+    "[test] name is not stock-test",
+    "[test] services.db.volumes is not None",
+    "[test] services.db.tmpfs.2 is not /var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m"
+  ],
+  "defects": [
+    {
+      "name": "tests under the name of development",
+      "file": "compose.test.yaml",
+      "find": "name: stock-test",
+      "replace": "name: stock-dev",
+      "errors": [
+        "[test] name is not stock-test"
+      ]
+    },
+    {
+      "name": "test database in a volume",
+      "file": "compose.test.yaml",
+      "find": "    tmpfs:\n      - /var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m",
+      "replace": "    volumes:\n      - /var/lib/postgresql/data",
+      "errors": [
+        "[test] services.db.volumes is not None",
+        "[test] services.db.tmpfs.2 is not /var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m"
+      ]
+    },
+    {
+      "name": "port for every environment",
+      "find": "    tmpfs:\n      - /tmp\n    networks",
+      "replace": "    ports:\n      - \"127.0.0.1:${STOCKYARD_PORT:-8080}:8080\"\n    tmpfs:\n      - /tmp\n    networks",
+      "errors": [
+        "[test] api: this service must not publish a port"
+      ]
+    },
+    {
+      "name": "test database without a place",
+      "file": "compose.test.yaml",
+      "find": "    tmpfs:\n      - /var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m",
+      "replace": "    init: true",
+      "errors": [
+        "[test] services.db.tmpfs.2 is not /var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m"
+      ]
+    },
+    {
+      "name": "development without its volume",
+      "file": "compose.dev.yaml",
+      "find": "  db:\n    volumes:\n      - data:/var/lib/postgresql/data\n\n",
+      "replace": "",
+      "errors": [
+        "missing data volume",
+        "db: no volume at /var/lib/postgresql/data"
+      ]
+    },
+    {
+      "name": "API without the network of its port",
+      "file": "compose.dev.yaml",
+      "find": "    networks:\n      - front\n",
+      "replace": "",
+      "errors": [
+        "api: networks are back, not back, front"
+      ]
+    },
+    {
+      "name": "synchronized code in a read-only container",
+      "file": "compose.dev.yaml",
+      "find": "action: rebuild",
+      "replace": "action: sync+restart\n          target: /srv/app",
+      "errors": [
+        "services.api.develop.watch.0.action is not rebuild"
+      ]
+    }
+  ]
+}

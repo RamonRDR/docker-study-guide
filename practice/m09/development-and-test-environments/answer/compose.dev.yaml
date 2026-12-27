@@ -1,0 +1,23 @@
+# Development: a port on this machine, data that stays, and a new image after each change.
+name: stock-dev
+
+services:
+  db:
+    volumes:
+      - data:/var/lib/postgresql/data
+
+  api:
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    networks:
+      - front
+    develop:
+      watch:
+        - action: rebuild
+          path: ../../../../stockyard-postgresql/app
+
+networks:
+  front:
+
+volumes:
+  data:

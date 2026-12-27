@@ -1,0 +1,83 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "catalog",
+    "kiosk"
+  ],
+  "volumes": [],
+  "published": {},
+  "mounts": {},
+  "depends": {
+    "kiosk": {
+      "catalog": "service_healthy"
+    }
+  },
+  "healthchecks": [
+    "catalog"
+  ],
+  "settings": {
+    "catalog": {
+      "healthcheck.test.1": "python",
+      "healthcheck.test.2": "check.py",
+      "healthcheck.test.3": "/ready",
+      "healthcheck.start_period": "15s"
+    }
+  },
+  "probes": [
+    {
+      "service": "kiosk",
+      "command": [
+        "python",
+        "-c",
+        "print(open('/tmp/screen.txt').read())"
+      ],
+      "output": [
+        "3 products"
+      ]
+    }
+  ],
+  "startErrors": [
+    "kiosk: does not wait for catalog (service_healthy)",
+    "catalog: healthcheck.test.1 is not python",
+    "catalog: healthcheck.test.2 is not check.py",
+    "catalog: healthcheck.test.3 is not /ready",
+    "catalog: healthcheck.start_period is not 15s"
+  ],
+  "defects": [
+    {
+      "name": "check with a program that the image does not have",
+      "find": "\"python\", \"check.py\", \"/ready\"",
+      "replace": "\"curl\", \"--fail\", \"http://127.0.0.1:9000/ready\"",
+      "errors": [
+        "catalog: healthcheck.test.1 is not python",
+        "catalog: healthcheck.test.2 is not check.py",
+        "catalog: healthcheck.test.3 is not /ready"
+      ]
+    },
+    {
+      "name": "check of the wrong question",
+      "find": "\"check.py\", \"/ready\"",
+      "replace": "\"check.py\", \"/alive\"",
+      "errors": [
+        "catalog: healthcheck.test.3 is not /ready"
+      ]
+    },
+    {
+      "name": "no time to start",
+      "find": "      start_period: 15s\n",
+      "replace": "",
+      "errors": [
+        "catalog: healthcheck.start_period is not 15s"
+      ]
+    },
+    {
+      "name": "kiosk waits only for the start",
+      "find": "condition: service_healthy",
+      "replace": "condition: service_started",
+      "errors": [
+        "kiosk: does not wait for catalog (service_healthy)"
+      ]
+    }
+  ]
+}

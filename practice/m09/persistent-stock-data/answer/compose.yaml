@@ -1,0 +1,64 @@
+name: stock-safe
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  api:
+    <<: *hardening
+    build: ../../../../stockyard
+    image: stock-safe-api:1
+    environment:
+      STOCKYARD_DB: /data/stockyard.db
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    volumes:
+      - data:/data
+    tmpfs:
+      - /tmp
+
+  # The next three start only with "docker compose run".
+  backup:
+    <<: *hardening
+    build: ./keeper
+    image: stock-safe-keeper:1
+    command: ["python", "backup.py"]
+    scale: 0
+    network_mode: none
+    volumes:
+      # It reads the stock and writes only the copy.
+      - data:/data:ro
+      - backups:/backups
+
+  restore:
+    <<: *hardening
+    build: ./keeper
+    image: stock-safe-keeper:1
+    command: ["python", "restore.py"]
+    scale: 0
+    network_mode: none
+    volumes:
+      - backups:/backups:ro
+      # Never the volume of the API: a bad backup must not destroy the original.
+      - trial:/data
+
+  # The same API on the restored volume, to read it as the shop would.
+  inspect:
+    <<: *hardening
+    image: stock-safe-api:1
+    command: ["python", "-c", "from app.server import connect; print(connect('/data/stockyard.db').execute('SELECT sku, quantity FROM items ORDER BY sku').fetchall())"]
+    scale: 0
+    network_mode: none
+    volumes:
+      - trial:/data
+    tmpfs:
+      - /tmp
+
+volumes:
+  data:
+  backups:
+  trial:

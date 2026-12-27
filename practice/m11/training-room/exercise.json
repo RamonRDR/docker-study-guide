@@ -1,0 +1,49 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "config": {
+    "name": "training-room",
+    "services.api.ports.0.published": "8090",
+    "volumes.data.name": "training-room_data"
+  },
+  "startErrors": [
+    "name is not training-room",
+    "services.api.ports.0.published is not 8090",
+    "volumes.data.name is not training-room_data"
+  ],
+  "defects": [
+    {
+      "name": "project name of the shop",
+      "find": "name: training-room\n",
+      "replace": "name: stockyard\n",
+      "errors": [
+        "name is not training-room",
+        "volumes.data.name is not training-room_data"
+      ]
+    },
+    {
+      "name": "port of the shop",
+      "find": "-8090",
+      "replace": "-8080",
+      "errors": [
+        "services.api.ports.0.published is not 8090"
+      ]
+    },
+    {
+      "name": "volume of the shop",
+      "find": "\nvolumes:\n  data:\n",
+      "replace": "\nvolumes:\n  data:\n    name: stockyard_data\n",
+      "errors": [
+        "volumes.data.name is not training-room_data"
+      ]
+    },
+    {
+      "name": "port open to the network",
+      "find": "\"127.0.0.1:",
+      "replace": "\"",
+      "errors": [
+        "api: port published beyond this machine"
+      ]
+    }
+  ]
+}

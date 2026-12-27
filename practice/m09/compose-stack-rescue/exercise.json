@@ -1,0 +1,184 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "db",
+    "gateway",
+    "migrate"
+  ],
+  "volumes": [
+    "data"
+  ],
+  "published": {
+    "gateway": 8090
+  },
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "networks": {
+    "db": [
+      "storage"
+    ],
+    "migrate": [
+      "storage"
+    ],
+    "api": [
+      "internal",
+      "storage"
+    ],
+    "gateway": [
+      "internal",
+      "public"
+    ]
+  },
+  "internal": [
+    "internal",
+    "storage"
+  ],
+  "depends": {
+    "migrate": {
+      "db": "service_healthy"
+    },
+    "api": {
+      "migrate": "service_completed_successfully"
+    },
+    "gateway": {
+      "api": "service_healthy"
+    }
+  },
+  "healthchecks": [
+    "db"
+  ],
+  "secrets": {
+    "api": [
+      "db_password"
+    ],
+    "db": [
+      "db_password"
+    ],
+    "migrate": [
+      "db_password"
+    ]
+  },
+  "settings": {
+    "db": {
+      "environment.PGDATA": "/var/lib/postgresql/data",
+      "tmpfs.1": "/run/postgresql:uid=70,gid=70,mode=0775",
+      "healthcheck.test.5": "5432"
+    },
+    "migrate": {
+      "environment.DB_PASSWORD_FILE": "/run/secrets/db_password"
+    },
+    "api": {
+      "cpus": "0.5"
+    },
+    "gateway": {
+      "environment.UPSTREAM": "http://api:8080"
+    }
+  },
+  "password": true,
+  "steps": [
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "gateway",
+        "python",
+        "-c",
+        "import json, urllib.request as u; u.urlopen('http://127.0.0.1:8090/items', json.dumps({'sku': 'CHAIN-2', 'quantity': 9}).encode()); print(u.urlopen('http://127.0.0.1:8090/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\":\"BOLT-M8\",\"quantity\":12},{\"sku\":\"CHAIN-2\",\"quantity\":9},{\"sku\":\"NUT-M8\",\"quantity\":30}]"
+      ]
+    },
+    {
+      "arguments": [
+        "up",
+        "--detach",
+        "--wait",
+        "--force-recreate",
+        "db"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "gateway",
+        "python",
+        "-c",
+        "import json, urllib.request as u; print(u.urlopen('http://127.0.0.1:8090/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\":\"BOLT-M8\",\"quantity\":12},{\"sku\":\"CHAIN-2\",\"quantity\":9},{\"sku\":\"NUT-M8\",\"quantity\":30}]"
+      ]
+    }
+  ],
+  "startErrors": [
+    "gateway: networks are public, not internal, public",
+    "db: environment.PGDATA is not /var/lib/postgresql/data",
+    "db: tmpfs.1 is not /run/postgresql:uid=70,gid=70,mode=0775",
+    "db: healthcheck.test.5 is not 5432",
+    "migrate: environment.DB_PASSWORD_FILE is not /run/secrets/db_password",
+    "api: cpus is not 0.5"
+  ],
+  "defects": [
+    {
+      "name": "socket folder of root",
+      "find": "/run/postgresql:uid=70,gid=70,mode=0775",
+      "replace": "/run/postgresql:mode=0755",
+      "errors": [
+        "db: tmpfs.1 is not /run/postgresql:uid=70,gid=70,mode=0775"
+      ]
+    },
+    {
+      "name": "check on another port",
+      "find": "\"5432\"",
+      "replace": "\"5433\"",
+      "errors": [
+        "db: healthcheck.test.5 is not 5432"
+      ]
+    },
+    {
+      "name": "path of the secret",
+      "find": "DB_PASSWORD_FILE: /run/secrets/db_password\n    secrets:\n      - db_password\n    networks:",
+      "replace": "DB_PASSWORD_FILE: /run/secrets/db-password\n    secrets:\n      - db_password\n    networks:",
+      "errors": [
+        "migrate: environment.DB_PASSWORD_FILE is not /run/secrets/db_password"
+      ]
+    },
+    {
+      "name": "API almost without processor",
+      "find": "cpus: 0.5",
+      "replace": "cpus: 0.02",
+      "errors": [
+        "api: cpus is not 0.5"
+      ]
+    },
+    {
+      "name": "gateway without a way to the API",
+      "find": "      - public\n      - internal\n    depends",
+      "replace": "      - public\n    depends",
+      "errors": [
+        "gateway: networks are public, not internal, public"
+      ]
+    },
+    {
+      "name": "database in memory",
+      "find": "PGDATA: /var/lib/postgresql/data",
+      "replace": "PGDATA: /tmp/pgdata",
+      "errors": [
+        "db: environment.PGDATA is not /var/lib/postgresql/data"
+      ]
+    },
+    {
+      "name": "gateway moved to the network of the database",
+      "find": "      - public\n      - internal\n    depends",
+      "replace": "      - public\n      - storage\n    depends",
+      "errors": [
+        "gateway: networks are public, storage, not internal, public"
+      ]
+    }
+  ]
+}

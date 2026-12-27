@@ -1,0 +1,21 @@
+name: courier-token
+
+services:
+  courier:
+    build: ../courier
+    image: courier-token:1
+    command: ["python", "courier.py", "--token", "not-a-real-courier-token"]
+    environment:
+      COURIER_TOKEN: not-a-real-courier-token
+    healthcheck:
+      test: ["CMD", "python", "check.py", "not-a-real-courier-token"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,21 @@
+name: packing-worker
+
+services:
+  worker:
+    build: ../packing
+    image: packing-worker:1
+    stop_grace_period: 1s
+    restart: "no"
+    mem_limit: 64m
+    volumes:
+      - parcels:/parcels
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  parcels:

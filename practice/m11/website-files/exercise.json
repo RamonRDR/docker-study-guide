@@ -1,0 +1,62 @@
+{
+  "kind": "lines",
+  "file": ".dockerignore",
+  "context": "exercise",
+  "required": [
+    "**/*.draft",
+    "!site/example.draft",
+    "**/private",
+    "**/*.csv"
+  ],
+  "order": [
+    [
+      "**/*.draft",
+      "!site/example.draft"
+    ]
+  ],
+  "output": [
+    "site/breads/rye.html",
+    "site/cakes/carrot.html",
+    "site/example.draft",
+    "site/index.html"
+  ],
+  "startErrors": [
+    "missing instruction: **/private",
+    "missing instruction: **/*.csv",
+    "wrong order: **/*.draft must come before !site/example.draft"
+  ],
+  "defects": [
+    {
+      "name": "exception before its rule",
+      "find": "**/*.draft\n!site/example.draft\n",
+      "replace": "!site/example.draft\n**/*.draft\n",
+      "errors": [
+        "wrong order: **/*.draft must come before !site/example.draft"
+      ]
+    },
+    {
+      "name": "folder refused only at the top",
+      "find": "**/private",
+      "replace": "private",
+      "errors": [
+        "missing instruction: **/private"
+      ]
+    },
+    {
+      "name": "orders refused only in one folder",
+      "find": "**/*.csv",
+      "replace": "site/*.csv",
+      "errors": [
+        "missing instruction: **/*.csv"
+      ]
+    },
+    {
+      "name": "drafts refused only at the top",
+      "find": "**/*.draft",
+      "replace": "*.draft",
+      "errors": [
+        "missing instruction: **/*.draft"
+      ]
+    }
+  ]
+}

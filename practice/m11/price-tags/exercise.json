@@ -1,0 +1,53 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY tags.py prices.csv ./",
+    "COPY layouts ./layouts",
+    "CMD [\"python\", \"tags.py\"]"
+  ],
+  "output": [
+    "[ Rye bread | 4.20 ]",
+    "[ Carrot cake | 3.10 ]"
+  ],
+  "startErrors": [
+    "missing instruction: COPY tags.py prices.csv ./",
+    "missing instruction: COPY layouts ./layouts",
+    "missing instruction: CMD [\"python\", \"tags.py\"]"
+  ],
+  "defects": [
+    {
+      "name": "prices not copied",
+      "find": "COPY tags.py prices.csv ./",
+      "replace": "COPY tags.py ./",
+      "errors": [
+        "missing instruction: COPY tags.py prices.csv ./"
+      ]
+    },
+    {
+      "name": "folder copied without its name",
+      "find": "COPY layouts ./layouts",
+      "replace": "COPY layouts ./",
+      "errors": [
+        "missing instruction: COPY layouts ./layouts"
+      ]
+    },
+    {
+      "name": "command with another file name",
+      "find": "\"tags.py\"]",
+      "replace": "\"tag.py\"]",
+      "errors": [
+        "missing instruction: CMD [\"python\", \"tags.py\"]"
+      ]
+    },
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+name: stock-rescue
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    <<: *hardening
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_USER: stockyard
+      POSTGRES_DB: stockyard
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      PGDATA: /var/lib/postgresql/data
+    secrets:
+      - db_password
+    volumes:
+      - data:/var/lib/postgresql/data
+    tmpfs:
+      - /tmp
+      - /run/postgresql:uid=70,gid=70,mode=0775
+    networks:
+      - storage
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--port", "5432", "--username", "stockyard"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+    restart: on-failure:2
+
+  migrate:
+    <<: *hardening
+    build: ../../../../stockyard-postgresql
+    image: stock-rescue-api:1
+    command: ["python", "-m", "app.migrate"]
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    networks:
+      - storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *hardening
+    build: ../../../../stockyard-postgresql
+    image: stock-rescue-api:1
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    cpus: 0.5
+    mem_limit: 128m
+    tmpfs:
+      - /tmp
+    networks:
+      - storage
+      - internal
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  gateway:
+    <<: *hardening
+    build: ./gateway
+    image: stock-rescue-gateway:1
+    environment:
+      UPSTREAM: http://api:8080
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8090"
+    networks:
+      - public
+      - internal
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  public:
+  internal:
+    internal: true
+  storage:
+    internal: true
+
+volumes:
+  data:
+
+secrets:
+  db_password:
+    file: ../../../../stockyard-postgresql/secrets/db_password.txt

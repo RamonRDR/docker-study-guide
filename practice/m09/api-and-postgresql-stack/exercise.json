@@ -1,0 +1,232 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "api",
+    "db",
+    "migrate"
+  ],
+  "volumes": [
+    "pgdata"
+  ],
+  "mounts": {
+    "db": "/var/lib/postgresql/data"
+  },
+  "networks": {
+    "api": [
+      "counter",
+      "storage"
+    ],
+    "db": [
+      "storage"
+    ],
+    "migrate": [
+      "storage"
+    ]
+  },
+  "internal": [
+    "storage"
+  ],
+  "depends": {
+    "migrate": {
+      "db": "service_healthy"
+    },
+    "api": {
+      "db": "service_healthy",
+      "migrate": "service_completed_successfully"
+    }
+  },
+  "healthchecks": [
+    "db"
+  ],
+  "secrets": {
+    "api": [
+      "branch_password"
+    ],
+    "db": [
+      "branch_password"
+    ],
+    "migrate": [
+      "branch_password"
+    ]
+  },
+  "noVariables": {
+    "db": [
+      "POSTGRES_PASSWORD"
+    ],
+    "api": [
+      "DB_PASSWORD"
+    ]
+  },
+  "settings": {
+    "db": {
+      "environment.POSTGRES_DB": "branch_stock",
+      "environment.POSTGRES_USER": "branch_app",
+      "mem_limit": "268435456",
+      "stop_grace_period": "30s",
+      "restart": "unless-stopped"
+    },
+    "migrate": {
+      "environment.DB_NAME": "branch_stock",
+      "environment.DB_USER": "branch_app"
+    },
+    "api": {
+      "environment.DB_NAME": "branch_stock",
+      "environment.DB_USER": "branch_app",
+      "mem_limit": "134217728",
+      "restart": "unless-stopped"
+    }
+  },
+  "password": true,
+  "steps": [
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json, urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8080/items', json.dumps({'sku': 'HINGE-90', 'quantity': 6}).encode(), {'Content-Type': 'application/json'})); print(u.urlopen('http://127.0.0.1:8080/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\":\"BOLT-M8\",\"quantity\":12},{\"sku\":\"HINGE-90\",\"quantity\":6},{\"sku\":\"NUT-M8\",\"quantity\":30}]"
+      ]
+    },
+    {
+      "arguments": [
+        "up",
+        "--detach",
+        "--wait",
+        "--force-recreate",
+        "db"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "api",
+        "python",
+        "-c",
+        "import json, urllib.request as u; print(u.urlopen('http://127.0.0.1:8080/items').read().decode())"
+      ],
+      "output": [
+        "[{\"sku\":\"BOLT-M8\",\"quantity\":12},{\"sku\":\"HINGE-90\",\"quantity\":6},{\"sku\":\"NUT-M8\",\"quantity\":30}]"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "db",
+        "psql",
+        "--username",
+        "branch_app",
+        "--dbname",
+        "branch_stock",
+        "--tuples-only",
+        "--no-align",
+        "--command",
+        "SELECT count(*) FROM schema_migrations"
+      ],
+      "output": [
+        "2"
+      ]
+    }
+  ],
+  "startErrors": [
+    "api: writable root filesystem",
+    "api: Linux capabilities not dropped",
+    "api: privilege escalation allowed",
+    "db: writable root filesystem",
+    "db: Linux capabilities not dropped",
+    "db: privilege escalation allowed",
+    "migrate: writable root filesystem",
+    "migrate: Linux capabilities not dropped",
+    "migrate: privilege escalation allowed",
+    "missing pgdata volume",
+    "api: container port 8080 is not published",
+    "db: no volume at /var/lib/postgresql/data",
+    "network storage: not internal",
+    "api: networks are default, not counter, storage",
+    "db: networks are default, not storage",
+    "migrate: networks are default, not storage",
+    "migrate: does not wait for db (service_healthy)",
+    "api: does not wait for db (service_healthy)",
+    "api: does not wait for migrate (service_completed_successfully)",
+    "db: no health check",
+    "api: no secret branch_password",
+    "db: no secret branch_password",
+    "migrate: no secret branch_password",
+    "db: environment.POSTGRES_DB is not branch_stock",
+    "db: environment.POSTGRES_USER is not branch_app",
+    "db: mem_limit is not 268435456",
+    "db: stop_grace_period is not 30s",
+    "db: restart is not unless-stopped",
+    "migrate: environment.DB_NAME is not branch_stock",
+    "migrate: environment.DB_USER is not branch_app",
+    "api: environment.DB_NAME is not branch_stock",
+    "api: environment.DB_USER is not branch_app",
+    "api: mem_limit is not 134217728",
+    "api: restart is not unless-stopped"
+  ],
+  "defects": [
+    {
+      "name": "API in the default database",
+      "find": "  DB_NAME: branch_stock\n",
+      "replace": "",
+      "errors": [
+        "migrate: environment.DB_NAME is not branch_stock",
+        "api: environment.DB_NAME is not branch_stock"
+      ]
+    },
+    {
+      "name": "database reachable from the counter network",
+      "find": "    networks:\n      - storage\n    healthcheck",
+      "replace": "    networks:\n      - counter\n      - storage\n    healthcheck",
+      "errors": [
+        "db: networks are counter, storage, not storage"
+      ]
+    },
+    {
+      "name": "network with a way out",
+      "find": "  storage:\n    internal: true",
+      "replace": "  storage:",
+      "errors": [
+        "network storage: not internal"
+      ]
+    },
+    {
+      "name": "port of the database open",
+      "find": "    mem_limit: 256m\n",
+      "replace": "    mem_limit: 256m\n    ports:\n      - \"127.0.0.1:5432:5432\"\n",
+      "errors": [
+        "db: this service must not publish a port"
+      ]
+    },
+    {
+      "name": "API before the tables",
+      "find": "        condition: service_completed_successfully",
+      "replace": "        condition: service_started",
+      "errors": [
+        "api: does not wait for migrate (service_completed_successfully)"
+      ]
+    },
+    {
+      "name": "password in a variable",
+      "find": "      POSTGRES_PASSWORD_FILE: /run/secrets/branch_password",
+      "replace": "      POSTGRES_PASSWORD: not-a-real-password",
+      "errors": [
+        "db: remove the variable POSTGRES_PASSWORD"
+      ]
+    },
+    {
+      "name": "short time to stop",
+      "find": "    stop_grace_period: 30s\n",
+      "replace": "",
+      "errors": [
+        "db: stop_grace_period is not 30s"
+      ]
+    }
+  ]
+}

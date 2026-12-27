@@ -56,6 +56,17 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-05.03 · The checker accepts each answer, with and without `--run`, and rejects the start and every planted defect
 - [x] AC-05.04 · 100 reference entries in 12 categories, with the same code in three languages and a link to a published lesson and to the official documentation
 - [x] AC-05.05 · Tests fail when an entry loses a field, or when an example opens a port to other machines or uses privileged mode
-- [ ] AC-05.06 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-05.07 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-05.08 · Authorized squash and check of main after the merge
+- [x] AC-05.06 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-05.07 · Codex Review and separate audit on the exact HEAD
+- [x] AC-05.08 · Authorized squash and check of main after the merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Eight projects with solutions in three languages: three Junior, three Mid-level and two Senior
+- [x] AC-06.02 · 36 quizzes, 12 challenges, 24 questions and three mock interviews of 30, 45 and 60 minutes, each with its answer
+- [x] AC-06.03 · The checker accepts the answer of each project and challenge, with and without `--run`, and rejects the start and every planted defect
+- [x] AC-06.04 · The pages of the assessments are equal to their data, and the quizzes about the output of Docker are proved with real containers
+- [x] AC-06.05 · Tests fail when a count, a language, an answer or a link to a lesson is missing
+- [ ] AC-06.06 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-06.07 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-06.08 · Authorized squash and check of main after the merge

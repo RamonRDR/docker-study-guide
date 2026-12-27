@@ -1,0 +1,25 @@
+name: packing-worker
+
+services:
+  worker:
+    build: ../packing
+    image: packing-worker:1
+    # The longest parcel takes 25 seconds; the default would allow only 10.
+    stop_grace_period: 30s
+    restart: unless-stopped
+    mem_limit: 64m
+    # Equal to the memory: no swap on top of it.
+    memswap_limit: 64m
+    pids_limit: 50
+    volumes:
+      - parcels:/parcels
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  parcels:

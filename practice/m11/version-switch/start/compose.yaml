@@ -1,0 +1,51 @@
+name: version-switch
+
+x-stock: &stock
+  build: ../stock
+  image: version-switch:1
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  healthcheck:
+    test: ["CMD", "python", "ask.py", "1", "http://127.0.0.1:9000"]
+    interval: 1s
+    timeout: 3s
+    retries: 10
+
+services:
+  stock-blue:
+    <<: *stock
+    environment:
+      VERSION: blue
+    networks:
+      shop:
+        aliases:
+          - stock
+
+  stock-green:
+    <<: *stock
+    environment:
+      VERSION: green
+    networks:
+      shop:
+        aliases:
+          - stock
+
+  desk:
+    <<: *stock
+    command: ["python", "desk.py"]
+    environment:
+      STOCK_URL: http://stock-blue:9000
+    networks:
+      shop:
+    healthcheck:
+      disable: true
+    depends_on:
+      stock-blue:
+        condition: service_healthy
+
+networks:
+  shop:
+    internal: true

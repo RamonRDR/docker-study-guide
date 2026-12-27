@@ -1,0 +1,23 @@
+# Tests: no port, and a database in memory that ends with its container.
+name: stock-test
+
+services:
+  db:
+    tmpfs:
+      - /var/lib/postgresql/data:uid=70,gid=70,mode=0700,size=256m
+
+  # It starts only with "docker compose run".
+  tests:
+    build: ./checks
+    image: stock-environments-tests:1
+    scale: 0
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - back
+    depends_on:
+      api:
+        condition: service_healthy

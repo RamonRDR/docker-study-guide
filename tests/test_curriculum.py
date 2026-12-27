@@ -8,9 +8,8 @@ from scripts.validate_curriculum import (
 )
 
 
-# Modules whose lessons are all published; extend once per module sprint.
-PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M10")
-PUBLISHED_ENTRIES = ()
+# Every entry is published. This list stays, so that no change can unpublish a module by accident.
+PUBLISHED_MODULES = tuple("M%02d" % number for number in range(12))
 
 class CurriculumTests(unittest.TestCase):
     @classmethod
@@ -45,8 +44,8 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(all(e["status"] == "planned" for e in entries))
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
-                         [e["id"] for e in actual if e["moduleId"] in PUBLISHED_MODULES or e["id"] in PUBLISHED_ENTRIES])
-        self.assertEqual(self.published["status"], "planned" if not PUBLISHED_MODULES else "in-progress")
+                         [e["id"] for e in actual if e["moduleId"] in PUBLISHED_MODULES])
+        self.assertEqual(self.published["status"], "published")
 
     def test_negative_fixtures(self):
         for fixture in self.fixtures:

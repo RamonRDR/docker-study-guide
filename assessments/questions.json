@@ -1,0 +1,948 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "question-junior-01",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m01.image-and-container",
+        "m03.ephemeral-data"
+      ],
+      "question": {
+        "en": "A colleague edited a file inside a running container, and the change disappeared the next day. Use this case to explain the difference between an image and a container.",
+        "pt-BR": "Um colega editou um arquivo dentro de um container em execução, e a mudança sumiu no dia seguinte. Use esse caso para explicar a diferença entre uma imagem e um container.",
+        "es": "Un colega editó un archivo dentro de un contenedor en ejecución, y el cambio desapareció al día siguiente. Usa este caso para explicar la diferencia entre una imagen y un contenedor."
+      },
+      "answer": {
+        "en": "An image is the package: the files and the command to start. It does not change when it runs. A container is one execution of that package, with a private layer on top for everything that it writes. My colleague changed a file in that layer. The change survives a stop and a start of the same container. But if somebody updated the service, for example with `docker compose down` and `up`, the old container was removed, its layer went with it, and the new one started again from the image.\n\nSo I would first confirm it: `docker ps` shows when the current container was created. Then I would put the change where it belongs. If it is code, it goes into the project, and we build a new image. If it is a setting, it can be a variable. If it is data, it needs a volume. Editing inside a container is fine for a quick experiment, as long as nobody expects it to last.",
+        "pt-BR": "A imagem é o pacote: os arquivos e o comando de início. Ela não muda quando é executada. Um container é uma execução desse pacote, com uma camada própria por cima para tudo o que ele grava. Meu colega mudou um arquivo nessa camada. A mudança sobrevive a parar e iniciar o mesmo container. Mas, se alguém atualizou o serviço, por exemplo com `docker compose down` e `up`, o container antigo foi removido, a camada foi junto, e o novo começou de novo a partir da imagem.\n\nEntão, primeiro eu confirmaria: `docker ps` mostra quando o container atual foi criado. Depois, colocaria a mudança no lugar dela. Se é código, vai para o projeto, e construímos uma nova imagem. Se é uma configuração, pode ser uma variável. Se são dados, precisam de um volume. Editar dentro de um container serve para um experimento rápido, desde que ninguém espere que dure.",
+        "es": "La imagen es el paquete: los archivos y el comando de inicio. No cambia cuando se ejecuta. Un contenedor es una ejecución de ese paquete, con una capa propia encima para todo lo que escribe. Mi colega cambió un archivo en esa capa. El cambio sobrevive si se detiene y se inicia el mismo contenedor. Pero si alguien actualizó el servicio, por ejemplo con `docker compose down` y `up`, el contenedor antiguo se eliminó, su capa se fue con él, y el nuevo empezó otra vez desde la imagen.\n\nAsí que primero lo confirmaría: `docker ps` muestra cuándo se creó el contenedor actual. Después pondría el cambio donde corresponde. Si es código, va al proyecto, y construimos una nueva imagen. Si es una configuración, puede ser una variable. Si son datos, necesitan un volumen. Editar dentro de un contenedor sirve para un experimento rápido, siempre que nadie espere que dure."
+      },
+      "rubric": {
+        "en": [
+          "Says that the image does not change and that the container has a layer of its own",
+          "Explains that the layer is lost when the container is removed, not when it stops",
+          "Looks for a fact that confirms the cause, such as the creation time",
+          "Says where the change should go: image, variable or volume"
+        ],
+        "pt-BR": [
+          "Diz que a imagem não muda e que o container tem uma camada própria",
+          "Explica que a camada se perde quando o container é removido, não quando para",
+          "Procura um fato que confirme a causa, como a hora de criação",
+          "Diz para onde a mudança deveria ir: imagem, variável ou volume"
+        ],
+        "es": [
+          "Dice que la imagen no cambia y que el contenedor tiene una capa propia",
+          "Explica que la capa se pierde cuando el contenedor se elimina, no cuando se detiene",
+          "Busca un hecho que confirme la causa, como la hora de creación",
+          "Dice adónde debería ir el cambio: imagen, variable o volumen"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-02",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m02.first-dockerfile",
+        "m02.cmd-and-entrypoint"
+      ],
+      "question": {
+        "en": "What is the difference between `RUN` and `CMD`? What happens if you use the wrong one?",
+        "pt-BR": "Qual é a diferença entre `RUN` e `CMD`? O que acontece se você usar o errado?",
+        "es": "¿Cuál es la diferencia entre `RUN` y `CMD`? ¿Qué pasa si usas el equivocado?"
+      },
+      "answer": {
+        "en": "The difference is the moment. `RUN` executes while I build the image, and its result is saved in a layer. I use it to install packages or prepare files. `CMD` executes nothing in the build. It records the command that each container runs when it starts.\n\nIf I start my API with `RUN python server.py`, the build never ends, because the server waits for requests and the builder waits for the server. In the opposite case, if I put `pip install` in `CMD`, the image is ready quickly, but each container downloads the packages again at the start. It becomes slow, needs the internet, and can receive another version next week. Also, only the last `CMD` counts, so the one that starts the server would be replaced or forgotten.\n\nThere are cases in between. A database migration looks like preparation, but it needs the real database, which does not exist during the build. So it runs in a container, before the API. My question is always: does this belong to the package, or to one execution?",
+        "pt-BR": "A diferença é o momento. `RUN` executa enquanto eu construo a imagem, e o resultado fica salvo em uma camada. Uso para instalar pacotes ou preparar arquivos. `CMD` não executa nada na construção. Ele registra o comando que cada container executa quando inicia.\n\nSe eu iniciar minha API com `RUN python server.py`, a construção nunca termina, porque o servidor espera requisições e o construtor espera o servidor. No caso contrário, se eu puser `pip install` em `CMD`, a imagem fica pronta rápido, mas cada container baixa os pacotes de novo ao iniciar. Fica lento, precisa da internet e pode receber outra versão na semana que vem. Além disso, só o último `CMD` vale, então o que inicia o servidor seria substituído ou esquecido.\n\nHá casos intermediários. Uma migração do banco de dados parece preparação, mas precisa do banco real, que não existe durante a construção. Então ela roda em um container, antes da API. Minha pergunta é sempre: isto pertence ao pacote ou a uma execução?",
+        "es": "La diferencia es el momento. `RUN` se ejecuta mientras construyo la imagen, y su resultado se guarda en una capa. Lo uso para instalar paquetes o preparar archivos. `CMD` no ejecuta nada en la construcción. Anota el comando que cada contenedor ejecuta cuando inicia.\n\nSi inicio mi API con `RUN python server.py`, la construcción nunca termina, porque el servidor espera solicitudes y el constructor espera al servidor. En el caso contrario, si pongo `pip install` en `CMD`, la imagen está lista rápido, pero cada contenedor descarga los paquetes otra vez al iniciar. Se vuelve lento, necesita internet y puede recibir otra versión la semana que viene. Además, solo cuenta el último `CMD`, así que el que inicia el servidor sería reemplazado u olvidado.\n\nHay casos intermedios. Una migración de la base de datos parece preparación, pero necesita la base real, que no existe durante la construcción. Por eso se ejecuta en un contenedor, antes de la API. Mi pregunta es siempre: ¿esto pertenece al paquete o a una ejecución?"
+      },
+      "rubric": {
+        "en": [
+          "Separates the moment of the build from the start of the container",
+          "Says that the result of `RUN` stays in the image",
+          "Describes a real consequence of using the wrong one",
+          "Decides a case in between, such as a migration, with a reason"
+        ],
+        "pt-BR": [
+          "Separa o momento da construção do início do container",
+          "Diz que o resultado de `RUN` fica na imagem",
+          "Descreve uma consequência real de usar o errado",
+          "Decide um caso intermediário, como uma migração, com um motivo"
+        ],
+        "es": [
+          "Separa el momento de la construcción del inicio del contenedor",
+          "Dice que el resultado de `RUN` queda en la imagen",
+          "Describe una consecuencia real de usar el equivocado",
+          "Decide un caso intermedio, como una migración, con un motivo"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-03",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.layer-cache",
+        "m02.build-context"
+      ],
+      "question": {
+        "en": "You change one line of your code, and the build installs all the packages again. Why does it happen, and how do you correct it?",
+        "pt-BR": "Você muda uma linha do código, e a construção instala todos os pacotes de novo. Por que isso acontece e como você corrige?",
+        "es": "Cambias una línea de tu código, y la construcción instala otra vez todos los paquetes. ¿Por qué ocurre y cómo lo corriges?"
+      },
+      "answer": {
+        "en": "Docker reuses the result of a step only if nothing that it depends on has changed, and after the first step that changes, all the others run again. The usual cause is `COPY . .` before `pip install`. My line of code changes the content of that copy, so the installation, which comes later, loses its cache.\n\nI would put first what changes rarely. In a Python project, I copy only `requirements.txt`, install the packages, and copy the code at the end. Then a change in the code repeats only the last copy, which takes a second. The packages are installed again only when the list changes, and that is what I want.\n\nIf it still happens, I look for a file that changes by itself in the first copy, such as a log or a folder `.git`, and refuse it in `.dockerignore`. To prove the correction, I build twice with a small change in between and look for `CACHED` next to the installation. I would not solve it by removing packages or by never rebuilding.",
+        "pt-BR": "O Docker só reaproveita o resultado de um passo se nada de que ele depende mudou, e, depois do primeiro passo que muda, todos os outros rodam de novo. A causa comum é `COPY . .` antes de `pip install`. Minha linha de código muda o conteúdo dessa cópia, então a instalação, que vem depois, perde o cache.\n\nEu colocaria primeiro o que muda pouco. Em um projeto Python, copio só `requirements.txt`, instalo os pacotes e copio o código no fim. Aí uma mudança no código repete só a última cópia, que leva um segundo. Os pacotes só são instalados de novo quando a lista muda, e é isso que eu quero.\n\nSe ainda acontecer, procuro um arquivo que muda sozinho na primeira cópia, como um log ou uma pasta `.git`, e o recuso no `.dockerignore`. Para provar a correção, construo duas vezes com uma pequena mudança no meio e procuro `CACHED` ao lado da instalação. Eu não resolveria removendo pacotes nem deixando de reconstruir.",
+        "es": "Docker reutiliza el resultado de un paso solo si no cambió nada de lo que depende, y después del primer paso que cambia, todos los demás se ejecutan otra vez. La causa habitual es `COPY . .` antes de `pip install`. Mi línea de código cambia el contenido de esa copia, así que la instalación, que viene después, pierde su caché.\n\nPondría primero lo que cambia poco. En un proyecto de Python, copio solo `requirements.txt`, instalo los paquetes y copio el código al final. Entonces un cambio en el código repite solo la última copia, que tarda un segundo. Los paquetes se instalan otra vez solo cuando cambia la lista, y eso es lo que quiero.\n\nSi sigue ocurriendo, busco un archivo que cambia por sí solo en la primera copia, como un log o una carpeta `.git`, y lo rechazo en `.dockerignore`. Para demostrar la corrección, construyo dos veces con un pequeño cambio en medio y busco `CACHED` junto a la instalación. No lo resolvería quitando paquetes ni dejando de reconstruir."
+      },
+      "rubric": {
+        "en": [
+          "Explains that a changed step repeats the ones after it",
+          "Finds the cause in the order of the copy and the installation",
+          "Proposes to copy the list of packages before the code",
+          "Says how to prove that the cache works again"
+        ],
+        "pt-BR": [
+          "Explica que um passo que mudou repete os seguintes",
+          "Encontra a causa na ordem entre a cópia e a instalação",
+          "Propõe copiar a lista de pacotes antes do código",
+          "Diz como provar que o cache voltou a funcionar"
+        ],
+        "es": [
+          "Explica que un paso que cambió repite los siguientes",
+          "Encuentra la causa en el orden entre la copia y la instalación",
+          "Propone copiar la lista de paquetes antes del código",
+          "Dice cómo demostrar que la caché funciona otra vez"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-04",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m04.publishing-ports",
+        "m04.localhost-in-containers",
+        "m04.network-diagnosis"
+      ],
+      "question": {
+        "en": "Your API runs in a container, `docker ps` shows it as `Up`, but the browser cannot open it. What do you check, and in which order?",
+        "pt-BR": "Sua API roda em um container, `docker ps` a mostra como `Up`, mas o navegador não consegue abri-la. O que você confere, e em que ordem?",
+        "es": "Tu API se ejecuta en un contenedor, `docker ps` la muestra como `Up`, pero el navegador no puede abrirla. ¿Qué compruebas y en qué orden?"
+      },
+      "answer": {
+        "en": "`Up` says only that the process exists, so I follow the path of the call, from the outside to the inside. First, the ports in `docker ps`. If I see only `8080/tcp`, the port is documented but not published, and I must create the container again with `--publish 127.0.0.1:8080:8080`. If it is published, I compare the numbers: the second one must be the port that the program uses.\n\nThen I read `docker logs`. The first lines often say the address. If it is `127.0.0.1:8080`, the program accepts only calls from its own container, and it should listen on `0.0.0.0`. The log also shows whether the program is still starting, or whether my call arrived and caused an error.\n\nTo divide the problem in two, I call the API from inside with `docker exec` and Python. If it answers there and not from my machine, the cause is the address or the port. If it does not answer there either, the cause is the program. I change one thing at a time and repeat the same call.",
+        "pt-BR": "`Up` diz só que o processo existe, então sigo o caminho da chamada, de fora para dentro. Primeiro, as portas em `docker ps`. Se vejo só `8080/tcp`, a porta está documentada, mas não publicada, e preciso criar o container de novo com `--publish 127.0.0.1:8080:8080`. Se está publicada, comparo os números: o segundo precisa ser a porta que o programa usa.\n\nDepois leio `docker logs`. As primeiras linhas costumam dizer o endereço. Se é `127.0.0.1:8080`, o programa só aceita chamadas do próprio container, e deveria escutar em `0.0.0.0`. O log também mostra se o programa ainda está iniciando, ou se minha chamada chegou e causou um erro.\n\nPara dividir o problema em dois, chamo a API de dentro com `docker exec` e Python. Se ela responde lá e não na minha máquina, a causa é o endereço ou a porta. Se também não responde lá, a causa é o programa. Mudo uma coisa por vez e repito a mesma chamada.",
+        "es": "`Up` dice solo que el proceso existe, así que sigo el camino de la llamada, de fuera hacia dentro. Primero, los puertos en `docker ps`. Si veo solo `8080/tcp`, el puerto está documentado, pero no publicado, y debo crear el contenedor otra vez con `--publish 127.0.0.1:8080:8080`. Si está publicado, comparo los números: el segundo debe ser el puerto que usa el programa.\n\nDespués leo `docker logs`. Las primeras líneas suelen decir la dirección. Si es `127.0.0.1:8080`, el programa acepta solo llamadas de su propio contenedor, y debería escuchar en `0.0.0.0`. El log también muestra si el programa todavía está iniciando, o si mi llamada llegó y causó un error.\n\nPara dividir el problema en dos, llamo a la API desde dentro con `docker exec` y Python. Si responde allí y no en mi equipo, la causa es la dirección o el puerto. Si tampoco responde allí, la causa es el programa. Cambio una cosa a la vez y repito la misma llamada."
+      },
+      "rubric": {
+        "en": [
+          "Says that `Up` does not mean that the service answers",
+          "Checks if the port is published and if the numbers are right",
+          "Explains why a program must not listen only on `127.0.0.1`",
+          "Has an order, with a test that divides the problem"
+        ],
+        "pt-BR": [
+          "Diz que `Up` não significa que o serviço responde",
+          "Confere se a porta está publicada e se os números estão certos",
+          "Explica por que um programa não pode escutar só em `127.0.0.1`",
+          "Tem uma ordem, com um teste que divide o problema"
+        ],
+        "es": [
+          "Dice que `Up` no significa que el servicio responde",
+          "Comprueba si el puerto está publicado y si los números son correctos",
+          "Explica por qué un programa no debe escuchar solo en `127.0.0.1`",
+          "Tiene un orden, con una prueba que divide el problema"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-05",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m03.named-volumes",
+        "m03.bind-mounts",
+        "m03.backup-and-restore"
+      ],
+      "question": {
+        "en": "When do you use a named volume, and when a bind mount?",
+        "pt-BR": "Quando você usa um volume nomeado e quando usa um bind mount?",
+        "es": "¿Cuándo usas un volumen con nombre y cuándo un bind mount?"
+      },
+      "answer": {
+        "en": "Both keep files outside the container, so they survive when it is removed. The question is who owns the folder. With a named volume, Docker creates and keeps it, and I know only its name. With a bind mount, I choose a folder of my machine, and the container works directly on it.\n\nI use a named volume for the data of the application, such as the files of PostgreSQL. It does not depend on the folders of each person, and it receives the owner that the image prepared. I use a bind mount for development: I save a file in my editor and the container sees it at once, without a new build.\n\nThe bind mount needs more care, because the container can change or delete my real files. So I mount the smallest folder that works and add `readonly` when the program only reads. On another machine, the folder may not exist or may have another owner. Neither of them is a backup: if I remove the volume, the data is gone, unless I have a copy elsewhere.",
+        "pt-BR": "Os dois guardam arquivos fora do container, então eles sobrevivem quando ele é removido. A questão é de quem é a pasta. Com um volume nomeado, o Docker a cria e a mantém, e eu só sei o nome dela. Com um bind mount, escolho uma pasta da minha máquina, e o container trabalha direto nela.\n\nUso um volume nomeado para os dados da aplicação, como os arquivos do PostgreSQL. Ele não depende das pastas de cada pessoa e recebe o dono que a imagem preparou. Uso um bind mount para desenvolvimento: salvo um arquivo no editor e o container o vê na hora, sem nova construção.\n\nO bind mount pede mais cuidado, porque o container pode mudar ou apagar meus arquivos reais. Então monto a menor pasta que funciona e acrescento `readonly` quando o programa só lê. Em outra máquina, a pasta pode não existir ou ter outro dono. Nenhum dos dois é um backup: se eu remover o volume, os dados somem, a não ser que eu tenha uma cópia em outro lugar.",
+        "es": "Los dos guardan archivos fuera del contenedor, así que sobreviven cuando este se elimina. La cuestión es de quién es la carpeta. Con un volumen con nombre, Docker la crea y la mantiene, y yo solo sé su nombre. Con un bind mount, elijo una carpeta de mi equipo, y el contenedor trabaja directamente en ella.\n\nUso un volumen con nombre para los datos de la aplicación, como los archivos de PostgreSQL. No depende de las carpetas de cada persona y recibe el dueño que preparó la imagen. Uso un bind mount para el desarrollo: guardo un archivo en mi editor y el contenedor lo ve enseguida, sin otra construcción.\n\nEl bind mount pide más cuidado, porque el contenedor puede cambiar o borrar mis archivos reales. Así que monto la carpeta más pequeña que funcione y agrego `readonly` cuando el programa solo lee. En otro equipo, la carpeta puede no existir o tener otro dueño. Ninguno de los dos es un respaldo: si elimino el volumen, los datos desaparecen, salvo que tenga una copia en otro lugar."
+      },
+      "rubric": {
+        "en": [
+          "Says who chooses and manages the folder in each case",
+          "Gives a typical use for each one",
+          "Names a risk of the bind mount and how to reduce it",
+          "Says that a volume is not a backup"
+        ],
+        "pt-BR": [
+          "Diz quem escolhe e administra a pasta em cada caso",
+          "Dá um uso típico para cada um",
+          "Cita um risco do bind mount e como reduzi-lo",
+          "Diz que um volume não é um backup"
+        ],
+        "es": [
+          "Dice quién elige y administra la carpeta en cada caso",
+          "Da un uso típico para cada uno",
+          "Nombra un riesgo del bind mount y cómo reducirlo",
+          "Dice que un volumen no es un respaldo"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-06",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m05.first-compose-file",
+        "m05.compose-commands"
+      ],
+      "question": {
+        "en": "Your project has one container, and a colleague asks why you wrote a Compose file instead of using `docker run`. What do you answer?",
+        "pt-BR": "Seu projeto tem um só container, e um colega pergunta por que você escreveu um arquivo Compose em vez de usar `docker run`. O que você responde?",
+        "es": "Tu proyecto tiene un solo contenedor, y un colega pregunta por qué escribiste un archivo Compose en lugar de usar `docker run`. ¿Qué respondes?"
+      },
+      "answer": {
+        "en": "With `docker run`, the port, the volume, the variables and the security options are in a long command that lives in somebody's terminal history. If I forget the volume one day, the API starts normally and the data goes to the wrong place. In a Compose file, those decisions are written in the repository. We review them like code, and everyone starts the same thing with `docker compose up`.\n\nIt also helps with changes. I edit the file and run the same command, and Compose creates the container again only if something changed. When the project receives a database, I add a service, and the API finds it by its name.\n\nI would not use it for everything. To see the version of Python or test an image for a minute, `docker run --rm` is shorter. And Compose does not make a bad option good: a port open to the network is as open in the file as in the command. The difference is that in the file somebody can see it.",
+        "pt-BR": "Com `docker run`, a porta, o volume, as variáveis e as opções de segurança ficam em um comando longo que mora no histórico do terminal de alguém. Se um dia eu esquecer o volume, a API inicia normalmente e os dados vão para o lugar errado. Em um arquivo Compose, essas decisões ficam escritas no repositório. Nós as revisamos como código, e todos iniciam a mesma coisa com `docker compose up`.\n\nEle também ajuda nas mudanças. Edito o arquivo e executo o mesmo comando, e o Compose só cria o container de novo se algo mudou. Quando o projeto receber um banco de dados, acrescento um serviço, e a API o encontra pelo nome.\n\nEu não usaria para tudo. Para ver a versão do Python ou testar uma imagem por um minuto, `docker run --rm` é mais curto. E o Compose não torna boa uma opção ruim: uma porta aberta para a rede fica tão aberta no arquivo quanto no comando. A diferença é que, no arquivo, alguém pode vê-la.",
+        "es": "Con `docker run`, el puerto, el volumen, las variables y las opciones de seguridad están en un comando largo que vive en el historial de la terminal de alguien. Si un día olvido el volumen, la API inicia normalmente y los datos van al lugar equivocado. En un archivo Compose, esas decisiones quedan escritas en el repositorio. Las revisamos como código, y todos inician lo mismo con `docker compose up`.\n\nTambién ayuda con los cambios. Edito el archivo y ejecuto el mismo comando, y Compose crea otra vez el contenedor solo si algo cambió. Cuando el proyecto reciba una base de datos, agrego un servicio, y la API lo encuentra por su nombre.\n\nNo lo usaría para todo. Para ver la versión de Python o probar una imagen durante un minuto, `docker run --rm` es más corto. Y Compose no convierte en buena una mala opción: un puerto abierto a la red está tan abierto en el archivo como en el comando. La diferencia es que en el archivo alguien puede verlo."
+      },
+      "rubric": {
+        "en": [
+          "Says that the decisions become visible, repeatable and reviewed",
+          "Gives a concrete error that the file prevents",
+          "Mentions how a change or a second service becomes easier",
+          "Says when `docker run` is still the better choice"
+        ],
+        "pt-BR": [
+          "Diz que as decisões ficam visíveis, repetíveis e revisadas",
+          "Dá um erro concreto que o arquivo evita",
+          "Menciona como uma mudança ou um segundo serviço fica mais fácil",
+          "Diz quando `docker run` ainda é a melhor escolha"
+        ],
+        "es": [
+          "Dice que las decisiones quedan visibles, repetibles y revisadas",
+          "Da un error concreto que el archivo evita",
+          "Menciona cómo un cambio o un segundo servicio resulta más fácil",
+          "Dice cuándo `docker run` sigue siendo la mejor opción"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-07",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.tags-and-digests",
+        "m07.updating-images"
+      ],
+      "question": {
+        "en": "The same Dockerfile works on your machine and fails on your colleague's. Both start with `FROM python:3.12-slim`. How can that be?",
+        "pt-BR": "O mesmo Dockerfile funciona na sua máquina e falha na de uma colega. Os dois começam com `FROM python:3.12-slim`. Como isso é possível?",
+        "es": "El mismo Dockerfile funciona en tu equipo y falla en el de una colega. Los dos empiezan con `FROM python:3.12-slim`. ¿Cómo es posible?"
+      },
+      "answer": {
+        "en": "The first suspect is the tag. `3.12-slim` is a name that moves: its owner points it to a new image when there are corrections. If I downloaded it in March and my colleague did it yesterday, we have two images with the same name. I would compare the digests on both machines, with `docker image ls --digests`. The digest comes from the content, so if it is different, the images are different.\n\nTo correct it, I write the tag and the digest together in the `FROM`: the tag for people and the digest for Docker. Then both machines use the same base. The price is that we no longer receive corrections by ourselves, so somebody must update the digest from time to time, as a small change that we test.\n\nIf the digests are equal, I look at the next differences: packages without a fixed version, a private file that exists only in my folder and enters with `COPY . .`, or another processor, such as `arm64` in a Mac and `amd64` in mine.",
+        "pt-BR": "O primeiro suspeito é a tag. `3.12-slim` é um nome que se move: quem a publica a aponta para uma nova imagem quando há correções. Se eu a baixei em março e minha colega ontem, temos duas imagens com o mesmo nome. Eu compararia os digests nas duas máquinas, com `docker image ls --digests`. O digest vem do conteúdo, então, se ele é diferente, as imagens são diferentes.\n\nPara corrigir, escrevo a tag e o digest juntos no `FROM`: a tag para as pessoas e o digest para o Docker. Aí as duas máquinas usam a mesma base. O preço é que não recebemos mais correções sozinhos, então alguém precisa atualizar o digest de tempos em tempos, como uma mudança pequena que testamos.\n\nSe os digests são iguais, olho as próximas diferenças: pacotes sem versão fixa, um arquivo privado que só existe na minha pasta e entra com `COPY . .`, ou outro processador, como `arm64` em um Mac e `amd64` no meu.",
+        "es": "El primer sospechoso es la etiqueta. `3.12-slim` es un nombre que se mueve: quien la publica la apunta a una nueva imagen cuando hay correcciones. Si yo la descargué en marzo y mi colega ayer, tenemos dos imágenes con el mismo nombre. Compararía los digests en los dos equipos, con `docker image ls --digests`. El digest viene del contenido, así que si es distinto, las imágenes son distintas.\n\nPara corregirlo, escribo la etiqueta y el digest juntos en el `FROM`: la etiqueta para las personas y el digest para Docker. Entonces los dos equipos usan la misma base. El precio es que ya no recibimos correcciones sin hacer nada, así que alguien debe actualizar el digest de vez en cuando, como un cambio pequeño que probamos.\n\nSi los digests son iguales, miro las siguientes diferencias: paquetes sin versión fija, un archivo privado que solo existe en mi carpeta y entra con `COPY . .`, u otro procesador, como `arm64` en una Mac y `amd64` en el mío."
+      },
+      "rubric": {
+        "en": [
+          "Explains that a tag can point to another image over time",
+          "Compares the digests to confirm it, instead of guessing",
+          "Proposes the tag with the digest and names the price of it",
+          "Has another hypothesis if the digests are equal"
+        ],
+        "pt-BR": [
+          "Explica que uma tag pode apontar para outra imagem com o tempo",
+          "Compara os digests para confirmar, em vez de adivinhar",
+          "Propõe a tag com o digest e diz o preço disso",
+          "Tem outra hipótese se os digests forem iguais"
+        ],
+        "es": [
+          "Explica que una etiqueta puede apuntar a otra imagen con el tiempo",
+          "Compara los digests para confirmarlo, en lugar de adivinar",
+          "Propone la etiqueta con el digest y dice qué precio tiene",
+          "Tiene otra hipótesis si los digests son iguales"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-08",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.exec-and-inspect",
+        "m08.useful-logs"
+      ],
+      "question": {
+        "en": "A container in use gives wrong answers. How do you look inside without making things worse?",
+        "pt-BR": "Um container em uso dá respostas erradas. Como você olha por dentro sem piorar a situação?",
+        "es": "Un contenedor en uso da respuestas incorrectas. ¿Cómo miras dentro sin empeorar la situación?"
+      },
+      "answer": {
+        "en": "I start with what only reads. `docker logs --since 10m` shows what the program said about the last requests. `docker inspect` shows how the container was created: which image, which variables and which volumes. Many wrong answers come from there, for example a variable that points to the test database. None of these commands runs anything inside.\n\nIf I need to see what the program sees, I use `docker exec` with a command that only reads, such as listing a folder. I remember that it is a new process in the same container, so it uses its memory, and a wrong command could change the data.\n\nI would not edit a file there to repair it. The next container would not have the change. I also would not restart first, because the restart can remove the evidence, such as files in memory. I am careful with what I paste in a chat too, because `docker inspect` can show passwords. If users are suffering, I tell the team, save the log, and only then go back to the last good version.",
+        "pt-BR": "Começo pelo que só lê. `docker logs --since 10m` mostra o que o programa disse sobre as últimas requisições. `docker inspect` mostra como o container foi criado: qual imagem, quais variáveis e quais volumes. Muitas respostas erradas vêm daí, por exemplo uma variável que aponta para o banco de testes. Nenhum desses comandos executa algo lá dentro.\n\nSe preciso ver o que o programa vê, uso `docker exec` com um comando que só lê, como listar uma pasta. Lembro que é um novo processo no mesmo container, então ele usa a memória dele, e um comando errado poderia mudar os dados.\n\nEu não editaria um arquivo ali para corrigir. O próximo container não teria a mudança. Também não reiniciaria primeiro, porque o reinício pode remover as evidências, como arquivos em memória. Tenho cuidado também com o que colo em um chat, porque `docker inspect` pode mostrar senhas. Se há usuários sofrendo, aviso a equipe, salvo o log e só então volto à última versão boa.",
+        "es": "Empiezo por lo que solo lee. `docker logs --since 10m` muestra lo que el programa dijo sobre las últimas solicitudes. `docker inspect` muestra cómo se creó el contenedor: qué imagen, qué variables y qué volúmenes. Muchas respuestas incorrectas vienen de ahí, por ejemplo una variable que apunta a la base de pruebas. Ninguno de estos comandos ejecuta algo dentro.\n\nSi necesito ver lo que ve el programa, uso `docker exec` con un comando que solo lee, como listar una carpeta. Recuerdo que es un proceso nuevo en el mismo contenedor, así que usa su memoria, y un comando equivocado podría cambiar los datos.\n\nNo editaría un archivo allí para corregirlo. El siguiente contenedor no tendría el cambio. Tampoco reiniciaría primero, porque el reinicio puede eliminar las evidencias, como los archivos en memoria. También tengo cuidado con lo que pego en un chat, porque `docker inspect` puede mostrar contraseñas. Si hay usuarios afectados, aviso al equipo, guardo el log y solo entonces vuelvo a la última versión buena."
+      },
+      "rubric": {
+        "en": [
+          "Starts with commands that only read, and says what each one shows",
+          "Knows that `docker exec` runs a process inside and can change things",
+          "Refuses to repair by hand inside the container, with a reason",
+          "Protects the evidence and the secrets"
+        ],
+        "pt-BR": [
+          "Começa por comandos que só leem e diz o que cada um mostra",
+          "Sabe que `docker exec` executa um processo lá dentro e pode mudar coisas",
+          "Recusa corrigir à mão dentro do container, com um motivo",
+          "Protege as evidências e os segredos"
+        ],
+        "es": [
+          "Empieza por comandos que solo leen y dice qué muestra cada uno",
+          "Sabe que `docker exec` ejecuta un proceso dentro y puede cambiar cosas",
+          "Rechaza corregir a mano dentro del contenedor, con un motivo",
+          "Protege las evidencias y los secretos"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-01",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.healthcheck",
+        "m06.connecting-api-and-database"
+      ],
+      "question": {
+        "en": "Should the health check of an API also test the database? Defend your choice.",
+        "pt-BR": "A verificação de saúde de uma API deve testar também o banco de dados? Defenda sua escolha.",
+        "es": "¿La comprobación de salud de una API debe probar también la base de datos? Defiende tu elección."
+      },
+      "answer": {
+        "en": "It depends on who uses the answer and what they do with it. If Compose uses it to decide when another service can start, I want to know that the API can really serve, so testing the database makes sense. If a tool uses it to restart the container, I do not want the database in it. When the database stops for a minute, all the copies of the API would become `unhealthy` and be restarted, although they are fine. A restart would not repair the database, and it would add load when it comes back.\n\nWhen I can, I offer two addresses. One says \"the process answers\" and touches nothing else. The other says \"I can do my work\" and makes a very cheap query, with a short timeout.\n\nIn a small project with Compose, where Docker only shows the state, one check that includes the database is enough. I would still make sure that it can fail. A check that runs `python --version` is always green and proves nothing.",
+        "pt-BR": "Depende de quem usa a resposta e do que faz com ela. Se o Compose a usa para decidir quando outro serviço pode iniciar, quero saber se a API consegue mesmo atender, então testar o banco faz sentido. Se uma ferramenta a usa para reiniciar o container, não quero o banco nela. Quando o banco parasse por um minuto, todas as cópias da API ficariam `unhealthy` e seriam reiniciadas, embora estivessem bem. Um reinício não consertaria o banco e aumentaria a carga na volta dele.\n\nQuando posso, ofereço dois endereços. Um diz \"o processo responde\" e não toca em mais nada. O outro diz \"consigo fazer meu trabalho\" e faz uma consulta muito barata, com um tempo limite curto.\n\nEm um projeto pequeno com Compose, em que o Docker só mostra o estado, uma verificação que inclui o banco basta. Eu ainda garantiria que ela pode falhar. Uma verificação que executa `python --version` está sempre verde e não prova nada.",
+        "es": "Depende de quién usa la respuesta y de qué hace con ella. Si Compose la usa para decidir cuándo puede iniciar otro servicio, quiero saber que la API de verdad puede atender, así que probar la base tiene sentido. Si una herramienta la usa para reiniciar el contenedor, no quiero la base en ella. Cuando la base se detuviera un minuto, todas las copias de la API quedarían `unhealthy` y se reiniciarían, aunque estuvieran bien. Un reinicio no repararía la base y añadiría carga cuando esta vuelva.\n\nCuando puedo, ofrezco dos direcciones. Una dice \"el proceso responde\" y no toca nada más. La otra dice \"puedo hacer mi trabajo\" y hace una consulta muy barata, con un tiempo límite corto.\n\nEn un proyecto pequeño con Compose, donde Docker solo muestra el estado, basta una comprobación que incluya la base. De todos modos, me aseguraría de que puede fallar. Una comprobación que ejecuta `python --version` está siempre en verde y no demuestra nada."
+      },
+      "rubric": {
+        "en": [
+          "Decides by who uses the result and what action follows",
+          "Explains how a check of the database can cause useless restarts",
+          "Proposes a separation between \"alive\" and \"ready\", or says when one is enough",
+          "Says that a check must be cheap and must be able to fail"
+        ],
+        "pt-BR": [
+          "Decide por quem usa o resultado e que ação vem depois",
+          "Explica como verificar o banco pode causar reinícios inúteis",
+          "Propõe separar \"vivo\" de \"pronto\" ou diz quando um só basta",
+          "Diz que uma verificação deve ser barata e deve poder falhar"
+        ],
+        "es": [
+          "Decide por quién usa el resultado y qué acción viene después",
+          "Explica cómo comprobar la base puede causar reinicios inútiles",
+          "Propone separar \"vivo\" de \"listo\" o dice cuándo basta con uno",
+          "Dice que una comprobación debe ser barata y debe poder fallar"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-02",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.startup-order",
+        "m06.connecting-api-and-database"
+      ],
+      "question": {
+        "en": "Your Compose file already has `depends_on` with `service_healthy`. Does the API still need to handle a database that does not answer?",
+        "pt-BR": "Seu arquivo Compose já tem `depends_on` com `service_healthy`. A API ainda precisa tratar um banco de dados que não responde?",
+        "es": "Tu archivo Compose ya tiene `depends_on` con `service_healthy`. ¿La API todavía necesita manejar una base de datos que no responde?"
+      },
+      "answer": {
+        "en": "Yes. `depends_on` works at one moment only, when Compose starts the services. It is useful there: without it, the API or the migration would connect to a server that is still preparing its files. But after that, Compose does not watch the relation. If the database restarts at three in the morning for an update, nobody stops the API and starts it again in the right order.\n\nSo the program needs its own behavior. I would give the connection a short timeout, such as 3 seconds, so that the requests do not pile up. I would answer 503, which tells the client that the problem is temporary. And the next request must be able to open a new connection, because a pool can keep connections that are already dead.\n\nI would test it: with the project running, I use `docker compose stop db`, call the API, start the database again and call once more. The API should fail quickly and recover alone. I would be careful with automatic repetition of writes, because the first attempt may have been saved.",
+        "pt-BR": "Sim. `depends_on` só age em um momento, quando o Compose inicia os serviços. Ali ele é útil: sem ele, a API ou a migração se conectaria a um servidor que ainda está preparando os arquivos. Mas, depois disso, o Compose não acompanha a relação. Se o banco reiniciar às três da manhã por uma atualização, ninguém para a API e a inicia de novo na ordem certa.\n\nEntão o programa precisa de um comportamento próprio. Eu daria à conexão um tempo limite curto, como 3 segundos, para as requisições não se acumularem. Responderia 503, que diz ao cliente que o problema é temporário. E a próxima requisição precisa conseguir abrir uma nova conexão, porque um pool pode guardar conexões que já morreram.\n\nEu testaria: com o projeto rodando, uso `docker compose stop db`, chamo a API, inicio o banco de novo e chamo mais uma vez. A API deveria falhar rápido e se recuperar sozinha. Eu teria cuidado com a repetição automática de gravações, porque a primeira tentativa pode ter sido salva.",
+        "es": "Sí. `depends_on` actúa solo en un momento, cuando Compose inicia los servicios. Ahí es útil: sin él, la API o la migración se conectaría a un servidor que todavía prepara sus archivos. Pero después Compose no vigila la relación. Si la base se reinicia a las tres de la mañana por una actualización, nadie detiene la API y la inicia otra vez en el orden correcto.\n\nAsí que el programa necesita un comportamiento propio. Le daría a la conexión un tiempo límite corto, como 3 segundos, para que las solicitudes no se acumulen. Respondería 503, que le dice al cliente que el problema es temporal. Y la siguiente solicitud debe poder abrir una conexión nueva, porque un pool puede guardar conexiones que ya murieron.\n\nLo probaría: con el proyecto en marcha, uso `docker compose stop db`, llamo a la API, inicio la base otra vez y llamo una vez más. La API debería fallar rápido y recuperarse sola. Tendría cuidado con la repetición automática de escrituras, porque el primer intento puede haberse guardado."
+      },
+      "rubric": {
+        "en": [
+          "Says that `depends_on` acts only at the start",
+          "Gives a situation in which the database stops later",
+          "Describes the behavior of the program: timeout, clear error and new connection",
+          "Proposes a test that stops the database and starts it again"
+        ],
+        "pt-BR": [
+          "Diz que `depends_on` só age no início",
+          "Dá uma situação em que o banco para depois",
+          "Descreve o comportamento do programa: tempo limite, erro claro e nova conexão",
+          "Propõe um teste que para o banco e o inicia de novo"
+        ],
+        "es": [
+          "Dice que `depends_on` actúa solo al inicio",
+          "Da una situación en la que la base se detiene después",
+          "Describe el comportamiento del programa: tiempo límite, error claro y conexión nueva",
+          "Propone una prueba que detiene la base y la inicia otra vez"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-03",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m06.database-credentials",
+        "m07.build-secrets",
+        "m03.build-args-and-runtime"
+      ],
+      "question": {
+        "en": "Your project has two secrets: a token to download private packages during the build and the password of the database. How do you give each one to the container that needs it?",
+        "pt-BR": "Seu projeto tem dois segredos: um token para baixar pacotes privados durante a construção e a senha do banco de dados. Como você entrega cada um a quem precisa?",
+        "es": "Tu proyecto tiene dos secretos: un token para descargar paquetes privados durante la construcción y la contraseña de la base de datos. ¿Cómo entregas cada uno a quien lo necesita?"
+      },
+      "answer": {
+        "en": "They live at different moments, so I treat them separately. The token is needed only in one step of the build. I use a build secret: `RUN --mount=type=secret` lends the file to that command, and it is not saved in the image. I would not use `ARG`, because the value stays in the history, and I would not copy the file and delete it later, because the first layer keeps it.\n\nThe password is needed while the container runs. In Compose, I declare a secret from a file, give it only to the services that use it, and the program reads it in `/run/secrets`. A variable is simpler, but it appears in `docker inspect` and can end up in an error report. The file on my machine stays out of Git.\n\nThis has limits. A Compose secret is a mounted file, not encrypted, so whoever controls the engine can read it. And if a secret was once in an image or in Git, I do not only clean it: I change it.",
+        "pt-BR": "Eles vivem em momentos diferentes, então os trato separadamente. O token só é necessário em um passo da construção. Uso um segredo de construção: `RUN --mount=type=secret` empresta o arquivo a esse comando, e ele não fica salvo na imagem. Eu não usaria `ARG`, porque o valor fica no histórico, nem copiaria o arquivo para apagá-lo depois, porque a primeira camada o guarda.\n\nA senha é necessária enquanto o container roda. No Compose, declaro um segredo a partir de um arquivo, entrego-o só aos serviços que o usam, e o programa o lê em `/run/secrets`. Uma variável é mais simples, mas aparece em `docker inspect` e pode parar em um relatório de erro. O arquivo na minha máquina fica fora do Git.\n\nIsso tem limites. Um segredo do Compose é um arquivo montado, não criptografado, então quem controla a engine pode lê-lo. E, se um segredo já esteve em uma imagem ou no Git, não basta limpá-lo: eu o troco.",
+        "es": "Viven en momentos distintos, así que los trato por separado. El token se necesita solo en un paso de la construcción. Uso un secreto de construcción: `RUN --mount=type=secret` presta el archivo a ese comando, y no se guarda en la imagen. No usaría `ARG`, porque el valor queda en el historial, ni copiaría el archivo para borrarlo después, porque la primera capa lo conserva.\n\nLa contraseña se necesita mientras el contenedor se ejecuta. En Compose, declaro un secreto desde un archivo, lo doy solo a los servicios que lo usan, y el programa lo lee en `/run/secrets`. Una variable es más simple, pero aparece en `docker inspect` y puede terminar en un informe de error. El archivo en mi equipo queda fuera de Git.\n\nEsto tiene límites. Un secreto de Compose es un archivo montado, no cifrado, así que quien controla la engine puede leerlo. Y si un secreto ya estuvo en una imagen o en Git, no basta con limpiarlo: lo cambio."
+      },
+      "rubric": {
+        "en": [
+          "Separates the secret of the build from the secret of the running program",
+          "Uses a build secret and says why `ARG` or copy and delete fail",
+          "Gives the password by a file, only to the services that need it",
+          "Knows the limits, and changes a secret that was exposed"
+        ],
+        "pt-BR": [
+          "Separa o segredo da construção do segredo do programa em execução",
+          "Usa um segredo de construção e diz por que `ARG` ou copiar e apagar falham",
+          "Entrega a senha por um arquivo, só aos serviços que precisam dela",
+          "Conhece os limites e troca um segredo que foi exposto"
+        ],
+        "es": [
+          "Separa el secreto de la construcción del secreto del programa en ejecución",
+          "Usa un secreto de construcción y dice por qué fallan `ARG` o copiar y borrar",
+          "Entrega la contraseña por un archivo, solo a los servicios que la necesitan",
+          "Conoce los límites y cambia un secreto que quedó expuesto"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-04",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.signals-and-pid-one",
+        "m08.exit-codes-and-states"
+      ],
+      "question": {
+        "en": "Every deployment is slow because this service takes ten seconds to stop. What does the output below tell you, and what do you do?",
+        "pt-BR": "Toda implantação é lenta porque este serviço leva dez segundos para parar. O que a saída abaixo diz, e o que você faz?",
+        "es": "Cada despliegue es lento porque este servicio tarda diez segundos en detenerse. ¿Qué te dice la salida de abajo y qué haces?"
+      },
+      "answer": {
+        "en": "Ten seconds is the default patience of `docker stop`, and 137 is 128 plus 9, the code of SIGKILL. So the program did not end by itself: Docker asked with SIGTERM, waited, and killed it. `OOMKilled` is false, so memory is probably not the cause. The slow deployment is the smaller problem. The program loses whatever it was doing at that moment.\n\nThe process list shows why. PID 1 is a shell, and Python is its child. The shell receives the signal and does not pass it on. I would look at the start script and put `exec` before the last command, so that Python takes the place of the shell.\n\nThis may not be enough. As PID 1, a program without its own handler ignores SIGTERM, so I would check that the server handles it. Most web servers do. To confirm, I stop the container again: it should take a moment and give the code 0. Reducing the waiting time would make the deployment quick, but would only kill the program sooner.",
+        "pt-BR": "Dez segundos é a paciência padrão de `docker stop`, e 137 é 128 mais 9, o código do SIGKILL. Então o programa não terminou sozinho: o Docker pediu com SIGTERM, esperou e o matou. `OOMKilled` é falso, então a memória provavelmente não é a causa. A implantação lenta é o problema menor. O programa perde o que estava fazendo naquele momento.\n\nA lista de processos mostra o motivo. O PID 1 é um shell, e o Python é filho dele. O shell recebe o sinal e não o repassa. Eu olharia o script de início e colocaria `exec` antes do último comando, para o Python tomar o lugar do shell.\n\nIsso pode não bastar. Como PID 1, um programa sem tratamento próprio ignora o SIGTERM, então eu conferiria se o servidor o trata. A maioria dos servidores web trata. Para confirmar, paro o container de novo: deve levar um instante e dar o código 0. Reduzir o tempo de espera deixaria a implantação rápida, mas só mataria o programa mais cedo.",
+        "es": "Diez segundos es la paciencia predeterminada de `docker stop`, y 137 es 128 más 9, el código de SIGKILL. Así que el programa no terminó solo: Docker lo pidió con SIGTERM, esperó y lo mató. `OOMKilled` es falso, así que la memoria probablemente no es la causa. El despliegue lento es el problema menor. El programa pierde lo que estaba haciendo en ese momento.\n\nLa lista de procesos muestra el motivo. El PID 1 es un shell, y Python es su hijo. El shell recibe la señal y no la transmite. Miraría el script de inicio y pondría `exec` antes del último comando, para que Python tome el lugar del shell.\n\nEsto puede no bastar. Como PID 1, un programa sin un manejo propio ignora SIGTERM, así que comprobaría que el servidor lo maneja. La mayoría de los servidores web lo hace. Para confirmarlo, detengo el contenedor otra vez: debería tardar un instante y dar el código 0. Reducir el tiempo de espera haría rápido el despliegue, pero solo mataría el programa antes."
+      },
+      "rubric": {
+        "en": [
+          "Reads 137 as SIGKILL and connects it with the ten seconds",
+          "Sees in the output that the shell, and not Python, is PID 1",
+          "Corrects with `exec` and checks that the program handles SIGTERM",
+          "Says how to confirm, and why a shorter wait is not a solution"
+        ],
+        "pt-BR": [
+          "Lê 137 como SIGKILL e o liga aos dez segundos",
+          "Vê na saída que o shell, e não o Python, é o PID 1",
+          "Corrige com `exec` e confere se o programa trata o SIGTERM",
+          "Diz como confirmar e por que uma espera menor não é solução"
+        ],
+        "es": [
+          "Lee 137 como SIGKILL y lo relaciona con los diez segundos",
+          "Ve en la salida que el shell, y no Python, es el PID 1",
+          "Corrige con `exec` y comprueba que el programa maneja SIGTERM",
+          "Dice cómo confirmarlo y por qué una espera menor no es una solución"
+        ]
+      },
+      "language": "text",
+      "code": "PID   COMMAND\n1     /bin/sh ./start.sh\n7     python server.py\n\n$ docker stop orders-api\n$ docker inspect --format \"{{.State.ExitCode}} {{.State.OOMKilled}}\" orders-api\n137 false"
+    },
+    {
+      "id": "question-mid-05",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.choosing-base-images",
+        "m02.python-dependencies"
+      ],
+      "question": {
+        "en": "Somebody proposes to change the base image from `python:3.12-slim` to `python:3.12-alpine`, because it is smaller. How do you evaluate this?",
+        "pt-BR": "Alguém propõe trocar a imagem base de `python:3.12-slim` por `python:3.12-alpine`, porque é menor. Como você avalia isso?",
+        "es": "Alguien propone cambiar la imagen base de `python:3.12-slim` a `python:3.12-alpine`, porque es más pequeña. ¿Cómo lo evalúas?"
+      },
+      "answer": {
+        "en": "I ask first which problem the size causes. The base is a layer that all our images share, so each machine downloads it once. If our packages have 300 MB, saving some 25 MB in the base changes little, and I would look at the packages first.\n\nThen I look at compatibility. Alpine uses musl, another C library, and Debian uses glibc. A package with compiled code needs a version ready for musl. If there is none, `pip` tries to compile it, and then we need a compiler, more build time and perhaps another stage. A project with only pure Python packages would not notice this.\n\nThe smaller image also has fewer system packages, and that means fewer updates to follow. That is a real advantage. So I would not say no in general. I would build both versions of our project, run the integration tests in each one, and compare the final size, the build time and what broke. If the difference is small, I stay with the one that the team knows how to diagnose.",
+        "pt-BR": "Primeiro pergunto que problema o tamanho causa. A base é uma camada que todas as nossas imagens compartilham, então cada máquina a baixa uma vez. Se nossos pacotes têm 300 MB, economizar uns 25 MB na base muda pouco, e eu olharia os pacotes primeiro.\n\nDepois olho a compatibilidade. O Alpine usa musl, outra biblioteca C, e o Debian usa glibc. Um pacote com código compilado precisa de uma versão pronta para musl. Se não houver, `pip` tenta compilá-lo, e aí precisamos de um compilador, mais tempo de construção e talvez outro estágio. Um projeto só com pacotes em Python puro não notaria isso.\n\nA imagem menor também tem menos pacotes do sistema, e isso significa menos atualizações para acompanhar. É uma vantagem real. Então eu não diria não em geral. Construiria as duas versões do nosso projeto, rodaria os testes de integração em cada uma e compararia o tamanho final, o tempo de construção e o que quebrou. Se a diferença for pequena, fico com a que a equipe sabe diagnosticar.",
+        "es": "Primero pregunto qué problema causa el tamaño. La base es una capa que todas nuestras imágenes comparten, así que cada equipo la descarga una vez. Si nuestros paquetes ocupan 300 MB, ahorrar unos 25 MB en la base cambia poco, y yo miraría primero los paquetes.\n\nDespués miro la compatibilidad. Alpine usa musl, otra biblioteca de C, y Debian usa glibc. Un paquete con código compilado necesita una versión lista para musl. Si no la hay, `pip` intenta compilarlo, y entonces necesitamos un compilador, más tiempo de construcción y quizá otra etapa. Un proyecto con solo paquetes en Python puro no lo notaría.\n\nLa imagen más pequeña también tiene menos paquetes del sistema, y eso significa menos actualizaciones que seguir. Es una ventaja real. Así que no diría que no en general. Construiría las dos versiones de nuestro proyecto, ejecutaría las pruebas de integración en cada una y compararía el tamaño final, el tiempo de construcción y lo que se rompió. Si la diferencia es pequeña, me quedo con la que el equipo sabe diagnosticar."
+      },
+      "rubric": {
+        "en": [
+          "Asks which problem the size causes before accepting the change",
+          "Explains the difference between musl and glibc for compiled packages",
+          "Recognizes the real advantage of fewer packages",
+          "Decides with a comparison of the own project, not with a general rule"
+        ],
+        "pt-BR": [
+          "Pergunta que problema o tamanho causa antes de aceitar a troca",
+          "Explica a diferença entre musl e glibc para pacotes compilados",
+          "Reconhece a vantagem real de ter menos pacotes",
+          "Decide com uma comparação do próprio projeto, não com uma regra geral"
+        ],
+        "es": [
+          "Pregunta qué problema causa el tamaño antes de aceptar el cambio",
+          "Explica la diferencia entre musl y glibc para paquetes compilados",
+          "Reconoce la ventaja real de tener menos paquetes",
+          "Decide con una comparación del propio proyecto, no con una regla general"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-06",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.layers",
+        "m07.multi-stage-builds",
+        "m02.build-context"
+      ],
+      "question": {
+        "en": "An image of a small API has 1.2 GB. How do you find the cause and reduce it?",
+        "pt-BR": "A imagem de uma pequena API tem 1,2 GB. Como você encontra a causa e a reduz?",
+        "es": "La imagen de una API pequeña tiene 1,2 GB. ¿Cómo encuentras la causa y la reduces?"
+      },
+      "answer": {
+        "en": "I measure before I change anything. `docker history` shows the size of each layer and the instruction that created it.\n\nWhat I do depends on the line. If it is the base, perhaps somebody used the full Python image, and `slim` is enough. If it is `COPY . .`, I list the files inside: I have seen a folder of data and the Git history in an image. The correction there is `.dockerignore`. If it is the installation, I look for the compiler and the test tools, and move them to a build stage, so that only the result reaches the final image. If a file is created in one `RUN` and deleted in the next, its bytes are still there, and both must be in the same instruction.\n\nAfter each change, I build, compare the size and run the tests, because a small image that does not work is not an improvement. I stop when the rest is really needed. If the packages of the API have 400 MB, that is a decision about the dependencies, not about Docker.",
+        "pt-BR": "Meço antes de mudar qualquer coisa. `docker history` mostra o tamanho de cada camada e a instrução que a criou.\n\nO que faço depende da linha. Se é a base, talvez alguém tenha usado a imagem completa do Python, e `slim` basta. Se é `COPY . .`, listo os arquivos lá dentro: já vi uma pasta de dados e o histórico do Git em uma imagem. A correção aí é o `.dockerignore`. Se é a instalação, procuro o compilador e as ferramentas de teste e os levo para um estágio de construção, para só o resultado chegar à imagem final. Se um arquivo é criado em um `RUN` e apagado no seguinte, os bytes dele continuam lá, e os dois passos precisam estar na mesma instrução.\n\nDepois de cada mudança, construo, comparo o tamanho e rodo os testes, porque uma imagem pequena que não funciona não é uma melhoria. Paro quando o resto é mesmo necessário. Se os pacotes da API têm 400 MB, essa é uma decisão sobre as dependências, não sobre o Docker.",
+        "es": "Mido antes de cambiar nada. `docker history` muestra el tamaño de cada capa y la instrucción que la creó.\n\nLo que hago depende de la línea. Si es la base, quizá alguien usó la imagen completa de Python, y `slim` basta. Si es `COPY . .`, listo los archivos de dentro: he visto una carpeta de datos y el historial de Git en una imagen. La corrección ahí es `.dockerignore`. Si es la instalación, busco el compilador y las herramientas de prueba y los llevo a una etapa de construcción, para que solo el resultado llegue a la imagen final. Si un archivo se crea en un `RUN` y se borra en el siguiente, sus bytes siguen ahí, y los dos pasos deben estar en la misma instrucción.\n\nDespués de cada cambio, construyo, comparo el tamaño y ejecuto las pruebas, porque una imagen pequeña que no funciona no es una mejora. Paro cuando el resto es de verdad necesario. Si los paquetes de la API ocupan 400 MB, esa es una decisión sobre las dependencias, no sobre Docker."
+      },
+      "rubric": {
+        "en": [
+          "Measures the layers before proposing a change",
+          "Connects each type of cause with its own correction",
+          "Knows that a deletion in a later layer does not remove the bytes",
+          "Checks that the image still works, and says when to stop"
+        ],
+        "pt-BR": [
+          "Mede as camadas antes de propor uma mudança",
+          "Liga cada tipo de causa à sua própria correção",
+          "Sabe que apagar em uma camada posterior não remove os bytes",
+          "Confere se a imagem ainda funciona e diz quando parar"
+        ],
+        "es": [
+          "Mide las capas antes de proponer un cambio",
+          "Relaciona cada tipo de causa con su propia corrección",
+          "Sabe que borrar en una capa posterior no elimina los bytes",
+          "Comprueba que la imagen todavía funciona y dice cuándo parar"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-07",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m06.testing-with-containers",
+        "m06.migrations-and-seed-data"
+      ],
+      "question": {
+        "en": "Your tests can use SQLite in memory or PostgreSQL in a container. The application uses PostgreSQL. Which do you choose?",
+        "pt-BR": "Seus testes podem usar SQLite em memória ou PostgreSQL em um container. A aplicação usa PostgreSQL. Qual você escolhe?",
+        "es": "Tus pruebas pueden usar SQLite en memoria o PostgreSQL en un contenedor. La aplicación usa PostgreSQL. ¿Cuál eliges?"
+      },
+      "answer": {
+        "en": "For everything that touches the database, I choose PostgreSQL, the same version as in production. The two are different in types, in constraints and in how they handle simultaneous writes. For example, SQLite normally accepts text in a column declared as integer, and PostgreSQL refuses it. A test with SQLite would be green, and the error would appear with a real user. Also, only a real PostgreSQL proves that my migrations work.\n\nThe container makes this cheap. I start the database with a separate project name, so its volume is not the one of development, wait until it is healthy, run the migrations, run the tests and remove everything, with the volume. That separation is important, because tests delete data.\n\nThe price is some seconds at the start, and a machine with Docker. So I would not use the database for a rule that is only a calculation: that one gets a unit test. If the suite becomes slow, I share one server among the tests and clean the tables between them, before I think of another database.",
+        "pt-BR": "Para tudo o que toca o banco, escolho o PostgreSQL, na mesma versão da produção. Os dois são diferentes nos tipos, nas restrições e em como tratam gravações simultâneas. Por exemplo, o SQLite normalmente aceita texto em uma coluna declarada como inteiro, e o PostgreSQL recusa. Um teste com SQLite ficaria verde, e o erro apareceria com um usuário real. Além disso, só um PostgreSQL real prova que minhas migrações funcionam.\n\nO container torna isso barato. Inicio o banco com um nome de projeto separado, para o volume não ser o do desenvolvimento, espero até ele ficar saudável, rodo as migrações, rodo os testes e removo tudo, com o volume. Essa separação é importante, porque os testes apagam dados.\n\nO preço são alguns segundos no início e uma máquina com Docker. Então eu não usaria o banco para uma regra que é só um cálculo: essa recebe um teste unitário. Se a suíte ficar lenta, compartilho um servidor entre os testes e limpo as tabelas entre eles, antes de pensar em outro banco.",
+        "es": "Para todo lo que toca la base, elijo PostgreSQL, en la misma versión que en producción. Los dos son distintos en los tipos, en las restricciones y en cómo manejan las escrituras simultáneas. Por ejemplo, SQLite normalmente acepta texto en una columna declarada como entero, y PostgreSQL lo rechaza. Una prueba con SQLite quedaría en verde, y el error aparecería con un usuario real. Además, solo un PostgreSQL real demuestra que mis migraciones funcionan.\n\nEl contenedor hace que esto sea barato. Inicio la base con un nombre de proyecto separado, para que su volumen no sea el de desarrollo, espero hasta que esté sana, ejecuto las migraciones, ejecuto las pruebas y elimino todo, con el volumen. Esa separación es importante, porque las pruebas borran datos.\n\nEl precio son unos segundos al inicio y un equipo con Docker. Así que no usaría la base para una regla que es solo un cálculo: esa recibe una prueba unitaria. Si la suite se vuelve lenta, comparto un servidor entre las pruebas y limpio las tablas entre ellas, antes de pensar en otra base."
+      },
+      "rubric": {
+        "en": [
+          "Gives a concrete difference that would hide a defect",
+          "Mentions that the migrations are tested too",
+          "Separates the test data from the development data",
+          "Knows the price, and leaves out the tests that need no database"
+        ],
+        "pt-BR": [
+          "Dá uma diferença concreta que esconderia um defeito",
+          "Menciona que as migrações também são testadas",
+          "Separa os dados de teste dos dados de desenvolvimento",
+          "Conhece o preço e deixa de fora os testes que não precisam de banco"
+        ],
+        "es": [
+          "Da una diferencia concreta que ocultaría un defecto",
+          "Menciona que las migraciones también se prueban",
+          "Separa los datos de prueba de los datos de desarrollo",
+          "Conoce el precio y deja fuera las pruebas que no necesitan una base"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-08",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.environment-variables",
+        "m05.overrides-and-profiles",
+        "m06.reproducible-environment"
+      ],
+      "question": {
+        "en": "Your team builds one image for development and another one for production, from two Dockerfiles. What is the risk, and what would you propose?",
+        "pt-BR": "Sua equipe constrói uma imagem para desenvolvimento e outra para produção, com dois Dockerfiles. Qual é o risco, e o que você proporia?",
+        "es": "Tu equipo construye una imagen para desarrollo y otra para producción, con dos Dockerfiles. ¿Cuál es el riesgo y qué propondrías?"
+      },
+      "answer": {
+        "en": "The risk is that we test one thing and deliver another. The two files start equal, somebody corrects one and forgets the other, and in a month they have different packages. Then \"it works in development\" says little about production.\n\nI would propose one image, built once, and give it from outside what changes: the address of the database, the log level, the passwords. The image that passed the tests is the one that goes on, with the same digest. In Compose, the common part stays in `compose.yaml`, and a small second file has only what development needs, such as a bind mount with the code and automatic reloading.\n\nA developer may need test tools that I do not want in production. For that, I would use one Dockerfile with two stages from the same base and the same lock of packages. The tests of delivery still run against the final stage. I would also look at the resolved configuration with `docker compose config`, because a forgotten development setting is the most likely accident.",
+        "pt-BR": "O risco é testar uma coisa e entregar outra. Os dois arquivos começam iguais, alguém corrige um e esquece o outro, e em um mês eles têm pacotes diferentes. Aí \"funciona em desenvolvimento\" diz pouco sobre a produção.\n\nEu proporia uma só imagem, construída uma vez, que recebe de fora o que muda: o endereço do banco, o nível do log, as senhas. A imagem que passou nos testes é a que segue adiante, com o mesmo digest. No Compose, a parte comum fica em `compose.yaml`, e um segundo arquivo pequeno tem só o que o desenvolvimento precisa, como um bind mount com o código e a recarga automática.\n\nQuem desenvolve pode precisar de ferramentas de teste que não quero em produção. Para isso, eu usaria um só Dockerfile com dois estágios da mesma base e com o mesmo lock de pacotes. Os testes da entrega ainda rodam no estágio final. Eu também olharia a configuração resolvida com `docker compose config`, porque uma configuração de desenvolvimento esquecida passa a ser o acidente mais provável.",
+        "es": "El riesgo es probar una cosa y entregar otra. Los dos archivos empiezan iguales, alguien corrige uno y olvida el otro, y en un mes tienen paquetes distintos. Entonces \"funciona en desarrollo\" dice poco sobre producción.\n\nPropondría una sola imagen, construida una vez, que recibe de fuera lo que cambia: la dirección de la base, el nivel del log, las contraseñas. La imagen que pasó las pruebas es la que sigue adelante, con el mismo digest. En Compose, la parte común queda en `compose.yaml`, y un segundo archivo pequeño tiene solo lo que necesita el desarrollo, como un bind mount con el código y la recarga automática.\n\nQuien desarrolla puede necesitar herramientas de prueba que no quiero en producción. Para eso, usaría un solo Dockerfile con dos etapas de la misma base y con el mismo lock de paquetes. Las pruebas de la entrega siguen ejecutándose contra la etapa final. También miraría la configuración resuelta con `docker compose config`, porque un ajuste de desarrollo olvidado pasa a ser el accidente más probable."
+      },
+      "rubric": {
+        "en": [
+          "Explains the risk of testing one image and delivering another",
+          "Proposes one image with the configuration from outside",
+          "Says where the differences of development live",
+          "Accepts a justified difference and says how to control it"
+        ],
+        "pt-BR": [
+          "Explica o risco de testar uma imagem e entregar outra",
+          "Propõe uma só imagem com a configuração vinda de fora",
+          "Diz onde ficam as diferenças do desenvolvimento",
+          "Aceita uma diferença justificada e diz como controlá-la"
+        ],
+        "es": [
+          "Explica el riesgo de probar una imagen y entregar otra",
+          "Propone una sola imagen con la configuración desde fuera",
+          "Dice dónde están las diferencias del desarrollo",
+          "Acepta una diferencia justificada y dice cómo controlarla"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-01",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.what-containers-isolate",
+        "m07.dropping-privileges"
+      ],
+      "question": {
+        "en": "A product manager wants customers to upload Python scripts that we run in containers on our server. Is a container enough isolation?",
+        "pt-BR": "Uma pessoa de produto quer que clientes enviem scripts Python para rodarmos em containers no nosso servidor. Um container é isolamento suficiente?",
+        "es": "Una persona de producto quiere que los clientes suban scripts de Python para que los ejecutemos en contenedores en nuestro servidor. ¿Un contenedor es aislamiento suficiente?"
+      },
+      "answer": {
+        "en": "Not alone, for code that we do not trust. A container is a process that shares the kernel with the server and with the other containers. A flaw in that kernel could give a script the whole machine, with the data of the other customers. For our own code, I accept that risk. For code of strangers, somebody will try it.\n\nI would first ask if they need free Python. Perhaps a list of formulas solves it. If they do need it, I want a stronger boundary, such as a small virtual machine for each execution or a service made for this, on machines that hold nothing else of value.\n\nInside that, I still use a regular user, no capabilities, a read-only filesystem, limits of memory, processor and processes, a time limit, no network and no secrets. Each run starts clean and is removed at the end. These options reduce what a flaw can do. They do not replace the boundary. I would show the product manager both prices: the isolation, and an incident with customer data.",
+        "pt-BR": "Sozinho, não, para código em que não confiamos. Um container é um processo que compartilha o kernel com o servidor e com os outros containers. Uma falha nesse kernel poderia dar a um script a máquina inteira, com os dados dos outros clientes. Para o nosso próprio código, aceito esse risco. Para código de estranhos, alguém vai tentar.\n\nPrimeiro eu perguntaria se eles precisam de Python livre. Talvez uma lista de fórmulas resolva. Se precisarem mesmo, quero uma fronteira mais forte, como uma pequena máquina virtual para cada execução ou um serviço feito para isso, em máquinas que não guardam mais nada de valor.\n\nDentro disso, ainda uso um usuário comum, nenhuma capacidade, um sistema de arquivos só para leitura, limites de memória, processador e processos, um limite de tempo, sem rede e sem segredos. Cada execução começa limpa e é removida no fim. Essas opções reduzem o que uma falha pode fazer. Não substituem a fronteira. Eu mostraria à pessoa de produto os dois preços: o do isolamento e o de um incidente com dados de clientes.",
+        "es": "Por sí solo, no, para código en el que no confiamos. Un contenedor es un proceso que comparte el kernel con el servidor y con los otros contenedores. Una falla en ese kernel podría darle a un script todo el equipo, con los datos de los otros clientes. Para nuestro propio código, acepto ese riesgo. Con código de extraños, alguien lo intentará.\n\nPrimero preguntaría si necesitan Python libre. Quizá una lista de fórmulas lo resuelva. Si de verdad lo necesitan, quiero una frontera más fuerte, como una pequeña máquina virtual por ejecución o un servicio hecho para esto, en equipos que no guarden nada más de valor.\n\nDentro de eso, sigo usando un usuario normal, ninguna capacidad, un sistema de archivos de solo lectura, límites de memoria, procesador y procesos, un límite de tiempo, sin red y sin secretos. Cada ejecución empieza limpia y se elimina al final. Estas opciones reducen lo que una falla puede hacer. No reemplazan la frontera. Le mostraría a la persona de producto los dos precios: el del aislamiento y el de un incidente con datos de clientes."
+      },
+      "rubric": {
+        "en": [
+          "Says that containers share the kernel, and what follows from it",
+          "Separates trusted code from code of strangers",
+          "Proposes a stronger boundary and asks if the need is real",
+          "Lists the options that reduce damage without calling them enough"
+        ],
+        "pt-BR": [
+          "Diz que os containers compartilham o kernel e o que decorre disso",
+          "Separa código confiável de código de estranhos",
+          "Propõe uma fronteira mais forte e pergunta se a necessidade é real",
+          "Lista as opções que reduzem o dano sem dizer que bastam"
+        ],
+        "es": [
+          "Dice que los contenedores comparten el kernel y qué se deriva de ello",
+          "Separa el código confiable del código de extraños",
+          "Propone una frontera más fuerte y pregunta si la necesidad es real",
+          "Enumera las opciones que reducen el daño sin decir que bastan"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-02",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.updating-images",
+        "m07.security-review"
+      ],
+      "question": {
+        "en": "A scanner reports 40 vulnerabilities in your image, three of them critical. The release is tomorrow. What do you do?",
+        "pt-BR": "Um scanner aponta 40 vulnerabilidades na sua imagem, três delas críticas. A versão sai amanhã. O que você faz?",
+        "es": "Un escáner reporta 40 vulnerabilidades en tu imagen, tres de ellas críticas. La versión sale mañana. ¿Qué haces?"
+      },
+      "answer": {
+        "en": "I do not count the lines or ignore them. First I try the cheap step: is there a newer image for the same tag? I update the digest, build, run the tests and scan again. Often most of the list disappears.\n\nFor the critical ones that stay, I ask three questions. Does a correction exist? Does our program use that part? Can somebody reach it from outside? A flaw in a library that reads the requests of users can stop the release. A flaw in a command that is in the image, but that nobody can call, can wait for next week.\n\nIf one is reachable and has no correction, I look for a way to reduce it, such as removing the package or closing the path, and I take the decision about the date to whoever owns that risk. The rest goes into a list with a reason and a date. Then I would correct the real problem: the update of the base should be a small change every few weeks, and not a surprise one day before a release.",
+        "pt-BR": "Não conto as linhas nem as ignoro. Primeiro tento o passo barato: há uma imagem mais nova para a mesma tag? Atualizo o digest, construo, rodo os testes e examino de novo. Muitas vezes a maior parte da lista some.\n\nPara as críticas que ficam, faço três perguntas. Existe uma correção? Nosso programa usa essa parte? Alguém consegue alcançá-la de fora? Uma falha em uma biblioteca que lê as requisições dos usuários pode parar a versão. Uma falha em um comando que está na imagem, mas que ninguém consegue chamar, pode esperar a semana que vem.\n\nSe uma é alcançável e não tem correção, procuro um jeito de reduzi-la, como remover o pacote ou fechar o caminho, e levo a decisão sobre a data a quem responde por esse risco. O resto vai para uma lista com um motivo e uma data. Depois eu corrigiria o problema real: a atualização da base deveria ser uma mudança pequena a cada poucas semanas, e não uma surpresa na véspera de uma versão.",
+        "es": "No cuento las líneas ni las ignoro. Primero intento el paso barato: ¿hay una imagen más nueva para la misma etiqueta? Actualizo el digest, construyo, ejecuto las pruebas y analizo otra vez. Muchas veces la mayor parte de la lista desaparece.\n\nPara las críticas que quedan, hago tres preguntas. ¿Existe una corrección? ¿Nuestro programa usa esa parte? ¿Alguien puede alcanzarla desde fuera? Una falla en una biblioteca que lee las solicitudes de los usuarios puede detener la versión. Una falla en un comando que está en la imagen, pero que nadie puede llamar, puede esperar a la semana que viene.\n\nSi una es alcanzable y no tiene corrección, busco una forma de reducirla, como quitar el paquete o cerrar el camino, y llevo la decisión sobre la fecha a quien responde por ese riesgo. El resto va a una lista con un motivo y una fecha. Después corregiría el problema real: la actualización de la base debería ser un cambio pequeño cada pocas semanas, y no una sorpresa el día antes de una versión."
+      },
+      "rubric": {
+        "en": [
+          "Tries the update of the base first and measures again",
+          "Judges each serious line by correction, use and reach",
+          "Records what stays, and takes the risk to whoever owns it",
+          "Proposes a routine so that it does not happen on the last day"
+        ],
+        "pt-BR": [
+          "Tenta primeiro a atualização da base e mede de novo",
+          "Julga cada linha grave por correção, uso e alcance",
+          "Registra o que fica e leva o risco a quem responde por ele",
+          "Propõe uma rotina para isso não acontecer no último dia"
+        ],
+        "es": [
+          "Intenta primero la actualización de la base y mide otra vez",
+          "Juzga cada línea grave por corrección, uso y alcance",
+          "Anota lo que queda y lleva el riesgo a quien responde por él",
+          "Propone una rutina para que no ocurra el último día"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-03",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.beyond-one-machine"
+      ],
+      "question": {
+        "en": "The team runs everything with Compose on one server, and somebody says that it is time for Kubernetes. How do you decide?",
+        "pt-BR": "A equipe roda tudo com Compose em um servidor, e alguém diz que é hora de usar Kubernetes. Como você decide?",
+        "es": "El equipo ejecuta todo con Compose en un servidor, y alguien dice que es hora de usar Kubernetes. ¿Cómo decides?"
+      },
+      "answer": {
+        "en": "I ask what hurts today, with facts. How often were we out in the last six months, and why? Is the server full in the busiest hour? How long would we need if this machine were lost tonight?\n\nIf the pain is that updates interrupt the service for ten seconds, I can put a proxy in front of two copies. If the fear is losing the machine, a tested backup and a script that prepares a new one may be enough. If the server is full, a larger one is often cheaper than a new platform. An orchestrator solves other needs: several machines, a failed one replaced without a person.\n\nIt also has a price: somebody must learn it, update it and be called at night. With four people, a managed service is the only form that I would consider.\n\nSo I would write down the limit that would change my mind, for example \"we need less than five minutes out per month\". If we already passed it, I propose a trial with one service that is not critical.",
+        "pt-BR": "Pergunto o que dói hoje, com fatos. Quantas vezes ficamos fora do ar nos últimos seis meses, e por quê? O servidor fica cheio na hora de pico? Quanto tempo levaríamos se esta máquina se perdesse hoje à noite?\n\nSe a dor é que as atualizações interrompem o serviço por dez segundos, posso pôr um proxy na frente de duas cópias. Se o medo é perder a máquina, um backup testado e um script que prepara outra podem bastar. Se o servidor está cheio, um maior costuma sair mais barato do que uma nova plataforma. Um orquestrador resolve outras necessidades: várias máquinas, uma que falha substituída sem uma pessoa.\n\nEle também tem um preço: alguém precisa aprendê-lo, atualizá-lo e ser chamado à noite. Com quatro pessoas, um serviço gerenciado é a única forma que eu consideraria.\n\nEntão eu escreveria o limite que me faria mudar de ideia, por exemplo \"precisamos de menos de cinco minutos fora do ar por mês\". Se já passamos dele, proponho um teste com um serviço que não seja crítico.",
+        "es": "Pregunto qué duele hoy, con hechos. ¿Cuántas veces estuvimos fuera de servicio en los últimos seis meses y por qué? ¿El servidor se llena en la hora pico? ¿Cuánto tardaríamos si este equipo se perdiera esta noche?\n\nSi el dolor es que las actualizaciones interrumpen el servicio diez segundos, puedo poner un proxy delante de dos copias. Si el miedo es perder el equipo, un respaldo probado y un script que prepare otro pueden bastar. Si el servidor está lleno, uno más grande suele ser más barato que una nueva plataforma. Un orquestador resuelve otras necesidades: varios equipos, uno que falla y se reemplaza sin una persona.\n\nTambién tiene un precio: alguien debe aprenderlo, actualizarlo y recibir las llamadas de noche. Con cuatro personas, un servicio administrado es la única forma que consideraría.\n\nAsí que escribiría el límite que me haría cambiar de opinión, por ejemplo \"necesitamos menos de cinco minutos fuera de servicio al mes\". Si ya lo pasamos, propongo una prueba con un servicio que no sea crítico."
+      },
+      "rubric": {
+        "en": [
+          "Starts with the need and with facts, not with the tool",
+          "Offers cheaper solutions for specific problems",
+          "Names what an orchestrator gives and what it costs to operate",
+          "Defines a limit that would change the decision"
+        ],
+        "pt-BR": [
+          "Começa pela necessidade e por fatos, não pela ferramenta",
+          "Oferece soluções mais baratas para problemas específicos",
+          "Cita o que um orquestrador dá e quanto custa operá-lo",
+          "Define um limite que mudaria a decisão"
+        ],
+        "es": [
+          "Empieza por la necesidad y por hechos, no por la herramienta",
+          "Ofrece soluciones más baratas para problemas específicos",
+          "Nombra qué da un orquestador y cuánto cuesta operarlo",
+          "Define un límite que cambiaría la decisión"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-04",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m08.resource-limits",
+        "m08.exit-codes-and-states"
+      ],
+      "question": {
+        "en": "How do you choose the memory limit of a service that never had one?",
+        "pt-BR": "Como você escolhe o limite de memória de um serviço que nunca teve um?",
+        "es": "¿Cómo eliges el límite de memoria de un servicio que nunca tuvo uno?"
+      },
+      "answer": {
+        "en": "I do not choose a round number. I first watch the service without a limit, in a period that includes its worst moment, such as the closing of the month. `docker stats` shows the use now, and a monitoring tool is better, because I need the peak and not the average. I also look at the shape: a line that grows for days is a leak, and a limit would only hide it behind restarts.\n\nThen I add a margin. If the peak is 300 MB, I might start with 450 MB. The limits of all the services, plus the system, should fit in the machine. A limit that is too low kills a service in the middle of its work. One that is too high lets a defect hurt the neighbors, so I start with the services that matter less.\n\nBefore production, I repeat the largest real task under the limit. After that, I look for `OOMKilled` and for restarts. If the peak comes from one report that loads everything in memory, I prefer to change the report.",
+        "pt-BR": "Não escolho um número redondo. Primeiro observo o serviço sem limite, em um período que inclua o pior momento dele, como o fechamento do mês. `docker stats` mostra o uso de agora, e uma ferramenta de monitoramento é melhor, porque preciso do pico, e não da média. Olho também a forma: uma linha que cresce por dias é um vazamento, e um limite só o esconderia atrás de reinícios.\n\nDepois acrescento uma margem. Se o pico é 300 MB, eu poderia começar com 450 MB. Os limites de todos os serviços, mais o sistema, deveriam caber na máquina. Um limite baixo demais mata um serviço no meio do trabalho. Um alto demais deixa um defeito prejudicar os vizinhos, então começo pelos serviços que importam menos.\n\nAntes da produção, repito a maior tarefa real com o limite. Depois, procuro `OOMKilled` e reinícios. Se o pico vem de um relatório que carrega tudo na memória, prefiro mudar o relatório.",
+        "es": "No elijo un número redondo. Primero observo el servicio sin límite, en un período que incluya su peor momento, como el cierre del mes. `docker stats` muestra el uso de ahora, y una herramienta de monitoreo es mejor, porque necesito el pico y no el promedio. También miro la forma: una línea que crece durante días es una fuga, y un límite solo la ocultaría detrás de reinicios.\n\nDespués agrego un margen. Si el pico es de 300 MB, podría empezar con 450 MB. Los límites de todos los servicios, más el sistema, deberían caber en el equipo. Un límite demasiado bajo mata un servicio en medio de su trabajo. Uno demasiado alto deja que un defecto perjudique a los vecinos, así que empiezo por los servicios que importan menos.\n\nAntes de producción, repito la tarea real más grande con el límite. Después busco `OOMKilled` y reinicios. Si el pico viene de un informe que carga todo en memoria, prefiero cambiar el informe."
+      },
+      "rubric": {
+        "en": [
+          "Measures the peak under real work before choosing",
+          "Adds a margin and checks the sum on the machine",
+          "Separates a leak from a normal peak",
+          "Tests the limit and follows the evidence afterwards"
+        ],
+        "pt-BR": [
+          "Mede o pico em trabalho real antes de escolher",
+          "Acrescenta uma margem e confere a soma na máquina",
+          "Separa um vazamento de um pico normal",
+          "Testa o limite e acompanha as evidências depois"
+        ],
+        "es": [
+          "Mide el pico con trabajo real antes de elegir",
+          "Agrega un margen y comprueba la suma en el equipo",
+          "Separa una fuga de un pico normal",
+          "Prueba el límite y sigue las evidencias después"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-05",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m08.disk-usage",
+        "m08.useful-logs"
+      ],
+      "question": {
+        "en": "At night, the disk of the server is 100% full, and a colleague is about to run `docker system prune --all --volumes`. What do you say?",
+        "pt-BR": "À noite, o disco do servidor está 100% cheio, e um colega está prestes a executar `docker system prune --all --volumes`. O que você diz?",
+        "es": "De noche, el disco del servidor está al 100 %, y un colega está a punto de ejecutar `docker system prune --all --volumes`. ¿Qué dices?"
+      },
+      "answer": {
+        "en": "I ask for two minutes. That command removes every stopped container, with its logs, every image without a container, and the unused volumes without a name. If the database is stopped because the disk is full, its container goes away, and so does the image to which we would return. Named volumes are not removed by that command in current versions, but I would not bet the data on that at night.\n\n`docker system df` tells me where the space is, and it only reads. If it is the build cache, `docker builder prune` returns it, and we lose only time. If it is old images, I remove some by name and keep the last good version. Often it is neither: the log of a container without a limit can take the whole disk, and `system df` does not list it, so I also use the tools of the system.\n\nI free enough space and check the database. The next day we correct the cause: a size limit for the logs, a cleaning routine with a filter, and an alert at 80%.",
+        "pt-BR": "Peço dois minutos. Esse comando remove todo container parado, com os logs, toda imagem sem container e os volumes sem nome que não estão em uso. Se o banco parou porque o disco encheu, o container dele some, e também a imagem para a qual voltaríamos. Volumes nomeados não são removidos por esse comando nas versões atuais, mas eu não apostaria os dados nisso à noite.\n\n`docker system df` me diz onde está o espaço, e ele só lê. Se é o cache de construção, `docker builder prune` o devolve, e só perdemos tempo. Se são imagens antigas, removo algumas pelo nome e guardo a última versão boa. Muitas vezes não é nenhum dos dois: o log de um container sem limite pode tomar o disco inteiro, e `system df` não o lista, então uso também as ferramentas do sistema.\n\nLibero espaço suficiente e confiro o banco. No dia seguinte, corrigimos a causa: um limite de tamanho para os logs, uma rotina de limpeza com filtro e um alerta em 80%.",
+        "es": "Pido dos minutos. Ese comando elimina todos los contenedores detenidos, con sus logs, todas las imágenes sin contenedor y los volúmenes sin nombre que no se usan. Si la base se detuvo porque el disco se llenó, su contenedor desaparece, y también la imagen a la que volveríamos. En las versiones actuales no elimina los volúmenes con nombre, pero no apostaría los datos a eso de noche.\n\n`docker system df` me dice dónde está el espacio, y solo lee. Si es la caché de construcción, `docker builder prune` lo devuelve, y solo perdemos tiempo. Si son imágenes antiguas, elimino algunas por su nombre y conservo la última versión buena. Muchas veces no es ninguna de las dos: el log de un contenedor sin límite puede ocupar todo el disco, y `system df` no lo incluye, así que uso también las herramientas del sistema.\n\nLibero espacio suficiente y compruebo la base. Al día siguiente corregimos la causa: un límite de tamaño para los logs, una rutina de limpieza con filtro y una alerta al 80 %."
+      },
+      "rubric": {
+        "en": [
+          "Stops the command and says exactly what it would remove",
+          "Finds what uses the space with a command that only reads",
+          "Chooses the smallest removal and protects data and the way back",
+          "Corrects the cause afterwards: logs, routine and alert"
+        ],
+        "pt-BR": [
+          "Interrompe o comando e diz exatamente o que ele removeria",
+          "Encontra o que usa o espaço com um comando que só lê",
+          "Escolhe a menor remoção e protege os dados e o caminho de volta",
+          "Corrige a causa depois: logs, rotina e alerta"
+        ],
+        "es": [
+          "Detiene el comando y dice exactamente qué eliminaría",
+          "Encuentra qué usa el espacio con un comando que solo lee",
+          "Elige la eliminación más pequeña y protege los datos y el camino de vuelta",
+          "Corrige la causa después: logs, rutina y alerta"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-06",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m03.backup-and-restore",
+        "m06.postgresql-container"
+      ],
+      "question": {
+        "en": "Somebody says: \"The database is safe, because it is in a volume.\" How do you answer, and what plan do you propose?",
+        "pt-BR": "Alguém diz: \"O banco de dados está seguro, porque está em um volume.\" Como você responde, e que plano propõe?",
+        "es": "Alguien dice: \"La base de datos está segura, porque está en un volumen.\" ¿Cómo respondes y qué plan propones?"
+      },
+      "answer": {
+        "en": "The volume protects us from one thing: the replacement of the container. It does not protect from a broken disk, from `down --volumes`, or from a wrong `DELETE`, which the volume saves faithfully.\n\nI ask the business two questions. How much work can we lose, and how long can we be out? If the answer is one day and two hours, a copy each night is enough. If it is five minutes, we need the continuous archiving of PostgreSQL or a managed database.\n\nFor the simple case, I run `pg_dump` in a temporary container, on the same network. It gives a consistent copy while the database works. The result goes to another machine, encrypted, with old copies kept for some weeks, because we can take days to notice an error. The job must report its failures.\n\nThen the most important part: once a month, we restore the last copy in a new volume, count the rows and measure the time. Until we do that, I would say that we have files, and not that we have a backup.",
+        "pt-BR": "O volume nos protege de uma coisa: a substituição do container. Não protege de um disco quebrado, de `down --volumes` nem de um `DELETE` errado, que o volume guarda fielmente.\n\nFaço duas perguntas ao negócio. Quanto trabalho podemos perder, e quanto tempo podemos ficar fora do ar? Se a resposta é um dia e duas horas, uma cópia por noite basta. Se são cinco minutos, precisamos do arquivamento contínuo do PostgreSQL ou de um banco gerenciado.\n\nPara o caso simples, executo `pg_dump` em um container temporário, na mesma rede. Ele dá uma cópia consistente enquanto o banco trabalha. O resultado vai para outra máquina, criptografado, com cópias antigas guardadas por algumas semanas, porque podemos levar dias para notar um erro. A tarefa precisa avisar quando falha.\n\nDepois, a parte mais importante: uma vez por mês, restauramos a última cópia em um volume novo, contamos as linhas e medimos o tempo. Até fazermos isso, eu diria que temos arquivos, e não que temos um backup.",
+        "es": "El volumen nos protege de una cosa: el reemplazo del contenedor. No protege de un disco roto, de `down --volumes` ni de un `DELETE` equivocado, que el volumen guarda fielmente.\n\nLe hago dos preguntas al negocio. ¿Cuánto trabajo podemos perder y cuánto tiempo podemos estar fuera de servicio? Si la respuesta es un día y dos horas, basta una copia cada noche. Si son cinco minutos, necesitamos el archivado continuo de PostgreSQL o una base administrada.\n\nPara el caso simple, ejecuto `pg_dump` en un contenedor temporal, en la misma red. Da una copia consistente mientras la base trabaja. El resultado va a otro equipo, cifrado, con copias antiguas guardadas durante unas semanas, porque podemos tardar días en notar un error. La tarea debe avisar cuando falla.\n\nDespués, la parte más importante: una vez al mes, restauramos la última copia en un volumen nuevo, contamos las filas y medimos el tiempo. Hasta que lo hagamos, diría que tenemos archivos, y no que tenemos un respaldo."
+      },
+      "rubric": {
+        "en": [
+          "Says what a volume protects from and what it does not",
+          "Asks how much data and how much time can be lost",
+          "Makes a consistent copy and keeps it in another place",
+          "Requires a restore that is tested and measured"
+        ],
+        "pt-BR": [
+          "Diz do que um volume protege e do que não protege",
+          "Pergunta quantos dados e quanto tempo podem ser perdidos",
+          "Faz uma cópia consistente e a guarda em outro lugar",
+          "Exige uma restauração testada e medida"
+        ],
+        "es": [
+          "Dice de qué protege un volumen y de qué no",
+          "Pregunta cuántos datos y cuánto tiempo se pueden perder",
+          "Hace una copia consistente y la guarda en otro lugar",
+          "Exige una restauración probada y medida"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-07",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.what-containers-isolate",
+        "m07.security-review"
+      ],
+      "question": {
+        "en": "A monitoring tool asks you to mount `/var/run/docker.sock` in its container, \"only for reading\". Do you approve it?",
+        "pt-BR": "Uma ferramenta de monitoramento pede que você monte `/var/run/docker.sock` no container dela, \"só para leitura\". Você aprova?",
+        "es": "Una herramienta de monitoreo te pide montar `/var/run/docker.sock` en su contenedor, \"solo para lectura\". ¿Lo apruebas?"
+      },
+      "answer": {
+        "en": "Not in this form. That file is the door of the engine, and the engine works as root. Whoever can talk to it can ask for a new container that sees all the files of the server. \"Only for reading\" does not help: `:ro` protects the file from being replaced or deleted, but the program can still send any request through it. So one flaw in this tool would give away the machine.\n\nI ask what the tool needs to know. If it is the state and the memory of the containers, there are other ways. The services can offer their own metrics on an internal network, or an agent can run directly on the server, installed and updated by us.\n\nIf there is no alternative, I would put a small proxy in between, which accepts only the few read requests that the tool needs. Even that can expose information, because the configuration of a container can have secrets in variables. I would record the exception with an owner and a date to review it.",
+        "pt-BR": "Nesta forma, não. Esse arquivo é a porta da engine, e a engine trabalha como root. Quem consegue falar com ela pode pedir um novo container que vê todos os arquivos do servidor. \"Só para leitura\" não ajuda: `:ro` protege o arquivo de ser trocado ou apagado, mas o programa ainda pode enviar qualquer pedido por ele. Então uma falha nesta ferramenta entregaria a máquina.\n\nPergunto o que a ferramenta precisa saber. Se é o estado e a memória dos containers, há outros caminhos. Os serviços podem oferecer as próprias métricas em uma rede interna, ou um agente pode rodar direto no servidor, instalado e atualizado por nós.\n\nSe não há alternativa, eu poria um pequeno proxy no meio, que só aceita os poucos pedidos de leitura de que a ferramenta precisa. Mesmo isso pode expor informações, porque a configuração de um container pode ter segredos em variáveis. Eu registraria a exceção com um responsável e uma data para revisá-la.",
+        "es": "En esta forma, no. Ese archivo es la puerta de la engine, y la engine trabaja como root. Quien puede hablar con ella puede pedir un contenedor nuevo que ve todos los archivos del servidor. \"Solo para lectura\" no ayuda: `:ro` protege el archivo de que lo reemplacen o lo borren, pero el programa todavía puede enviar cualquier petición por él. Así que una falla en esta herramienta entregaría el equipo.\n\nPregunto qué necesita saber la herramienta. Si es el estado y la memoria de los contenedores, hay otros caminos. Los servicios pueden ofrecer sus propias métricas en una red interna, o un agente puede ejecutarse directamente en el servidor, instalado y actualizado por nosotros.\n\nSi no hay alternativa, pondría un pequeño proxy en medio, que acepte solo las pocas peticiones de lectura que la herramienta necesita. Incluso eso puede exponer información, porque la configuración de un contenedor puede tener secretos en variables. Anotaría la excepción con un responsable y una fecha para revisarla."
+      },
+      "rubric": {
+        "en": [
+          "Says that access to the engine is equal to control of the machine",
+          "Explains why a read-only mount does not limit the requests",
+          "Asks for the real need and offers alternatives",
+          "If there is an exception, limits it and records who owns it"
+        ],
+        "pt-BR": [
+          "Diz que o acesso à engine equivale ao controle da máquina",
+          "Explica por que uma montagem só para leitura não limita os pedidos",
+          "Pergunta a necessidade real e oferece alternativas",
+          "Se houver uma exceção, limita-a e registra quem responde por ela"
+        ],
+        "es": [
+          "Dice que el acceso a la engine equivale al control del equipo",
+          "Explica por qué un montaje de solo lectura no limita las peticiones",
+          "Pregunta la necesidad real y ofrece alternativas",
+          "Si hay una excepción, la limita y anota quién responde por ella"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-08",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m06.migrations-and-seed-data",
+        "m08.beyond-one-machine",
+        "m01.tags-and-digests"
+      ],
+      "question": {
+        "en": "The new version of an API renames a column of the database. How do you deliver it so that you can go back in five minutes?",
+        "pt-BR": "A nova versão de uma API renomeia uma coluna do banco de dados. Como você a entrega para poder voltar em cinco minutos?",
+        "es": "La nueva versión de una API cambia el nombre de una columna de la base de datos. ¿Cómo la entregas para poder volver en cinco minutos?"
+      },
+      "answer": {
+        "en": "The image is the easy half. I keep the digest of the current version, so that going back is one line in the Compose file. The database is the hard half: after the rename, the old image asks for a column that does not exist.\n\nI would divide the change into three deliveries. The first adds the new column, copies the values and changes the API to write both and still read the old one. The second reads the new one. In both, the previous version still works, so I can go back at any moment. The third removes the old column, days later, when nobody uses it. Before that one, I make a backup, because it cannot be undone.\n\nI would rehearse the migration with a copy of realistic size, because a large table can stay blocked for minutes. I also write down before the delivery what makes us go back, such as the rate of errors, and who decides.\n\nIf the system can stop at night and the table is small, one step with a backup is simpler.",
+        "pt-BR": "A imagem é a metade fácil. Guardo o digest da versão atual, para que voltar seja uma linha no arquivo Compose. O banco é a metade difícil: depois da mudança de nome, a imagem antiga pede uma coluna que não existe.\n\nEu dividiria a mudança em três entregas. A primeira adiciona a nova coluna, copia os valores e muda a API para gravar nas duas e ainda ler a antiga. A segunda lê a nova. Nas duas, a versão anterior ainda funciona, então posso voltar a qualquer momento. A terceira remove a coluna antiga, dias depois, quando ninguém mais a usa. Antes dessa, faço um backup, porque ela não pode ser desfeita.\n\nEu ensaiaria a migração com uma cópia de tamanho realista, porque uma tabela grande pode ficar bloqueada por minutos. Também escrevo antes da entrega o que nos faz voltar, como a taxa de erros, e quem decide.\n\nSe o sistema pode parar à noite e a tabela é pequena, um só passo com backup é mais simples.",
+        "es": "La imagen es la mitad fácil. Guardo el digest de la versión actual, para que volver sea una línea en el archivo Compose. La base es la mitad difícil: después del cambio de nombre, la imagen antigua pide una columna que no existe.\n\nDividiría el cambio en tres entregas. La primera agrega la columna nueva, copia los valores y cambia la API para que escriba en las dos y siga leyendo la antigua. La segunda lee la nueva. En las dos, la versión anterior todavía funciona, así que puedo volver en cualquier momento. La tercera elimina la columna antigua, días después, cuando nadie la usa. Antes de esa, hago un respaldo, porque no se puede deshacer.\n\nEnsayaría la migración con una copia de tamaño realista, porque una tabla grande puede quedar bloqueada durante minutos. También escribo antes de la entrega qué nos hace volver, como la tasa de errores, y quién decide.\n\nSi el sistema puede detenerse de noche y la tabla es pequeña, un solo paso con respaldo es más simple."
+      },
+      "rubric": {
+        "en": [
+          "Sees that the database, and not the image, blocks the way back",
+          "Divides the change so that two versions work with the same tables",
+          "Keeps the previous digest, and makes a backup before the final step",
+          "Says when a simple stop is the better choice"
+        ],
+        "pt-BR": [
+          "Vê que o banco, e não a imagem, impede a volta",
+          "Divide a mudança para que duas versões funcionem com as mesmas tabelas",
+          "Guarda o digest anterior e faz um backup antes do passo final",
+          "Diz quando uma parada simples é a melhor escolha"
+        ],
+        "es": [
+          "Ve que la base, y no la imagen, impide la vuelta",
+          "Divide el cambio para que dos versiones funcionen con las mismas tablas",
+          "Guarda el digest anterior y hace un respaldo antes del paso final",
+          "Dice cuándo una parada simple es la mejor opción"
+        ]
+      }
+    }
+  ]
+}
