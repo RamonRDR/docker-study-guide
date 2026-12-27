@@ -11,3 +11,4 @@
 - Sprint 5: M07 y M08 con 14 lecciones y respuestas, nueve ejercicios, la referencia de Docker (M10) con 100 registros en 12 categorías y un verificador que también cubre etapas de build, secretos de build y configuraciones de servicios.
 - Sprint 6: ocho proyectos (M09) con soluciones, 36 quizzes, 12 desafíos, 24 preguntas de entrevista y tres entrevistas simuladas (M11), y un verificador que también cubre un segundo archivo, un segundo entorno y pasos como un backup.
 - Sprint 7: una revisión final de toda la guía, el contrato de integración, la página de handoff y un consumidor de referencia que rechaza contenido cambiado o inseguro.
+- Sprint 8: la identidad visual, con capas apiladas en azul, el README final en los tres idiomas, la página del currículo completo y comprobaciones que los comparan con sus datos.

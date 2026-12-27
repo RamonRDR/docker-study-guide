@@ -95,3 +95,17 @@ Verificado localmente el 27/12/2026 en Linux:
 - El consumidor de referencia acepta los archivos congelados de esta versión y rechaza cada caso inválido de las pruebas. Lee el contenido y nunca lo ejecuta.
 
 Lo que las comprobaciones no demuestran: que un sitio muestre bien el contenido, porque ningún sitio lo usa todavía, ni que las páginas en español que no se leyeron estén sin errores. No verificado: una persona que siga la guía de principio a fin, Docker Desktop, WSL, macOS ni Windows PowerShell 5.1.
+
+## Sprint 8
+
+Sprint 7 cerrado el 27/12/2026: PR 7 con squash en `4449b89`, con los cuatro checks obligatorios aprobados en `main`.
+
+Verificado localmente el 27/12/2026 en Linux:
+
+- El mantenedor eligió el símbolo C, capas apiladas, y el azul `#2F6BFF` en una lámina con cuatro símbolos y tres colores. El color candidato `#2496ED` quedó fuera: es cercano a la marca Docker y tiene un contraste de solo 2,88:1 con el fondo claro.
+- El azul tiene un contraste de 4,21:1 con el fondo azul marino y de 4,11:1 con el claro, así que sirve para formas, no para texto pequeño. A 24 píxeles, el libro y el símbolo de código pierden detalle.
+- Los 27 badges compartidos son iguales, byte a byte, a los de Learning Hub en el commit registrado en la procedencia.
+- El README se vio en una simulación de GitHub, en anchos de computadora y móvil, claro y oscuro. Los badges técnicos eran aproximaciones, porque su sitio no estaba accesible desde allí.
+- Los números de los badges técnicos vienen de los logs de la ejecución en `main` que indica el README: 95 pruebas del repositorio, 56 ejercicios y 17 comprobaciones de contenedores, 8 con SQLite y 9 con PostgreSQL.
+
+Este registro no verifica: el README en el propio GitHub, cómo muestra cada sitio la imagen de vista previa, que el mantenedor sube en la configuración de GitHub, ni Windows y Codex Review, que pertenecen al PR.
