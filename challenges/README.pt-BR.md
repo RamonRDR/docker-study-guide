@@ -155,14 +155,14 @@ python practice/check.py m11/courier-token
 
 `challenge-mid-04` · Dificuldade: difícil
 
-Cerca de 30 minutos. A equipe tem orgulho deste Dockerfile: ele tem um estágio chamado `test`, então um defeito não pode chegar à imagem. Ontem alguém quebrou a regra de `boxes.py`, e a construção terminou bem.
+Cerca de 30 minutos. A equipe tem orgulho deste Dockerfile: ele tem uma etapa chamada `test`, então um defeito não pode chegar à imagem. Ontem alguém quebrou a regra de `boxes.py`, e a construção terminou bem.
 
 Veja você mesmo. Em `boxes.py`, mude o cálculo para `glasses // PER_BOX`, construa a imagem com `--progress plain` e procure a linha dos testes. Depois, desfaça a mudança.
 
 Corrija o Dockerfile:
 
 - Um teste que falha interrompe a construção.
-- A imagem final pega `boxes.py` do estágio `test`, pelo caminho completo, `/srv/boxes.py`.
+- A imagem final pega `boxes.py` da etapa `test`, pelo caminho completo, `/srv/boxes.py`.
 - A imagem final não tem a pasta `tests`.
 
 Há dois motivos separados para os testes não protegerem nada. Corrija só um deles, repita o experimento e veja o que acontece.
@@ -179,11 +179,11 @@ python practice/check.py m11/tests-in-the-build
 
 `challenge-senior-01` · Dificuldade: difícil
 
-Cerca de 35 minutos. Uma loja de jardinagem imprime a lista de plantas com o comando `tabulate`, que vem em um pacote Python. Para manter a imagem limpa, alguém instala o pacote em um ambiente virtual em um estágio e copia o ambiente para o final. O container não inicia.
+Cerca de 35 minutos. Uma loja de jardinagem imprime a lista de plantas com o comando `tabulate`, que vem em um pacote Python. Para manter a imagem limpa, alguém instala o pacote em um ambiente virtual em uma etapa e copia o ambiente para a final. O container não inicia.
 
 Corrija o Dockerfile:
 
-- O ambiente fica em `/opt/venv`, nos dois estágios.
+- O ambiente fica em `/opt/venv`, nas duas etapas.
 - Os pacotes vêm do lock, `requirements.txt`, com os hashes exigidos e sem os downloads do `pip` na camada.
 - A imagem final encontra `tabulate` pelo nome, porque a pasta de programas do ambiente vem primeiro no `PATH`.
 

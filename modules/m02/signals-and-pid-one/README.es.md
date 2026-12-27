@@ -58,7 +58,7 @@ El programa sabe detenerse, pero nadie le avisó. En un servicio real, esto es u
 
 ## Errores comunes
 
-Aumentar el tiempo con `docker stop --time 60`: si la señal no llega, solo esperas más. Usar la forma shell de `CMD`: el shell puede convertirse en el PID 1 sin ningún script en el proyecto. Leer 137 siempre como "terminado a la fuerza después de `docker stop`": significa SIGKILL, que también ocurre cuando se alcanza el límite de memoria.
+Aumentar el tiempo con `docker stop --timeout 60`: si la señal no llega, solo esperas más. Usar la forma shell de `CMD`: el shell puede convertirse en el PID 1 sin ningún script en el proyecto. Leer 137 siempre como "terminado a la fuerza después de `docker stop`": significa SIGKILL, que también ocurre cuando se alcanza el límite de memoria.
 
 ## Seguridad
 

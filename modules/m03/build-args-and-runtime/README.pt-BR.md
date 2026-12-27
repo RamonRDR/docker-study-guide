@@ -20,7 +20,7 @@ Uma imagem tem dois momentos. No tempo de build, o Docker executa o Dockerfile. 
 | Como mudar? | `docker build --build-arg` | `docker run --env` |
 | Continua visível? | Sim, no histórico da imagem | Sim, no histórico e na configuração |
 
-Um `ARG` pertence ao estágio em que é declarado. Um que fica antes de `FROM` pode escolher a imagem de base, mas as instruções do estágio não o veem, a menos que o declarem de novo. A [página sobre variáveis de build](https://docs.docker.com/build/building/variables/) tem as regras completas.
+Um `ARG` pertence à etapa em que é declarado. Um que fica antes de `FROM` pode escolher a imagem de base, mas as instruções da etapa não o veem, a menos que o declarem de novo. A [página sobre variáveis de build](https://docs.docker.com/build/building/variables/) tem as regras completas.
 
 ## Exemplos
 

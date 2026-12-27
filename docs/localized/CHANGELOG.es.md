@@ -10,3 +10,4 @@
 - Sprint 4: M04, M05 y M06 con 23 lecciones y respuestas, 11 ejercicios, Stockyard 0.2.0 con FastAPI y PostgreSQL, un smoke para él y un verificador que también cubre proyectos con varios servicios.
 - Sprint 5: M07 y M08 con 14 lecciones y respuestas, nueve ejercicios, la referencia de Docker (M10) con 100 registros en 12 categorías y un verificador que también cubre etapas de build, secretos de build y configuraciones de servicios.
 - Sprint 6: ocho proyectos (M09) con soluciones, 36 quizzes, 12 desafíos, 24 preguntas de entrevista y tres entrevistas simuladas (M11), y un verificador que también cubre un segundo archivo, un segundo entorno y pasos como un backup.
+- Sprint 7: una revisión final de toda la guía, el contrato de integración, la página de handoff y un consumidor de referencia que rechaza contenido cambiado o inseguro.

@@ -299,13 +299,13 @@ secrets:
 
 ### 8. Os testes que nunca rodaram
 
-A linha dos testes não está na saída, porque esse estágio nunca rodou. O construtor parte do último estágio e só constrói o que ele precisa. Nada na imagem final vinha de `test`, então o estágio inteiro foi pulado, sem aviso.
+A linha dos testes não está na saída, porque essa etapa nunca rodou. O construtor parte da última etapa e só constrói o que ela precisa. Nada na imagem final vinha de `test`, então a etapa inteira foi pulada, sem aviso.
 
-O segundo motivo é `|| true`, que transforma qualquer falha em sucesso. Provavelmente alguém o acrescentou para escapar de um dia ruim. Se você remover só isso, nada muda, porque o estágio continua sem rodar. Se corrigir só o `COPY`, os testes rodam, falham, e a construção continua.
+O segundo motivo é `|| true`, que transforma qualquer falha em sucesso. Provavelmente alguém o acrescentou para escapar de um dia ruim. Se você remover só isso, nada muda, porque a etapa continua sem rodar. Se corrigir só o `COPY`, os testes rodam, falham, e a construção continua.
 
-`COPY --from=test /srv/boxes.py ./` resolve o primeiro problema: o estágio final agora precisa do outro e recebe exatamente o arquivo que foi testado. A pasta `tests` fica para trás, porque o programa não a usa.
+`COPY --from=test /srv/boxes.py ./` resolve o primeiro problema: a etapa final agora precisa da outra e recebe exatamente o arquivo que foi testado. A pasta `tests` fica para trás, porque o programa não a usa.
 
-Há um limite. Quando nada mudou, o construtor pega o resultado dos testes no cache, o que é certo para testes que só dependem dos arquivos. Seria errado para testes que chamam um banco de dados ou outro serviço, e uma construção não tem nenhum deles. Muitas equipes preferem construir o estágio sozinho, com `--target test`, em um passo separado. Aí a imagem final não depende dos testes, e a equipe depende de ninguém esquecer esse passo.
+Há um limite. Quando nada mudou, o construtor pega o resultado dos testes no cache, o que é certo para testes que só dependem dos arquivos. Seria errado para testes que chamam um banco de dados ou outro serviço, e uma construção não tem nenhum deles. Muitas equipes preferem construir a etapa sozinha, com `--target test`, em um passo separado. Aí a imagem final não depende dos testes, e a equipe depende de ninguém esquecer esse passo.
 
 ```dockerfile
 FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS test
@@ -329,13 +329,13 @@ CMD ["python", "pack.py"]
 
 ### 9. O ambiente que mudou de lugar
 
-No início, a engine nem encontra `tabulate`, e o código é 127. Com o `PATH`, ela encontra o arquivo, e a mensagem é `no such file or directory`. O arquivo que falta é outro. A primeira linha do script é `#!/build/venv/bin/python`: o interpretador pelo caminho do primeiro estágio, que não existe na imagem final.
+No início, a engine nem encontra `tabulate`, e o código é 127. Com o `PATH`, ela encontra o arquivo, e a mensagem é `no such file or directory`. O arquivo que falta é outro. A primeira linha do script é `#!/build/venv/bin/python`: o interpretador pelo caminho da primeira etapa, que não existe na imagem final.
 
-Um ambiente virtual não é uma pasta que se possa mover. Os scripts dele guardam o caminho em que foi criado. Então crie-o no estágio de construção já no caminho que ele terá no fim e copie-o para o mesmo lugar. O interpretador dentro do ambiente é um link para o Python da imagem, então os dois estágios também precisam do mesmo Python no mesmo caminho. Aqui eles compartilham a base e o digest.
+Um ambiente virtual não é uma pasta que se possa mover. Os scripts dele guardam o caminho em que foi criado. Então crie-o na etapa de construção já no caminho que ele terá no fim e copie-o para o mesmo lugar. O interpretador dentro do ambiente é um link para o Python da imagem, então as duas etapas também precisam do mesmo Python no mesmo caminho. Aqui elas compartilham a base e o digest.
 
 `python -c "import tabulate"` com o Python do ambiente funciona até na imagem quebrada. Um teste que só importa o pacote não veria o defeito. Teste com o comando que o container executa.
 
-O segundo estágio valeu a pena? Com este pacote pequeno, escrito só em Python, ele economiza muito pouco, porque a base final também tem `pip`. Ele compensa quando a instalação precisa de um compilador ou de outras ferramentas. Se não precisa, um só estágio e `--no-cache-dir` são mais fáceis de manter, e eu diria isso em uma revisão.
+A segunda etapa valeu a pena? Com este pacote pequeno, escrito só em Python, ela economiza muito pouco, porque a base final também tem `pip`. Ela compensa quando a instalação precisa de um compilador ou de outras ferramentas. Se não precisa, uma só etapa e `--no-cache-dir` são mais fáceis de manter, e eu diria isso em uma revisão.
 
 ```dockerfile
 FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS build
