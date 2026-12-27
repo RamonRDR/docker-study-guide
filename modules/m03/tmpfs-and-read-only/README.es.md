@@ -51,7 +51,7 @@ Quitar `read_only` cuando un programa falla: lee la ruta en el error y abre solo
 
 ## Seguridad
 
-El solo lectura no cubre los volúmenes: el programa todavía puede cambiar o borrar todo en `/data`. Es una barrera más, no un sustituto de un usuario normal y de las copias de seguridad. Un `tmpfs` también puede llegar al disco si el sistema usa swap, así que no es una caja fuerte para secretos.
+El modo de solo lectura no cubre los volúmenes: el programa todavía puede cambiar o borrar todo en `/data`. Es una barrera más, no un sustituto de un usuario normal y de las copias de seguridad. Un `tmpfs` también puede llegar al disco si el sistema usa swap, así que no es una caja fuerte para secretos.
 
 ## Actividad guiada
 

@@ -113,7 +113,7 @@ ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE.
          Got        f0b0622e567335c8…
 ```
 
-El comando anterior instalaría sin quejarse. Esa es la diferencia: el lock convierte un cambio silencioso en un error que puedes investigar. `pip-lock:1` todavía apunta a la imagen buena, porque un build que falla no mueve el tag. Elimínala con:
+El comando anterior instalaría sin quejarse. Esa es la diferencia: el lock convierte un cambio silencioso en un error que puedes investigar. `pip-lock:1` todavía apunta a la imagen buena, porque un build que falla no mueve la etiqueta. Elimínala con:
 
 ```bash
 docker image rm pip-lock:1
@@ -210,7 +210,7 @@ service-real: Up 15 seconds (healthy)
 no answer: <urlopen error [Errno 111] Connection refused>
 ```
 
-El cambio necesita tres fallos seguidos, uno cada 2 segundos, después de los 2 segundos en los que no cuentan: unos 10 segundos con el tiempo de cada comprobación. El contenedor sigue `Up`: el engine no lo reinició.
+El cambio necesita tres fallos seguidos, uno cada 2 segundos, después de los 2 segundos en los que no cuentan: unos 10 segundos con el tiempo de cada comprobación. El contenedor sigue `Up`: la engine no lo reinició.
 
 Dos segundos son buenos para una lección, porque ves pronto el resultado. En producción, cada comprobación inicia un proceso nuevo, así que un intervalo mayor, como 10 a 30 segundos, suele bastar. Limpia todo:
 
@@ -246,7 +246,7 @@ HEALTHCHECK --interval=2s --timeout=3s --start-period=2s --retries=3 \
 CMD ["python", "service.py"]
 ```
 
-`load.py` crea `suppliers.db` en `/srv`, una carpeta que `WORKDIR` creó para root. Con el usuario común ya activo, el build se detiene con "unable to open database file". Root hace el trabajo del build, y el usuario común ejecuta el servicio. Prueba y limpia:
+`load.py` crea `suppliers.db` en `/srv`, una carpeta que `WORKDIR` creó para root. Con el usuario normal ya activo, el build se detiene con "unable to open database file". Root hace el trabajo del build, y el usuario normal ejecuta el servicio. Prueba y limpia:
 
 ```bash
 docker build --tag supplier-service:2 practice/m02/reviewing-a-dockerfile/start

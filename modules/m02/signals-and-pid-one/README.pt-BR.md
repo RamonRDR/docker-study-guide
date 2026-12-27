@@ -12,7 +12,7 @@ Fazer um container parar de forma limpa e explicar por que alguns levam dez segu
 
 ## Conceitos
 
-`docker stop` envia o sinal SIGTERM, que significa "por favor, termine", a um só processo: o principal, que tem o número 1 (PID 1) dentro do container. Se ele ainda estiver lá depois de 10 segundos, o engine envia SIGKILL, que nenhum programa consegue recusar, e o código de saída é 137.
+`docker stop` envia o sinal SIGTERM, que significa "por favor, termine", a um só processo: o principal, que tem o número 1 (PID 1) dentro do container. Se ele ainda estiver lá depois de 10 segundos, a engine envia SIGKILL, que nenhum programa consegue recusar, e o código de saída é 137.
 
 Uma parada leva dez segundos por um destes dois motivos:
 

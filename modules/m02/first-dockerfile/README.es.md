@@ -90,7 +90,7 @@ Lee el programa y escribe lo que va a imprimir. Después, escribe las cuatro ins
 
 ## Resumen
 
-Un Dockerfile es una receta escrita: una base, una carpeta, los archivos, un usuario común y un comando. `RUN` actúa durante el build, y `CMD` actúa cuando el contenedor inicia.
+Un Dockerfile es una receta escrita: una base, una carpeta, los archivos, un usuario normal y un comando. `RUN` actúa durante el build, y `CMD` actúa cuando el contenedor inicia.
 
 ## Navegación
 

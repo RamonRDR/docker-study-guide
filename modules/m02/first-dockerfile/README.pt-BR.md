@@ -67,7 +67,7 @@ uid=10001 gid=10001 groups=10001
 
 ## Segurança
 
-Sem `USER`, o programa roda como root no container. Um build também executa no seu engine os comandos do Dockerfile, então leia o Dockerfile de um desconhecido antes de construir.
+Sem `USER`, o programa roda como root no container. Um build também executa na sua engine os comandos do Dockerfile, então leia o Dockerfile de um desconhecido antes de construir.
 
 ## Atividade guiada
 

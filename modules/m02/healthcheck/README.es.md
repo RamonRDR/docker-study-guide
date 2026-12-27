@@ -12,7 +12,7 @@ Escribir una comprobación que distingue un proceso en ejecución de un servicio
 
 ## Conceptos
 
-`running` significa solo que el proceso principal existe. Un servicio puede estar en ejecución y no responder: quizás todavía está cargando, o bloqueado. Una comprobación de salud es un comando que el engine ejecuta dentro del contenedor, cada cierto tiempo, para preguntarle al propio servicio.
+`running` significa solo que el proceso principal existe. Un servicio puede estar en ejecución y no responder: quizás todavía está cargando, o bloqueado. Una comprobación de salud es un comando que la engine ejecuta dentro del contenedor, cada cierto tiempo, para preguntarle al propio servicio.
 
 El código de salida del comando es la respuesta: 0 es sano, y 1 es no sano. Las opciones definen el ritmo:
 
@@ -82,7 +82,7 @@ Construye `health-real:1` y repite el experimento con los nombres `service-real`
 
 ## Resumen
 
-Una buena comprobación de salud pide una respuesta al servicio y puede fallar. Pruébala con un servicio que no funciona. El engine solo informa el estado; decidir qué hacer es tarea de una persona o de otra herramienta.
+Una buena comprobación de salud pide una respuesta al servicio y puede fallar. Pruébala con un servicio que no funciona. La engine solo informa el estado; decidir qué hacer es tarea de una persona o de otra herramienta.
 
 ## Navegación
 

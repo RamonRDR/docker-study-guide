@@ -12,7 +12,7 @@ Escrever um healthcheck que diferencia um processo em execução de um serviço 
 
 ## Conceitos
 
-`running` significa só que o processo principal existe. Um serviço pode estar rodando e não responder: talvez ainda esteja carregando, ou travado. Um healthcheck é um comando que o engine executa dentro do container, de tempos em tempos, para perguntar ao próprio serviço.
+`running` significa só que o processo principal existe. Um serviço pode estar rodando e não responder: talvez ainda esteja carregando, ou travado. Um healthcheck é um comando que a engine executa dentro do container, de tempos em tempos, para perguntar ao próprio serviço.
 
 O código de saída do comando é a resposta: 0 é saudável, e 1 é não saudável. As opções definem o ritmo:
 
@@ -82,7 +82,7 @@ Construa `health-real:1` e repita o experimento com os nomes `service-real` e `a
 
 ## Resumo
 
-Um bom healthcheck pede uma resposta ao serviço e pode falhar. Teste-o com um serviço que não funciona. O engine só informa o estado; decidir o que fazer cabe a uma pessoa ou a outra ferramenta.
+Um bom healthcheck pede uma resposta ao serviço e pode falhar. Teste-o com um serviço que não funciona. A engine só informa o estado; decidir o que fazer cabe a uma pessoa ou a outra ferramenta.
 
 ## Navegação
 

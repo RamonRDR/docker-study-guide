@@ -210,7 +210,7 @@ service-real: Up 15 seconds (healthy)
 no answer: <urlopen error [Errno 111] Connection refused>
 ```
 
-A mudança precisa de três falhas seguidas, uma a cada 2 segundos, depois dos 2 segundos em que elas não contam: cerca de 10 segundos com o tempo de cada verificação. O container continua `Up`: o engine não o reiniciou.
+A mudança precisa de três falhas seguidas, uma a cada 2 segundos, depois dos 2 segundos em que elas não contam: cerca de 10 segundos com o tempo de cada verificação. O container continua `Up`: a engine não o reiniciou.
 
 Dois segundos são bons para uma aula, porque você vê logo o resultado. Em produção, cada verificação inicia um processo novo, então um intervalo maior, como 10 a 30 segundos, costuma bastar. Limpe tudo:
 
