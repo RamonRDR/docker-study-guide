@@ -9,3 +9,4 @@
 - Sprint 3: M01, M02 and M03 with 24 lessons and answers, 14 exercises, and a checker that also covers programs of the exercise, `.dockerignore`, scripts, `tmpfs` and variables.
 - Sprint 4: M04, M05 and M06 with 23 lessons and answers, 11 exercises, Stockyard 0.2.0 with FastAPI and PostgreSQL, a smoke for it, and a checker that also covers projects with several services.
 - Sprint 5: M07 and M08 with 14 lessons and answers, nine exercises, the Docker Reference (M10) with 100 entries in 12 categories, and a checker that also covers build stages, build secrets and service settings.
+- Sprint 6: eight projects (M09) with solutions, 36 quizzes, 12 challenges, 24 interview questions and three mock interviews (M11), and a checker that also covers a second file, a second environment and steps such as a backup.

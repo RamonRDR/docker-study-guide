@@ -66,3 +66,18 @@ Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5
 - Exit code 0 together with `OOMKilled` as `true`, in M08, was observed on this machine, and the lesson says so.
 
 Not verified: Docker Desktop, WSL, macOS, rootless mode, user namespaces, machines with swap and Windows PowerShell 5.1. The notes about them come from the documentation.
+
+## Sprint 6
+
+Sprint 5 closed on 2026-12-27: PR 5 squashed as `82d497e`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux, with Docker Engine 29.10.2 and Compose 5.8.1:
+
+- The checker accepts the 20 new answers, and rejects the 20 starts and the 110 planted defects: 60 of the projects and 50 of the challenges.
+- The answers of 11 quizzes were proved with real containers, and CI repeats this. The other quizzes were reviewed by reading.
+- The outputs shown in the projects come from runs of the starts and of the solutions. The cases of the interviews are fictional, and their outputs were adapted.
+- PowerShell 7 read the commands of the projects without a syntax error, except one that uses `<`. The page gives another form for PowerShell and says that it was not run.
+- Docker added `start_interval` in Engine 25, according to its release notes.
+- The start of `security-and-operation-review` is for reading only, and the page says so.
+
+Not verified: the projects followed from start to end by another person, Docker Desktop, WSL, macOS and Windows PowerShell 5.1. The model answers of the interviews are examples, and no external person reviewed them.
