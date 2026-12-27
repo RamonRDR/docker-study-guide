@@ -1,0 +1,49 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "environment": {
+    "STOCKYARD_DB": "/data/stock.db"
+  },
+  "tmpfs": [
+    "/tmp"
+  ],
+  "startErrors": [
+    "api: writable root filesystem",
+    "api: container port 8080 is not published",
+    "api: STOCKYARD_DB is not /data/stock.db"
+  ],
+  "defects": [
+    {
+      "name": "port open to the network",
+      "find": "      - \"127.0.0.1:${STOCKYARD_PORT:-8080}:8080\"",
+      "replace": "      - \"${STOCKYARD_PORT:-8080}:8080\"",
+      "errors": [
+        "api: port published beyond this machine"
+      ]
+    },
+    {
+      "name": "variable lost",
+      "find": "STOCKYARD_DB: /data/stock.db",
+      "replace": "STOCKYARD_DATABASE: /data/stock.db",
+      "errors": [
+        "api: STOCKYARD_DB is not /data/stock.db"
+      ]
+    },
+    {
+      "name": "writable root filesystem",
+      "find": "    read_only: true\n",
+      "replace": "",
+      "errors": [
+        "api: writable root filesystem"
+      ]
+    },
+    {
+      "name": "ports swapped",
+      "find": "${STOCKYARD_PORT:-8080}:8080\"",
+      "replace": "8080:${STOCKYARD_PORT:-8000}\"",
+      "errors": [
+        "api: container port 8080 is not published"
+      ]
+    }
+  ]
+}

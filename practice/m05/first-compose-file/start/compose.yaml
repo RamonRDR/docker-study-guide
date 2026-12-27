@@ -1,0 +1,17 @@
+name: stock-from-run
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stock-from-run:1
+    volumes:
+      - data:/data
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

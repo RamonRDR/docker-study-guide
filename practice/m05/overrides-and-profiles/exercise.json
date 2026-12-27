@@ -1,0 +1,55 @@
+{
+  "kind": "compose",
+  "file": "compose.test.yaml",
+  "files": [
+    "compose.yaml",
+    "compose.test.yaml"
+  ],
+  "published": {},
+  "environment": {
+    "STOCKYARD_DB": "/tmp/test.db"
+  },
+  "probes": [
+    {
+      "service": "api",
+      "command": [
+        "python",
+        "-c",
+        "import os; print(os.path.exists('/tmp/test.db'), os.path.exists('/data/stockyard.db'))"
+      ],
+      "output": [
+        "True False"
+      ]
+    }
+  ],
+  "startErrors": [
+    "api: this service must not publish a port",
+    "api: STOCKYARD_DB is not /tmp/test.db"
+  ],
+  "defects": [
+    {
+      "name": "empty list instead of reset",
+      "find": "ports: !reset []",
+      "replace": "ports: []",
+      "errors": [
+        "api: this service must not publish a port"
+      ]
+    },
+    {
+      "name": "replaced by another port",
+      "find": "ports: !reset []",
+      "replace": "ports: !override [\"127.0.0.1:8099:8080\"]",
+      "errors": [
+        "api: this service must not publish a port"
+      ]
+    },
+    {
+      "name": "database in the volume",
+      "find": "/tmp/test.db",
+      "replace": "/data/test.db",
+      "errors": [
+        "api: STOCKYARD_DB is not /tmp/test.db"
+      ]
+    }
+  ]
+}

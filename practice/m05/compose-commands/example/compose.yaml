@@ -1,0 +1,16 @@
+name: shift-journal
+
+services:
+  journal:
+    build: .
+    image: shift-journal:1
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

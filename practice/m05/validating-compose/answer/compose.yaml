@@ -1,0 +1,24 @@
+name: stock-review
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  api:
+    <<: *hardening
+    build: ../../../../stockyard
+    image: stock-review:1
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    volumes:
+      # Without ./, this is the named volume declared below.
+      - data:/data
+    tmpfs:
+      - /tmp
+
+volumes:
+  data:

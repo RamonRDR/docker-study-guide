@@ -1,0 +1,19 @@
+name: shelf-board
+
+services:
+  board:
+    build: .
+    image: shelf-board:1
+    environment:
+      LIMIT: "10"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./board.py
+          target: /srv/board.py
+        - action: rebuild
+          path: ./Dockerfile

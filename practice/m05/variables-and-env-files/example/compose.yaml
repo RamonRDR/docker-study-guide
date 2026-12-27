@@ -1,0 +1,16 @@
+name: label-settings
+
+services:
+  show:
+    build: .
+    image: label-settings:1
+    env_file:
+      - settings.env
+    environment:
+      LABEL_COLOR: ${LABEL_COLOR:-white}
+      SUPPLIER_TOKEN: ${SUPPLIER_TOKEN:?copy .env.example to .env}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

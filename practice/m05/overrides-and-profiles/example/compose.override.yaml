@@ -1,0 +1,5 @@
+# Development: Compose adds this file by itself.
+services:
+  api:
+    ports:
+      - "127.0.0.1:8096:8080"

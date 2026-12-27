@@ -1,0 +1,27 @@
+name: stock-pair
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: stock-pair-api:1
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  report:
+    build: ../report
+    image: stock-pair-report:1
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

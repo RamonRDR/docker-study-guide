@@ -1,0 +1,7 @@
+# Tests: no published port and a temporary database.
+services:
+  api:
+    environment:
+      STOCKYARD_DB: /tmp/test.db
+    # An empty list would add nothing to the list of compose.yaml; !reset removes it.
+    ports: !reset []
