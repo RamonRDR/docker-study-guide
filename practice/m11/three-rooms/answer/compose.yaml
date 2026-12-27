@@ -1,0 +1,61 @@
+name: three-rooms
+
+services:
+  shop:
+    build: ../rooms
+    image: three-rooms:1
+    environment:
+      ROLE: shop
+      NEXT: http://quotes:8080
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    networks:
+      - street
+      - pricing
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  quotes:
+    build: ../rooms
+    image: three-rooms:1
+    environment:
+      ROLE: quotes
+      NEXT: http://ledger:8080
+    # The only service in both internal networks.
+    networks:
+      - pricing
+      - books
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  ledger:
+    build: ../rooms
+    image: three-rooms:1
+    environment:
+      ROLE: ledger
+    networks:
+      - books
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  street:
+  pricing:
+    internal: true
+  books:
+    internal: true

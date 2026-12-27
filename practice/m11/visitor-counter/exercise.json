@@ -1,0 +1,102 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "counter"
+  ],
+  "volumes": [
+    "visits"
+  ],
+  "published": {},
+  "mounts": {
+    "counter": "/var/lib/counter"
+  },
+  "settings": {
+    "counter": {
+      "user": "10001:10001",
+      "environment.COUNTER_FILE": "/var/lib/counter/visits.txt",
+      "volumes.0.source": "visits"
+    }
+  },
+  "steps": [
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "counter",
+        "python",
+        "counter.py",
+        "add"
+      ],
+      "output": [
+        "visits: 1"
+      ]
+    },
+    {
+      "arguments": [
+        "down"
+      ]
+    },
+    {
+      "arguments": [
+        "up",
+        "--detach",
+        "--wait"
+      ]
+    },
+    {
+      "arguments": [
+        "exec",
+        "-T",
+        "counter",
+        "python",
+        "counter.py",
+        "add"
+      ],
+      "output": [
+        "visits: 2"
+      ]
+    }
+  ],
+  "startErrors": [
+    "missing visits volume",
+    "counter: user is not 10001:10001",
+    "counter: environment.COUNTER_FILE is not /var/lib/counter/visits.txt",
+    "counter: volumes.0.source is not visits"
+  ],
+  "defects": [
+    {
+      "name": "counter in the temporary folder",
+      "find": "COUNTER_FILE: /var/lib/counter/",
+      "replace": "COUNTER_FILE: /tmp/",
+      "errors": [
+        "counter: environment.COUNTER_FILE is not /var/lib/counter/visits.txt"
+      ]
+    },
+    {
+      "name": "volume without a name",
+      "find": "- visits:/var",
+      "replace": "- /var",
+      "errors": [
+        "missing visits volume",
+        "counter: volumes.0.source is not visits"
+      ]
+    },
+    {
+      "name": "user without the data folder",
+      "find": "\"10001:10001\"",
+      "replace": "\"10002:10002\"",
+      "errors": [
+        "counter: user is not 10001:10001"
+      ]
+    },
+    {
+      "name": "volume in another folder",
+      "find": "- visits:/var/lib/counter",
+      "replace": "- visits:/var/lib/counters",
+      "errors": [
+        "counter: no volume at /var/lib/counter"
+      ]
+    }
+  ]
+}

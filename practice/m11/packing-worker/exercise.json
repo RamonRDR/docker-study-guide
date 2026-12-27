@@ -1,0 +1,91 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "worker"
+  ],
+  "volumes": [
+    "parcels"
+  ],
+  "published": {},
+  "mounts": {
+    "worker": "/parcels"
+  },
+  "settings": {
+    "worker": {
+      "stop_grace_period": "30s",
+      "restart": "unless-stopped",
+      "mem_limit": "67108864",
+      "memswap_limit": "67108864",
+      "pids_limit": "50"
+    }
+  },
+  "steps": [
+    {
+      "arguments": [
+        "stop"
+      ]
+    },
+    {
+      "arguments": [
+        "run",
+        "--rm",
+        "-T",
+        "worker",
+        "python",
+        "report.py"
+      ],
+      "output": [
+        "parcels left open: 0"
+      ]
+    }
+  ],
+  "startErrors": [
+    "worker: stop_grace_period is not 30s",
+    "worker: restart is not unless-stopped",
+    "worker: memswap_limit is not 67108864",
+    "worker: pids_limit is not 50"
+  ],
+  "defects": [
+    {
+      "name": "parcel cut in the middle",
+      "find": "stop_grace_period: 30s",
+      "replace": "stop_grace_period: 1s",
+      "errors": [
+        "worker: stop_grace_period is not 30s"
+      ]
+    },
+    {
+      "name": "limit that swap can pass",
+      "find": "    memswap_limit: 64m\n",
+      "replace": "",
+      "errors": [
+        "worker: memswap_limit is not 67108864"
+      ]
+    },
+    {
+      "name": "processes without a limit",
+      "find": "    pids_limit: 50\n",
+      "replace": "",
+      "errors": [
+        "worker: pids_limit is not 50"
+      ]
+    },
+    {
+      "name": "worker that does not come back",
+      "find": "restart: unless-stopped",
+      "replace": "restart: \"no\"",
+      "errors": [
+        "worker: restart is not unless-stopped"
+      ]
+    },
+    {
+      "name": "no memory limit",
+      "find": "    mem_limit: 64m\n",
+      "replace": "",
+      "errors": [
+        "worker: mem_limit is not 67108864"
+      ]
+    }
+  ]
+}

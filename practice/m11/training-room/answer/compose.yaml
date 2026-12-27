@@ -1,0 +1,21 @@
+# The project name separates the containers, the network and the volume.
+name: training-room
+
+services:
+  api:
+    build: ../../../../stockyard
+    image: training-room-api:1
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8090}:8080"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

@@ -1,0 +1,81 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY --from=build /opt/venv /opt/venv",
+    "ENV PATH=/opt/venv/bin:$PATH"
+  ],
+  "anywhere": {
+    "required": [
+      "RUN python -m venv /opt/venv",
+      "COPY requirements.txt ./",
+      "RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+    ],
+    "order": [
+      [
+        "RUN python -m venv /opt/venv",
+        "RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+      ],
+      [
+        "COPY requirements.txt ./",
+        "RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+      ]
+    ]
+  },
+  "output": [
+    "plant      pots",
+    "-------  ------",
+    "fern         12",
+    "cactus       30"
+  ],
+  "startErrors": [
+    "missing instruction: COPY --from=build /opt/venv /opt/venv",
+    "missing instruction: ENV PATH=/opt/venv/bin:$PATH",
+    "missing instruction: RUN python -m venv /opt/venv",
+    "missing instruction: COPY requirements.txt ./",
+    "missing instruction: RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+  ],
+  "defects": [
+    {
+      "name": "environment that changes its folder",
+      "find": "COPY --from=build /opt/venv /opt/venv",
+      "replace": "COPY --from=build /opt/venv /srv/venv",
+      "errors": [
+        "missing instruction: COPY --from=build /opt/venv /opt/venv"
+      ]
+    },
+    {
+      "name": "program not in the path",
+      "find": "ENV PATH=/opt/venv/bin:$PATH\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: ENV PATH=/opt/venv/bin:$PATH"
+      ]
+    },
+    {
+      "name": "newest package of the day",
+      "find": "RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "replace": "RUN /opt/venv/bin/pip install tabulate",
+      "errors": [
+        "missing instruction: RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+      ]
+    },
+    {
+      "name": "lock copied too late",
+      "find": "COPY requirements.txt ./\nRUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt",
+      "replace": "RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt\nCOPY requirements.txt ./",
+      "errors": [
+        "wrong order: COPY requirements.txt ./ must come before RUN /opt/venv/bin/pip install --no-cache-dir --require-hashes --requirement requirements.txt"
+      ]
+    },
+    {
+      "name": "no USER",
+      "find": "USER 10001:10001\n",
+      "replace": "",
+      "errors": [
+        "the final stage runs as root"
+      ]
+    }
+  ]
+}

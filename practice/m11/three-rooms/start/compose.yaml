@@ -1,0 +1,47 @@
+name: three-rooms
+
+services:
+  shop:
+    build: ../rooms
+    image: three-rooms:1
+    environment:
+      ROLE: shop
+      NEXT: http://quotes:8080
+    ports:
+      - "127.0.0.1:${STOCKYARD_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  quotes:
+    build: ../rooms
+    image: three-rooms:1
+    environment:
+      ROLE: quotes
+      NEXT: http://ledger:8080
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  ledger:
+    build: ../rooms
+    image: three-rooms:1
+    environment:
+      ROLE: ledger
+    ports:
+      - "127.0.0.1:9100:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

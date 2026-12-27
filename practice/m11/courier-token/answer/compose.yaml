@@ -1,0 +1,27 @@
+name: courier-token
+
+services:
+  courier:
+    build: ../courier
+    image: courier-token:1
+    # Only the path is visible; the program and its check read the file.
+    environment:
+      COURIER_TOKEN_FILE: /run/secrets/courier_token
+    secrets:
+      - courier_token
+    healthcheck:
+      test: ["CMD", "python", "check.py"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  courier_token:
+    file: ../courier_token.txt

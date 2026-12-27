@@ -1,0 +1,22 @@
+name: visitor-counter
+
+services:
+  counter:
+    build: ../counter
+    image: visitor-counter:1
+    # The image gives the data folder to this user.
+    user: "10001:10001"
+    environment:
+      COUNTER_FILE: /var/lib/counter/visits.txt
+    volumes:
+      - visits:/var/lib/counter
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  visits:

@@ -1,0 +1,65 @@
+{
+  "kind": "dockerfile",
+  "file": "Dockerfile",
+  "context": "exercise",
+  "required": [
+    "COPY --from=test /srv/boxes.py ./"
+  ],
+  "forbidden": [
+    "COPY tests ./tests"
+  ],
+  "anywhere": {
+    "required": [
+      "RUN python -m unittest discover -s tests"
+    ],
+    "forbidden": [
+      "RUN python -m unittest discover -s tests || true"
+    ]
+  },
+  "output": [
+    "6 glasses, boxes: 1",
+    "7 glasses, boxes: 2",
+    "20 glasses, boxes: 4"
+  ],
+  "startErrors": [
+    "missing instruction: COPY --from=test /srv/boxes.py ./",
+    "remove this instruction: COPY tests ./tests",
+    "missing instruction: RUN python -m unittest discover -s tests",
+    "remove this instruction: RUN python -m unittest discover -s tests || true"
+  ],
+  "defects": [
+    {
+      "name": "test stage that nobody needs",
+      "find": "COPY --from=test /srv/boxes.py ./",
+      "replace": "COPY boxes.py ./",
+      "errors": [
+        "missing instruction: COPY --from=test /srv/boxes.py ./"
+      ]
+    },
+    {
+      "name": "failure of the tests ignored",
+      "find": "-s tests\n",
+      "replace": "-s tests || true\n",
+      "errors": [
+        "missing instruction: RUN python -m unittest discover -s tests",
+        "remove this instruction: RUN python -m unittest discover -s tests || true"
+      ]
+    },
+    {
+      "name": "tests in the final image",
+      "find": "COPY pack.py ./",
+      "replace": "COPY pack.py ./\nCOPY tests ./tests",
+      "errors": [
+        "remove this instruction: COPY tests ./tests"
+      ]
+    },
+    {
+      "name": "no tests",
+      "find": "RUN python -m unittest discover -s tests\n",
+      "replace": "",
+      "errors": [
+        "missing instruction: RUN python -m unittest discover -s tests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "courier"
+  ],
+  "volumes": [],
+  "published": {},
+  "mounts": {},
+  "healthchecks": [
+    "courier"
+  ],
+  "secrets": {
+    "courier": [
+      "courier_token"
+    ]
+  },
+  "noVariables": {
+    "courier": [
+      "COURIER_TOKEN"
+    ]
+  },
+  "settings": {
+    "courier": {
+      "command": "None",
+      "healthcheck.test": "['CMD', 'python', 'check.py']",
+      "environment.COURIER_TOKEN_FILE": "/run/secrets/courier_token"
+    }
+  },
+  "probes": [
+    {
+      "service": "courier",
+      "command": [
+        "python",
+        "check.py"
+      ],
+      "output": [
+        "parcel 7: on its way"
+      ]
+    },
+    {
+      "service": "courier",
+      "command": [
+        "python",
+        "-c",
+        "t = open('/run/secrets/courier_token').read().strip(); print([t in open('/proc/1/' + name).read() for name in ('cmdline', 'environ')])"
+      ],
+      "output": [
+        "[False, False]"
+      ]
+    }
+  ],
+  "startErrors": [
+    "courier: no secret courier_token",
+    "courier: remove the variable COURIER_TOKEN",
+    "courier: command is not None",
+    "courier: healthcheck.test is not ['CMD', 'python', 'check.py']",
+    "courier: environment.COURIER_TOKEN_FILE is not /run/secrets/courier_token"
+  ],
+  "defects": [
+    {
+      "name": "token in a variable",
+      "find": "COURIER_TOKEN_FILE: /run/secrets/courier_token",
+      "replace": "COURIER_TOKEN: not-a-real-courier-token",
+      "errors": [
+        "courier: remove the variable COURIER_TOKEN",
+        "courier: environment.COURIER_TOKEN_FILE is not /run/secrets/courier_token"
+      ]
+    },
+    {
+      "name": "token in the command",
+      "find": "    environment:\n",
+      "replace": "    command: [\"python\", \"courier.py\", \"--token\", \"not-a-real-courier-token\"]\n    environment:\n",
+      "errors": [
+        "courier: command is not None"
+      ]
+    },
+    {
+      "name": "token in the health check",
+      "find": "\"check.py\"]",
+      "replace": "\"check.py\", \"not-a-real-courier-token\"]",
+      "errors": [
+        "courier: healthcheck.test is not ['CMD', 'python', 'check.py']"
+      ]
+    },
+    {
+      "name": "secret not given to the service",
+      "find": "    secrets:\n      - courier_token\n",
+      "replace": "",
+      "errors": [
+        "courier: no secret courier_token"
+      ]
+    }
+  ]
+}

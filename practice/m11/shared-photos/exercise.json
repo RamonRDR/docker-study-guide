@@ -1,0 +1,104 @@
+{
+  "kind": "compose",
+  "file": "compose.yaml",
+  "services": [
+    "camera",
+    "gallery"
+  ],
+  "volumes": [
+    "photos"
+  ],
+  "published": {},
+  "mounts": {
+    "camera": "/photos",
+    "gallery": "/photos"
+  },
+  "depends": {
+    "gallery": {
+      "camera": "service_healthy"
+    }
+  },
+  "settings": {
+    "camera": {
+      "user": "10001:20000"
+    },
+    "gallery": {
+      "user": "10002:20000",
+      "volumes.0.read_only": "True"
+    }
+  },
+  "probes": [
+    {
+      "service": "gallery",
+      "command": [
+        "python",
+        "-c",
+        "print(open('/photos/harbor.txt').read())"
+      ],
+      "output": [
+        "harbor at noon"
+      ]
+    },
+    {
+      "service": "gallery",
+      "command": [
+        "python",
+        "-c",
+        "import os\ntry:\n    os.remove('/photos/harbor.txt')\n    print('removed')\nexcept OSError as error:\n    print(error.strerror)"
+      ],
+      "output": [
+        "Read-only file system"
+      ]
+    },
+    {
+      "service": "camera",
+      "command": [
+        "python",
+        "-c",
+        "import os; s = os.stat('/photos/harbor.txt'); print(oct(s.st_mode & 0o777), s.st_uid, s.st_gid)"
+      ],
+      "output": [
+        "0o640 10001 20000"
+      ]
+    }
+  ],
+  "startErrors": [
+    "camera: user is not 10001:20000",
+    "gallery: user is not 10002:20000",
+    "gallery: volumes.0.read_only is not True"
+  ],
+  "defects": [
+    {
+      "name": "root without its capabilities",
+      "find": "\"10001:20000\"",
+      "replace": "\"0:0\"",
+      "errors": [
+        "camera: user is not 10001:20000"
+      ]
+    },
+    {
+      "name": "reader outside the group",
+      "find": "\"10002:20000\"",
+      "replace": "\"10002:10002\"",
+      "errors": [
+        "gallery: user is not 10002:20000"
+      ]
+    },
+    {
+      "name": "reader with the identity of the owner",
+      "find": "\"10002:20000\"",
+      "replace": "\"10001:20000\"",
+      "errors": [
+        "gallery: user is not 10002:20000"
+      ]
+    },
+    {
+      "name": "reader that can write",
+      "find": ":/photos:ro",
+      "replace": ":/photos",
+      "errors": [
+        "gallery: volumes.0.read_only is not True"
+      ]
+    }
+  ]
+}

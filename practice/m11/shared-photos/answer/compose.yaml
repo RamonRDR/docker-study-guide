@@ -1,0 +1,45 @@
+name: shared-photos
+
+services:
+  camera:
+    build: ../photos
+    image: shared-photos:1
+    command: ["python", "camera.py"]
+    # Owner of the folder: the only one that writes.
+    user: "10001:20000"
+    volumes:
+      - photos:/photos
+    healthcheck:
+      test: ["CMD", "python", "-c", "open('/photos/harbor.txt')"]
+      interval: 1s
+      timeout: 3s
+      retries: 5
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  gallery:
+    build: ../photos
+    image: shared-photos:1
+    command: ["python", "gallery.py"]
+    # Another user in the same group: it reads and never writes.
+    user: "10002:20000"
+    volumes:
+      - photos:/photos:ro
+    depends_on:
+      camera:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  photos:
