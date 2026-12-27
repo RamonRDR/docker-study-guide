@@ -107,5 +107,6 @@ Checked locally on 2026-12-27 on Linux:
 - The 27 shared badges are equal, byte by byte, to the ones in the Learning Hub at the commit recorded in the provenance.
 - The README was seen in a simulation of GitHub, on desktop and mobile widths, light and dark. The technical badges were approximations, because their site was not reachable from there.
 - The numbers of the technical badges come from the logs of the run on `main` that the README links: 95 repository tests, 56 exercises, and 17 container checks, 8 with SQLite and 9 with PostgreSQL.
+- The Docker badges show the versions of the local checks. The run on `main` used Docker Engine 29.4.2 and Compose 5.1.3, and the README says so.
 
 Not verified by this record: the README on GitHub itself, how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.

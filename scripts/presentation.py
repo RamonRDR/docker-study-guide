@@ -58,7 +58,8 @@ LABELS = {
                    "Engineering &amp; Development"),
         "snapshot": "Verified snapshot: {run}, main {main}, tree {tree}, {year}-{month}-{day} UTC. "
                     "The numbers are from that run, not live. The containers ran on Ubuntu only, "
-                    "and the three groups are different: do not add them.",
+                    "and the three groups are different: do not add them. That run used Docker Engine "
+                    "29.4.2 and Compose 5.1.3. The Docker badges show the versions of the local checks.",
         "table": ("ID", "Module", "First entry", "Entries"),
         "totals": ("Modules", "Entries", "Projects", "Quizzes", "Challenges",
                    "Interview questions", "Mock interviews"),
@@ -79,7 +80,9 @@ LABELS = {
                    "Engenharia e desenvolvimento"),
         "snapshot": "Registro verificado: {run}, main {main}, árvore {tree}, {day}/{month}/{year} UTC. "
                     "Os números são dessa execução, não ao vivo. Os containers rodaram só no "
-                    "Ubuntu, e os três grupos são diferentes: não some os números.",
+                    "Ubuntu, e os três grupos são diferentes: não some os números. Essa execução usou "
+                    "Docker Engine 29.4.2 e Compose 5.1.3. Os badges do Docker mostram as versões "
+                    "da conferência local.",
         "table": ("ID", "Módulo", "Primeira entrada", "Entradas"),
         "totals": ("Módulos", "Entradas", "Projetos", "Quizzes", "Desafios",
                    "Perguntas técnicas", "Simulados"),
@@ -100,7 +103,9 @@ LABELS = {
                    "Ingeniería y desarrollo"),
         "snapshot": "Registro verificado: {run}, main {main}, árbol {tree}, {day}/{month}/{year} UTC. "
                     "Los números son de esa ejecución, no en vivo. Los contenedores se ejecutaron "
-                    "solo en Ubuntu, y los tres grupos son diferentes: no sumes los números.",
+                    "solo en Ubuntu, y los tres grupos son diferentes: no sumes los números. Esa "
+                    "ejecución usó Docker Engine 29.4.2 y Compose 5.1.3. Los badges de Docker "
+                    "muestran las versiones de la verificación local.",
         "table": ("ID", "Módulo", "Primera entrada", "Entradas"),
         "totals": ("Módulos", "Entradas", "Proyectos", "Quizzes", "Desafíos",
                    "Preguntas técnicas", "Simulacros"),

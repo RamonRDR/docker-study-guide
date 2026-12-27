@@ -90,7 +90,7 @@
   <a href="docs/specs/project-foundation/specification.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-1D4ED8" /></a>
 </p>
 
-<sub>Verified snapshot: <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481">GitHub Actions run 52115516481</a>, main 4449b89, tree 20c93454, 2026-12-27 UTC. The numbers are from that run, not live. The containers ran on Ubuntu only, and the three groups are different: do not add them.</sub>
+<sub>Verified snapshot: <a href="https://github.com/RamonRDR/docker-study-guide/actions/runs/52115516481">GitHub Actions run 52115516481</a>, main 4449b89, tree 20c93454, 2026-12-27 UTC. The numbers are from that run, not live. The containers ran on Ubuntu only, and the three groups are different: do not add them. That run used Docker Engine 29.4.2 and Compose 5.1.3. The Docker badges show the versions of the local checks.</sub>
 <!-- technical-badges:end -->
 
 </div>
