@@ -1,0 +1,29 @@
+name: stockyard-practice
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_USER: stockyard
+      # Fictional. The lesson about credentials replaces it with a file.
+      POSTGRES_PASSWORD: not-a-real-password
+    volumes:
+      - data:/var/lib/postgresql/data
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/postgresql:uid=70,gid=70
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      # Over TCP: during the first start, a temporary server answers only on the socket.
+      test: ["CMD", "pg_isready", "--host", "127.0.0.1", "--username", "stockyard"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  data:

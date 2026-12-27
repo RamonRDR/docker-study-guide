@@ -1685,7 +1685,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/from-sqlite-to-postgresql/README.md",
             "pt-BR": "modules/m06/from-sqlite-to-postgresql/README.pt-BR.md",
@@ -1718,7 +1718,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/postgresql-container/README.md",
             "pt-BR": "modules/m06/postgresql-container/README.pt-BR.md",
@@ -1751,7 +1751,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/fastapi-image/README.md",
             "pt-BR": "modules/m06/fastapi-image/README.pt-BR.md",
@@ -1784,7 +1784,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/connecting-api-and-database/README.md",
             "pt-BR": "modules/m06/connecting-api-and-database/README.pt-BR.md",
@@ -1817,7 +1817,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/migrations-and-seed-data/README.md",
             "pt-BR": "modules/m06/migrations-and-seed-data/README.pt-BR.md",
@@ -1850,7 +1850,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/database-credentials/README.md",
             "pt-BR": "modules/m06/database-credentials/README.pt-BR.md",
@@ -1883,7 +1883,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/testing-with-containers/README.md",
             "pt-BR": "modules/m06/testing-with-containers/README.pt-BR.md",
@@ -1916,7 +1916,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/reproducible-environment/README.md",
             "pt-BR": "modules/m06/reproducible-environment/README.pt-BR.md",
